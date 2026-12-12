@@ -1,4 +1,5 @@
 (()=>{
+let shown=12;
 const $=id=>document.getElementById(id), d=window.TwoContsData, spots=d.places.concat(window.extraPlaces), labels={}, sides={}, categories=Object.fromEntries(d.categories.map(x=>[x.id,x.label])),key='twoconts-saved-places-v1';
 for(const [side,v] of Object.entries(d.sides))for(const a of v.areas){labels[a.id]=a.label;sides[a.id]=side}
 for(const p of window.extraPlaces){labels[p.area]=p.areaLabel;sides[p.area]=p.side}
@@ -9,13 +10,14 @@ let side=['europe','asia'].includes(param.get('side'))?param.get('side'):'all',a
 if(area!='all')side=sides[area];
 $('query').value=param.get('q')||'';
 const rank=['galata-tower','moda-seaside-walk','ortakoy-mosque','balat-colourful-houses','uskudar-sunset-shore','istanbul-modern','blue-mosque','muze-gazhane','galata-bridge'];
-const score=p=>rank.includes(p.id)?rank.indexOf(p.id):p.image&&!p.imageCaption?12:p.affiliateUrl?25:16;
+const score=p=>rank.includes(p.id)?rank.indexOf(p.id):p.image&&p.photoCredit?.license&&!p.imageCaption?12:p.affiliateUrl?25:16;
 spots.sort((a,b)=>score(a)-score(b));
 function card(p){
-const c=p.photoCredit, image=p.image&&c&&!p.imageCaption&&!p.affiliateLabel, src=p.source||p.sourceUrl, keep=saved.has(p.id), maps=p.mapUrl||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((p.id==='karakoy-after-rain'?'Tophane':p.name)+', '+labels[p.area]+', İstanbul');
+const c=p.photoCredit, image=p.image&&c?.license&&!p.imageCaption&&!p.affiliateLabel, src=p.source||p.sourceUrl, keep=saved.has(p.id), maps=p.mapUrl||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((p.id==='karakoy-after-rain'?'Tophane':p.name)+', '+labels[p.area]+', İstanbul');
 return '<article id="'+p.id+'">'+(image?'<img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.imageAlt||p.name)+'">':'')+'<button class="heart" data-id="'+p.id+'" aria-label="Save '+esc(p.name)+'" aria-pressed="'+keep+'">'+(keep?'♥':'♡')+'</button><div class="copy"><small>'+esc(labels[p.area])+' · '+esc(categories[p.category])+'</small><h3>'+esc(p.name)+'</h3><p>'+esc(p.description)+'</p><details><summary>Local tip</summary><p>'+esc(p.tip)+'</p></details><div class="actions">'+(!p.affiliateUrl||p.sourceUrl?'<a class="btn" href="'+esc(maps)+'">Open map ↗</a>':'')+(src&&!src.includes('commons.wikimedia')?'<a href="'+esc(src)+'">Visitor info ↗</a>':'')+'</div>'+(p.affiliateUrl?'<p class="ad"><b>Ad · Affiliate link</b> — TwoConts may earn a commission if you book, at no extra cost to you.<a rel="sponsored noopener" href="'+esc(p.affiliateUrl)+'">'+esc(p.affiliateLabel||'View on GetYourGuide')+' ↗</a></p>':'')+(image?'<div class="photo"><a href="'+esc(c.url)+'">'+esc(c.label)+'</a> '+(c.licenseUrl?'<a href="'+esc(c.licenseUrl)+'">'+esc(c.license)+'</a> ':esc(c.license))+esc(c.changes)+'</div>':'')+'</div></article>'}
 $('share').onclick=async()=>{const text='My Istanbul picks\n'+visible.map(p=>p.name+' · '+labels[p.area]+' '+new URL('index.html?q='+encodeURIComponent(p.name)+'#discover',location.href)).join('\n');try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('shared').textContent='Copied to clipboard.'}}catch(e){if(e.name!=='AbortError')$('shared').textContent=text}};
-function render(){
+function render(preserve=false){
+if(preserve!==true)shown=12;
 $('shared').textContent='';$('areaPage').hidden=area==='all';$('areaPage').href='area-'+area+'.html';
 const q=norm($('query').value.trim()).split(/\s+/);
 const areas=Object.keys(labels).filter(a=>side==='all'||sides[a]===side).sort((a,b)=>labels[a].localeCompare(labels[b]));
@@ -32,7 +34,12 @@ $('title').textContent=only?'Saved places':labels[area]||({all:'Explore Istanbul
 $('intro').textContent=area==='all'?'':d.editorial.intros[area]||'';
 $('count').textContent=visible.length+' result'+(visible.length===1?'':'s')+(showMap?' · Approximate neighbourhood centres. Tap a circle to filter.':'');
 $('share').hidden=!only||!visible.length;
-$('cards').innerHTML=visible.map(card).join('')||'<p>'+(only?'No matching saves. Tap a heart while exploring to save a place on this device.':'Try a different spelling or reset the filters.')+'</p>';
+const term=q.join(' '),travel=/^(airport(s)?|ist|saw|transfer(s)?|istanbul airport|sabiha|istanbulkart|bus|metro|ferry|transport|taksim|top up|ticket machine)$/.test(term);
+$('shortcut').hidden=!travel;
+$('shortcut').innerHTML=travel?'<a href="/airports?port='+(term==='saw'||term==='sabiha'?'saw':'ist')+'">IST &amp; SAW airport routes →</a> &nbsp; <a href="/transit">Istanbulkart, buses and ferries →</a>':'';
+$('more').hidden=visible.length<=shown;
+$('more').textContent='Show '+Math.min(12,Math.max(0,visible.length-shown))+' more places';
+$('cards').innerHTML=visible.slice(0,shown).map(card).join('')||(travel?'':'<p>'+(only?'No matching saves. Tap a heart while exploring to save a place on this device.':'Try a different spelling or reset the filters.')+'</p>');
 for(const b of [$('saved'),$('mobileSaved')]){b.textContent=only?'Explore all':'♡ Saved '+saved.size;b.setAttribute('aria-pressed',only)}
 $('map').hidden=!showMap;$('mapToggle').setAttribute('aria-pressed',showMap);$('mapToggle').textContent=showMap?'Hide map':'⌖ Map';
 if(showMap)draw();
@@ -56,8 +63,9 @@ $('query').oninput=render;
 $('cats').onclick=e=>{if(e.target.dataset.cat){cat=e.target.dataset.cat;render();$('cats').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
 $('saved').onclick=$('mobileSaved').onclick=()=>{const v=!only;clear();only=v;focusList()};
 $('reset').onclick=()=>{clear();showMap=false;render()};
-$('cards').onclick=e=>{const id=e.target.dataset.id;if(!id)return;saved.has(id)?saved.delete(id):saved.add(id);let ok=true;try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{ok=false}render();if(!ok)$('count').textContent+=' · Saves only last until you reload this page.';document.getElementById(id)?.querySelector('button').focus({preventScroll:true})};
-$('mapToggle').onclick=()=>{showMap=!showMap;render()};
-$('cards').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.hidden=true},true);
+$('cards').onclick=e=>{const id=e.target.dataset.id;if(!id)return;saved.has(id)?saved.delete(id):saved.add(id);let ok=true;try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{ok=false}render(true);if(!ok)$('count').textContent+=' · Saves only last until you reload this page.';document.getElementById(id)?.querySelector('button').focus({preventScroll:true})};
+$('mapToggle').onclick=()=>{showMap=!showMap;render(true)};
+$('more').onclick=()=>{let index=shown;shown+=12;render(true);$('cards').children[index]?.querySelector('button')?.focus({preventScroll:true});$('cards').children[index]?.scrollIntoView({block:'start'})};
+
 render();
 })();

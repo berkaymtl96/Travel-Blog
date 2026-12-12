@@ -4,3 +4,8 @@
 .rail{scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
 @media(max-width:680px){#cards article{display:flex;flex-direction:column}#cards .copy{display:contents}#cards .copy>*{margin-left:17px;margin-right:17px}#cards .copy small{order:-3;margin-top:17px}#cards .copy h3{order:-2;margin-top:6px;margin-right:60px}#cards img{order:-1}#cards article{padding-bottom:18px}#cards .copy details{margin-top:0}#cards .copy .photo{margin-top:12px}}
 #day{margin:18px 0 32px;padding:20px;border-radius:18px;background:#e4eeea}#day select{margin:6px 6px 6px 0;max-width:100%}#day label{display:inline-block;margin-right:8px}#day strong{display:block}#day li{padding:5px 0}#day a{font-weight:600}
+#more{margin:28px auto 0;display:block;background:var(--sea);color:white}
+#shortcut,.arrival-link{padding:15px 20px;margin:12px 0;border-radius:12px;background:#e4eeea;font-weight:600}
+.airport article{padding:24px}.airport article h2{margin-top:8px}.airport li{margin-bottom:10px}.airport #result{overflow-wrap:anywhere}
+.reading .spot{padding:0}.spot .detail{padding:18px}.spot img{height:196px;object-fit:cover}.spot .photo{display:block;line-height:1.55}.reading .spot small{padding:0}.reading .spot h3{margin-top:6px}
+@media(min-width:681px) and (max-width:780px){nav{gap:9px;font-size:13px}}
