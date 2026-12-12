@@ -33,14 +33,23 @@ summary{cursor:pointer;min-height:48px;padding:.7rem 0;font-weight:650}details+d
 <meta name="twitter:image:alt" content="Maiden’s Tower on the Bosphorus">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://twoconts.com/#website","url":"https://twoconts.com/","name":"TwoConts","inLanguage":"en-GB"},{"@type":"WebPage","@id":"https://twoconts.com/transit#page","url":"https://twoconts.com/transit","name":"How to buy and top up an Istanbulkart | TwoConts","description":"Use a Biletmatik ticket machine, catch an Istanbul bus and take the Karaköy to Kadıköy ferry. Includes Turkish phrases and official timetables.","inLanguage":"en-GB","isPartOf":{"@id":"https://twoconts.com/#website"}}]}</script>
 <!-- end-tc-seo -->
-</head>
+<style>
+#credit,#speak{padding:1.2rem;border-radius:1rem;margin:1.25rem 0;background:#e2eeea}
+#credit h3,#speak h3{margin-top:0}
+#credit label{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.75rem 0}
+#credit input,#speak select,#credit button{font:inherit;border:1px solid #34716f;background:white;color:#13363b;border-radius:.65rem;min-height:48px;padding:.5rem}
+#credit input{width:7rem;max-width:45%;text-align:right}
+#credit button{padding-inline:1rem;cursor:pointer}
+#credit output,#phrase{display:block;background:#064c57;color:white;border-radius:.8rem;margin:1rem 0;padding:1rem;font-weight:600}
+#speak select{width:100%;margin-top:.5rem}#phrase{font:normal clamp(1.45rem,6vw,2rem)/1.3 Georgia,serif;overflow-wrap:anywhere}
+</style></head>
 <body>
 <header id="top"><div class="wrap">
 <div class="bar"><a class="brand" href="index.html">TwoConts</a><a href="index.html">← Explore Istanbul</a></div>
 <div class="tag">Getting around · Istanbul</div>
 <h1>Your first Istanbulkart</h1>
 <p>One rechargeable travel card gets you onto city buses, the metro, trams and public ferries. At the station, look for a ticket machine marked <strong lang="tr">Biletmatik</strong>.</p>
-<nav aria-label="Jump to"><a href="#buy">Buy a card</a><a href="#top-up">Top up</a><a href="#bus">Bus &amp; rail</a><a href="#ferry">Ferry</a><a href="#help">Get help</a></nav>
+<nav aria-label="Jump to"><a href="#buy">Buy a card</a><a href="#top-up">Top up</a><a href="#credit">Check credit</a><a href="#speak">Show Turkish</a><a href="#bus">Bus &amp; rail</a><a href="#ferry">Ferry</a><a href="#help">Get help</a></nav>
 </div></header>
 <main class="wrap"><p><a href="/airports">Just landed? Find a route from IST or SAW →</a></p>
 <section id="buy">
@@ -77,6 +86,33 @@ function draw(){choices.replaceChildren();if(n===items.length){quiz.textContent=
 const [question,options,correct,tip]=items[n];quiz.textContent=(n+1)+' / 5 · '+question;options.forEach((v,i)=>button(v,()=>{if(i!==correct){response.textContent='Try again. '+tip;return}response.textContent='Correct. '+tip;n++;draw();choices.firstElementChild.focus({preventScroll:true})}))}
 box.hidden=false;draw()})();
 </script><aside><strong>How much should I add?</strong><p>Allow for each leg, including your journey back. For example, a ferry from Karaköy to Kadıköy and back needs two ferry fares. Add any onward bus or metro trips separately. Check the <a href="https://sehirhatlari.istanbul/en/price-list">ferry fares</a> and <a href="https://www.metro.istanbul/en/SeferDurumlari/BiletUcretleri">rail fares</a> on the day.</p></aside>
+<form id="credit" hidden>
+<h3>Will my balance cover the trip?</h3>
+<p>Enter the fares for one person in Turkish lira. For a return ferry at the same price, enter the crossing fare twice. Add any other journeys together in the last box.</p>
+<label>Balance now (TL)<input inputmode="decimal" name="balance" placeholder="0.00" maxlength="10" required></label>
+<label>First fare (TL)<input inputmode="decimal" name="first" placeholder="Enter fare" maxlength="10" required></label>
+<label>Return fare (optional)<input inputmode="decimal" name="back" placeholder="0.00" maxlength="10"></label>
+<label>Other fares (optional)<input inputmode="decimal" name="extra" placeholder="0.00" maxlength="10"></label>
+<output aria-live="polite">Enter your balance and first fare.</output>
+<button type="reset">Start again</button>
+<p><small>This estimate uses your figures. It excludes card purchase costs and top-up fees. The machine may offer fixed amounts.</small></p>
+</form>
+<script>
+(()=>{
+const f=document.querySelector('#credit'),out=f.querySelector('output'),start=out.textContent;
+const money=n=>(n/100).toFixed(2)+' TL';
+f.onsubmit=e=>e.preventDefault();
+f.onreset=()=>out.textContent=start;
+f.oninput=()=>{
+const fields=Array.from(f.querySelectorAll('input'),i=>i.value.trim().replace(',','.'));
+if(fields.some(v=>v&&!/^\d{1,7}(\.\d{0,2})?$/.test(v))){out.textContent='Use positive amounts with up to two decimal places, such as 42,50.';return}
+const [balance,first,back,extra]=fields.map(v=>Math.round(Number(v)*100));
+if(!fields[0]||!first){out.textContent=start;return}
+const total=first+back+extra,diff=balance-total;
+out.textContent='Trip total '+money(total)+'. '+(diff<0?'Add at least '+money(-diff)+'.':'You have enough. Balance after travel '+money(diff)+'.');
+};f.hidden=false;
+})();
+</script>
 </section>
 <section id="bus">
 <div class="tag">On the move</div>
@@ -96,10 +132,30 @@ box.hidden=false;draw()})();
 <li>Confirm that the next sailing calls at <strong>Kadıköy</strong>. Several routes use the waterfront. Tap your card at the entrance gate and follow the boarding signs.</li>
 <li>For the journey back, switch to <strong>Kadıköy departures</strong> and check the last service to Karaköy before you head off for dinner.</li>
 </ol>
+<aside><strong>Once you step off the ferry</strong>
+<p>Walk into <a href="/area-kadikoy">Kadıköy</a> for lunch at Çiya Sofrası. If you fancy a Turkish coffee, look for Fazıl Bey nearby. Carry on to <a href="/area-moda">Moda</a> for a walk by the water and finish at the old pier. Short on time? Stay around the market and head back after coffee.</p>
+<a href="https://www.google.com/maps/dir/?api=1&amp;origin=Kadıköy+Karaköy+İskelesi+Kadıköy+Istanbul&amp;destination=Moda+İskelesi+Kadıköy+Istanbul&amp;waypoints=Çiya+Sofrası+Kadıköy%7CFazıl+Beyin+Türk+Kahvesi+Kadıköy&amp;travelmode=walking">Open the walk in Google Maps ↗</a></aside>
 </section>
 <section id="help">
 <div class="tag">At the station</div>
 <h2>Need a hand?</h2>
+<div id="speak" hidden><h3>Show this on your phone</h3>
+<label>What do you need to ask?
+<select>
+<option value="İstanbulkartıma para yüklemek istiyorum. Yardımcı olabilir misiniz?">Can you help me top up?</option>
+<option value="Nereden İstanbulkart alabilirim?">Where can I buy an Istanbulkart?</option>
+<option value="Makine paramı aldı ama bakiyem değişmedi. Yardımcı olabilir misiniz?">I paid but my balance didn’t change.</option>
+<option value="Bu otobüs Kadıköy’e gidiyor mu?">Does this bus go to Kadıköy?</option>
+<option value="Bir sonraki durakta inebilir miyim?">Can I get off at the next stop?</option>
+<option value="Kadıköy vapuru hangi iskeleden kalkıyor?">Which pier for the Kadıköy ferry?</option>
+<option value="Karaköy’e son vapur saat kaçta?">When’s the last ferry to Karaköy?</option>
+<option value="Asansör nerede?">Where’s the lift?</option>
+</select></label><div id="phrase" lang="tr" aria-live="polite"></div></div>
+<script>
+(()=>{const box=document.querySelector('#speak'),menu=box.querySelector('select');
+menu.onchange=()=>box.querySelector('#phrase').textContent=menu.value;
+menu.onchange();box.hidden=false})();
+</script>
 <details><summary>The machine only shows Turkish</summary>
 <dl><dt lang="tr">Kart satışı</dt><dd>Card sales</dd><dt lang="tr">Bakiye</dt><dd>Balance</dd><dt lang="tr">Yükleme</dt><dd>Top-up</dd><dt lang="tr">Nakit</dt><dd>Cash</dd><dt lang="tr">İptal</dt><dd>Cancel</dd><dt lang="tr">Yetersiz bakiye</dt><dd>Insufficient credit</dd><dt lang="tr">İskele</dt><dd>Pier</dd></dl>
 </details>
