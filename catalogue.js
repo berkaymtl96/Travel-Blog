@@ -220,6 +220,106 @@ const additions=[
   }
 ];
 const photos={
+  "pierre-loti-hill": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Pierre_Loti_Hill_-_View_of_the_Golden_Horn.jpg/960px-Pierre_Loti_Hill_-_View_of_the_Golden_Horn.jpg",
+    "imageAlt": "Golden Horn seen from Pierre Loti Hill",
+    "photoCredit": {
+      "label": "Alena Belova / Exhibo (https://exhibo.art) / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Pierre_Loti_Hill_-_View_of_the_Golden_Horn.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Resized and displayed cropped under the same licence"
+    }
+  },
+  "anadolu-hisari": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Anadolu_Hisar%C4%B1_Fortress.jpg/960px-Anadolu_Hisar%C4%B1_Fortress.jpg",
+    "imageAlt": "Anadolu Hisarı fortress",
+    "photoCredit": {
+      "label": "mike / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Anadolu_Hisar%C4%B1_Fortress.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Resized and displayed cropped under the same licence"
+    }
+  },
+  "dolmabahce-palace": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Istanbul_-_Dolmabah%C3%A7e_Palace.jpg/960px-Istanbul_-_Dolmabah%C3%A7e_Palace.jpg",
+    "imageAlt": "Dolmabahçe Palace",
+    "photoCredit": {
+      "label": "Jorge Franganillo / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Istanbul_-_Dolmabah%C3%A7e_Palace.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Resized and displayed cropped"
+    }
+  },
+  "crr-harbiye": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Cemal_Re%C5%9Fit_Rey_Concert_Hall_01.jpg/960px-Cemal_Re%C5%9Fit_Rey_Concert_Hall_01.jpg",
+    "imageAlt": "Cemal Reşit Rey Concert Hall",
+    "photoCredit": {
+      "label": "CeeGee / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Cemal_Re%C5%9Fit_Rey_Concert_Hall_01.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Resized and displayed cropped under the same licence"
+    }
+  },
+  "cengelkoy-cinaralti": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Garden_view_from_Tarihi_%C3%87%C4%B1naralt%C4%B1_Tea_Garden%2C_Istanbul%2C_2026.jpg/960px-Garden_view_from_Tarihi_%C3%87%C4%B1naralt%C4%B1_Tea_Garden%2C_Istanbul%2C_2026.jpg",
+    "imageAlt": "View from Tarihi Çınaraltı tea garden",
+    "photoCredit": {
+      "label": "Kutlusafa / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Garden_view_from_Tarihi_%C3%87%C4%B1naralt%C4%B1_Tea_Garden%2C_Istanbul%2C_2026.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Resized and displayed cropped"
+    }
+  },
+  "istanbul-toy-museum": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/MuzeumhracekIstanbul_budova.JPG/960px-MuzeumhracekIstanbul_budova.JPG",
+    "imageAlt": "Istanbul Toy Museum building",
+    "photoCredit": {
+      "label": "Warmice01 / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:MuzeumhracekIstanbul_budova.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Resized and displayed cropped under the same licence"
+    }
+  },
+  "mandabatmaz": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Mandabatmaz_(14099366479).jpg/960px-Mandabatmaz_(14099366479).jpg",
+    "imageAlt": "Turkish coffee at Mandabatmaz",
+    "photoCredit": {
+      "label": "Ryan Snyder / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Mandabatmaz_(14099366479).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Resized and displayed cropped"
+    }
+  },
+  "zorlu-psm": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Zorlu_Performans_Sanatlar%C4%B1_Merkezi_Be%C5%9Fikta%C5%9F_Istanbul%2C_Zorlu_Performing_Arts_Center%2C_Zorlu_PSM%2C_Hall_2022-05.jpg/960px-Zorlu_Performans_Sanatlar%C4%B1_Merkezi_Be%C5%9Fikta%C5%9F_Istanbul%2C_Zorlu_Performing_Arts_Center%2C_Zorlu_PSM%2C_Hall_2022-05.jpg",
+    "imageAlt": "Zorlu Performing Arts Centre hall",
+    "photoCredit": {
+      "label": "Josef Moser / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Zorlu_Performans_Sanatlar%C4%B1_Merkezi_Be%C5%9Fikta%C5%9F_Istanbul%2C_Zorlu_Performing_Arts_Center%2C_Zorlu_PSM%2C_Hall_2022-05.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Resized and displayed cropped under the same licence"
+    }
+  },
+  "kanaat-uskudar": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/%C3%9Csk%C3%BCdar_Kanaat_Lokantas%C4%B1_(34243555222).jpg/960px-%C3%9Csk%C3%BCdar_Kanaat_Lokantas%C4%B1_(34243555222).jpg",
+    "imageAlt": "Kanaat Lokantası in Üsküdar",
+    "photoCredit": {
+      "label": "John Lubbock / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%9Csk%C3%BCdar_Kanaat_Lokantas%C4%B1_(34243555222).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "changes": "Resized and displayed cropped under the same licence"
+    }
+  }
+,
   "yildiz-palace": {
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/YILDIZ_PALACE.jpg/960px-YILDIZ_PALACE.jpg",
     "imageAlt": "Staircase at Yıldız Palace",

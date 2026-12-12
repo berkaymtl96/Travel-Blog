@@ -1,5 +1,6 @@
 (()=>{
-let shown=12;
+let shown=12,compact=false;
+try{compact=localStorage.getItem("tc-compact")==="yes"}catch{}
 const $=id=>document.getElementById(id), d=window.TwoContsData, spots=d.places.concat(window.extraPlaces), labels={}, sides={}, categories=Object.fromEntries(d.categories.map(x=>[x.id,x.label])),key='twoconts-saved-places-v1';
 for(const [side,v] of Object.entries(d.sides))for(const a of v.areas){labels[a.id]=a.label;sides[a.id]=side}
 for(const p of window.extraPlaces){labels[p.area]=p.areaLabel;sides[p.area]=p.side}
@@ -11,10 +12,12 @@ if(area!='all')side=sides[area];
 $('query').value=param.get('q')||'';
 spots.sort((a,b)=>a.name.localeCompare(b.name,'tr'));
 function card(p){
-const c=p.photoCredit, image=p.image&&c?.license&&!p.imageCaption&&!p.affiliateLabel, src=p.source||p.sourceUrl, keep=saved.has(p.id), maps=p.mapUrl||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((p.id==='karakoy-after-rain'?'Tophane':p.name)+', '+labels[p.area]+', İstanbul');
-return '<article id="'+p.id+'">'+(image?'<img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.imageAlt||p.name)+'">':'')+'<button class="heart" data-id="'+p.id+'" aria-label="Save '+esc(p.name)+'" aria-pressed="'+keep+'">'+(keep?'♥':'♡')+'</button><div class="copy"><small>'+esc(labels[p.area])+' · '+esc(categories[p.category])+'</small><h3>'+esc(p.name)+'</h3><p>'+esc(p.description)+'</p><div class="actions">'+(!p.affiliateUrl||p.sourceUrl?'<a class="btn" href="'+esc(maps)+'">Open map ↗</a>':'')+(src&&!src.includes('commons.wikimedia')?'<a href="'+esc(src)+'">Visitor info ↗</a>':'')+'</div>'+(p.affiliateUrl?'<p class="ad"><b>Ad · Affiliate link</b> — TwoConts may earn a commission if you book, at no extra cost to you.<a rel="sponsored noopener" href="'+esc(p.affiliateUrl)+'">'+esc(p.affiliateLabel||'View on GetYourGuide')+' ↗</a></p>':'')+(image?'<div class="photo"><a href="'+esc(c.url)+'">'+esc(c.label)+'</a> '+(c.licenseUrl?'<a href="'+esc(c.licenseUrl)+'">'+esc(c.license)+'</a> ':esc(c.license))+esc(c.changes)+'</div>':'')+'</div></article>'}
+const c=p.photoCredit, image=!compact&&p.image&&c?.license&&!p.imageCaption&&!p.affiliateLabel, src=p.source||p.sourceUrl, keep=saved.has(p.id), maps=p.mapUrl||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((p.id==='karakoy-after-rain'?'Tophane':p.name)+', '+labels[p.area]+', İstanbul');
+return '<article id="'+p.id+'">'+(image?'<img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.imageAlt||p.name)+'">':'')+'<button class="heart" data-id="'+p.id+'" aria-label="Save '+esc(p.name)+'" aria-pressed="'+keep+'">'+(keep?'♥':'♡')+'</button><div class="copy"><small>'+(p.side==='asia'?'Asia':'Europe')+' · '+esc(labels[p.area])+' · '+esc(categories[p.category])+'</small><h3>'+esc(p.name)+'</h3><p>'+esc(p.description)+'</p><div class="actions">'+(!p.affiliateUrl||p.sourceUrl?'<a class="btn" href="'+esc(maps)+'">Open map ↗</a>':'')+(src&&!src.includes('commons.wikimedia')?'<a href="'+esc(src)+'">Visitor info ↗</a>':'')+'</div>'+(p.affiliateUrl?'<p class="ad"><b>Ad · Affiliate link</b> — TwoConts may earn a commission if you book, at no extra cost to you.<a rel="sponsored noopener" href="'+esc(p.affiliateUrl)+'">'+esc(p.affiliateLabel||'View on GetYourGuide')+' ↗</a></p>':'')+(image?'<div class="photo"><a href="'+esc(c.url)+'">'+esc(c.label)+'</a> '+(c.licenseUrl?'<a href="'+esc(c.licenseUrl)+'">'+esc(c.license)+'</a> ':esc(c.license))+esc(c.changes)+'</div>':'')+'</div></article>'}
 $('share').onclick=async()=>{const text='My Istanbul picks\n'+visible.map(p=>p.name+' · '+labels[p.area]+' '+new URL('index.html?q='+encodeURIComponent(p.name)+'#discover',location.href)).join('\n');try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('shared').textContent='Copied to clipboard.'}}catch(e){if(e.name!=='AbortError')$('shared').textContent=text}};
 function render(preserve=false){
+$('cards').classList.toggle('compact',compact);
+$('compact').setAttribute('aria-pressed',String(compact));
 if(preserve!==true)shown=12;
 $('shared').textContent='';$('areaPage').hidden=area==='all';$('areaPage').href='area-'+area+'.html';
 const q=norm($('query').value.trim()).split(/\s+/);
@@ -62,6 +65,7 @@ $('cats').onclick=e=>{if(e.target.dataset.cat){cat=e.target.dataset.cat;render()
 $('saved').onclick=$('mobileSaved').onclick=()=>{const v=!only;clear();only=v;focusList()};
 $('reset').onclick=()=>{clear();showMap=false;render()};
 $('cards').onclick=e=>{const id=e.target.dataset.id;if(!id)return;saved.has(id)?saved.delete(id):saved.add(id);let ok=true;try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{ok=false}render(true);if(!ok)$('count').textContent+=' · Saves only last until you reload this page.';document.getElementById(id)?.querySelector('button').focus({preventScroll:true})};
+$('compact').onclick=()=>{compact=!compact;try{localStorage.setItem('tc-compact',compact?'yes':'no')}catch{}render(true)};
 $('mapToggle').onclick=()=>{showMap=!showMap;render(true)};
 $('more').onclick=()=>{let index=shown;shown+=12;render(true);$('cards').children[index]?.querySelector('button')?.focus({preventScroll:true});$('cards').children[index]?.scrollIntoView({block:'start'})};
 

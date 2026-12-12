@@ -1,10 +1,10 @@
-// Use the original only if a Commons thumbnail is unavailable.
+// Keep failed thumbnails within a mobile-sized download budget.
 document.addEventListener('error',event=>{
   const img=event.target;
   if(img.tagName!=='IMG'||!img.closest('article'))return;
   const src=img.getAttribute('src')||'';
-  if(src.startsWith('https://upload.wikimedia.org/wikipedia/commons/thumb/')){
-    img.src=src.replace('/thumb/','/').split('/960px-')[0];
+  if(src.startsWith('https://upload.wikimedia.org/wikipedia/commons/thumb/')&&src.includes('/960px-')){
+    img.src=src.replace('/960px-','/500px-');
     return;
   }
   img.hidden=true;
