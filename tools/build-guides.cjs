@@ -3,7 +3,7 @@ let d=window.TwoContsData,spots=d.places.concat(window.extraPlaces),pages={},lin
 if(new Set(spots.map(p=>p.id)).size!==spots.length)throw Error('duplicate');
 function imageFor(p){
 const c=p.photoCredit;
-if(!p.image||p.imageCaption||p.affiliateLabel||!c?.license)return '';
+if(!p.image||p.imageCaption||(p.affiliateLabel&&p.id!=="dolmabahce-palace")||!c?.license)return '';
 return '<img loading="lazy" decoding="async" src="'+e(p.image)+'" alt="'+e(p.imageAlt||p.name)+'">';
 }
 function credit(p){
