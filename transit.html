@@ -16,7 +16,7 @@ section{padding:1.8rem 0 1.35rem;border-bottom:1px solid #d5dad4}ol{padding-left
 summary{cursor:pointer;min-height:48px;padding:.7rem 0;font-weight:650}details+details{border-top:1px solid #dadcd6}dl{display:grid;grid-template-columns:1fr 1fr;gap:.65rem 1rem}dt{font-weight:650}dd{margin:0}footer{font-size:.9rem;padding:1.5rem 0 3rem}footer a{padding:.75rem 0}
 @media print{header,aside{background:white;color:black}header .tag,header a{color:black}nav,.bar{display:none}section{break-inside:avoid}details>*{display:block}}
 </style>
-</head>
+<style>#practice{background:#073f4b;color:#fff;border-radius:20px;padding:22px;margin-top:24px}#practice h3{margin:4px 0;color:#ffe1b4;font-size:24px}#practice button{padding:12px 15px;border:1px solid #fff9;border-radius:22px;color:white;background:transparent;cursor:pointer;font:inherit;margin:5px 5px 5px 0;min-height:44px}#practice button:hover,#practice button:focus-visible{background:#fff;color:#064c57}#practice p,#practice small{color:white}#response{min-height:44px}#quiz{font-weight:bold}</style></head>
 <body>
 <header id="top"><div class="wrap">
 <div class="bar"><a class="brand" href="index.html">TwoConts</a><a href="index.html">← Explore Istanbul</a></div>
@@ -46,7 +46,20 @@ summary{cursor:pointer;min-height:48px;padding:.7rem 0;font-weight:650}details+d
 <li><strong>Add travel credit.</strong> Follow the prompts for cash or bank card. Check the amount in TL and any fee before confirming.</li>
 <li><strong>Wait for confirmation.</strong> Check the updated balance, then take your Istanbulkart and any receipt.</li>
 </ol>
-<aside><strong>How much should I add?</strong><p>Allow for each leg, including your journey back. For example, a ferry from Karaköy to Kadıköy and back needs two ferry fares. Add any onward bus or metro trips separately. Check the <a href="https://sehirhatlari.istanbul/en/price-list">ferry fares</a> and <a href="https://www.metro.istanbul/en/SeferDurumlari/BiletUcretleri">rail fares</a> on the day.</p></aside>
+<div id="practice" hidden><small>PRACTICE ONLY · NO PAYMENT</small><h3>Try a top-up</h3><p>This is a practice exercise. Real Biletmatik screens vary.</p><div aria-live="polite" id="quiz"></div><div id="choices"></div><p id="response" role="status"></p></div>
+<script>
+(()=>{let n=0;const items=[
+['You already have an Istanbulkart. Where does it go?',['On the marked card reader','In the banknote slot'],0,'Keep the card on the reader while the machine updates it.'],
+['Which word means balance?',['İptal','Bakiye'],1,'Bakiye is the travel credit on your card. İptal means cancel.'],
+['You want to add credit. Which option fits?',['Kart satışı','Yükleme'],1,'Kart satışı means card sales. Choose Yükleme to add travel credit.'],
+['Before confirming, what should you check?',['Amount in TL and any fee','Just the colour of the button'],0,'Check the amount and follow the payment options shown.'],
+['The screen says the card is updating. What next?',['Remove the card immediately','Wait for the new balance'],1,'Wait for confirmation, then collect your card and receipt.']];
+const box=document.getElementById('practice'),quiz=document.getElementById('quiz'),choices=document.getElementById('choices'),response=document.getElementById('response');
+function button(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;choices.append(b)}
+function draw(){choices.replaceChildren();if(n===items.length){quiz.textContent='Complete! You’re ready to follow the prompts at the machine.';button('Practise again',()=>{n=0;response.textContent='';draw()});return}
+const [question,options,correct,tip]=items[n];quiz.textContent=(n+1)+' / 5 · '+question;options.forEach((v,i)=>button(v,()=>{if(i!==correct){response.textContent='Try again. '+tip;return}response.textContent='Correct. '+tip;n++;draw();choices.firstElementChild.focus({preventScroll:true})}))}
+box.hidden=false;draw()})();
+</script><aside><strong>How much should I add?</strong><p>Allow for each leg, including your journey back. For example, a ferry from Karaköy to Kadıköy and back needs two ferry fares. Add any onward bus or metro trips separately. Check the <a href="https://sehirhatlari.istanbul/en/price-list">ferry fares</a> and <a href="https://www.metro.istanbul/en/SeferDurumlari/BiletUcretleri">rail fares</a> on the day.</p></aside>
 </section>
 <section id="bus">
 <div class="tag">On the move</div>
