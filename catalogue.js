@@ -2,6 +2,19 @@
 (()=>{
 const additions=[
   {
+  "id": "uncular-gastronomi-sokagi",
+  "area": "uskudar",
+  "areaLabel": "Üsküdar",
+  "side": "asia",
+  "category": "food",
+  "name": "Uncular Gastronomi Sokağı · Üsküdar Food Street",
+  "description": "Walk along Uncular Caddesi towards Yeni Valide Mosque. This stretch of former hardware shops now has cafés and restaurants. For grilled meatballs, look for Altı Üstü Kırk Köfte.",
+  "tip": "Arrive by ferry, browse the menus before you pick a table, then head back to the waterfront and walk towards Salacak for a view of Maiden’s Tower.",
+  "kicker": "Üsküdar Gastronomy Street",
+  "source": "https://www.uskudar.bel.tr/tr/main/pages/uncular-gastronomi-sokagi/691",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C3%9Csk%C3%BCdar%20Gastronomi%20Soka%C4%9F%C4%B1%2C%20Uncular%20Caddesi%2C%20Mimar%20Sinan%2C%20%C3%9Csk%C3%BCdar%2C%20%C4%B0stanbul"
+},
+  {
     "id": "pandeli",
     "area": "eminonu",
     "areaLabel": "Eminönü",
