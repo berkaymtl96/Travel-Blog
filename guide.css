@@ -9,3 +9,5 @@
 .airport article{padding:24px}.airport article h2{margin-top:8px}.airport li{margin-bottom:10px}.airport #result{overflow-wrap:anywhere}
 .reading .spot{padding:0}.spot .detail{padding:18px}.spot img{height:196px;object-fit:cover}.spot .photo{display:block;line-height:1.55}.reading .spot small{padding:0}.reading .spot h3{margin-top:6px}
 @media(min-width:681px) and (max-width:780px){nav{gap:9px;font-size:13px}}
+
+.berkay{border-left:4px solid #a43f24;padding:16px 20px;background:#f4eadb;color:#173c41;margin:22px 0;border-radius:0 12px 12px 0}.berkay p{margin:6px 0}.berkay a{font-weight:600}.berkay b{color:#8f391d}
