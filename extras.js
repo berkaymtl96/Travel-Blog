@@ -6,7 +6,7 @@ window.extraPlaces = [
     "areaLabel": "Karaköy",
     "category": "food",
     "name": "Karaköy Güllüoğlu",
-    "description": "Order a few pieces of pistachio and walnut baklava to share before your waterfront walk.",
+    "description": "Bakery selling pistachio and walnut baklava.",
     "tip": "Look for number 67 on Kemankeş Caddesi. Ask what is in each variety if you have allergies.",
     "source": "https://www.karakoygulluoglu.com/en/contact-us",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Karak%C3%B6y%20G%C3%BCll%C3%BCo%C4%9Flu%20Kemanke%C5%9F%20Cd%20No%3A67%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -18,7 +18,7 @@ window.extraPlaces = [
     "areaLabel": "Galata",
     "category": "nightlife",
     "name": "Nardis Jazz Club",
-    "description": "A small jazz venue just downhill from Galata Tower, ideal for an evening built around a live set.",
+    "description": "Jazz venue downhill from Galata Tower.",
     "tip": "Choose the artist and date first, then plan dinner around the performance.",
     "source": "https://www.nardisjazz.com/en/the-story-of-nardis/",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nardis%20Jazz%20Club%20Galata%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -30,7 +30,7 @@ window.extraPlaces = [
     "areaLabel": "Fener & Balat",
     "category": "food",
     "name": "Agora Meyhanesi",
-    "description": "Finish your Balat walk with an unhurried meyhane dinner of shared meze and hot dishes.",
+    "description": "Traditional meyhane serving meze and hot dishes.",
     "tip": "Choose the Balat menu and confirm your table at 185 Mürselpaşa Caddesi.",
     "source": "https://agora1890.com/menu-balat/",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Agora%20Meyhanesi%20Balat%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -42,7 +42,7 @@ window.extraPlaces = [
     "areaLabel": "Karaköy",
     "category": "culture",
     "name": "Salt Galata",
-    "description": "On Bankalar Caddesi, the former Imperial Ottoman Bank headquarters now hosts exhibitions and research spaces.",
+    "description": "Exhibitions and a research library in the former Imperial Ottoman Bank headquarters.",
     "tip": "Pair a visit with the nearby Camondo Stairs. Check which exhibitions are running first.",
     "source": "https://saltonline.org/en/salt-galata",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Salt%20Galata%20Bankalar%20Caddesi%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -54,7 +54,7 @@ window.extraPlaces = [
     "areaLabel": "Çukurcuma",
     "category": "culture",
     "name": "Museum of Innocence",
-    "description": "Everyday objects tell a story of Istanbul through the world of Orhan Pamuk’s novel. Leave time to browse the antique shops nearby.",
+    "description": "Objects connected to Orhan Pamuk’s novel of the same name.",
     "tip": "Look for the entrance on Dalgıç Çıkmazı, just off Çukurcuma Caddesi.",
     "source": "https://www.masumiyetmuzesi.org/en/zi-yaret-g%C3%BCn-ve-saatleri",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Masumiyet%20M%C3%BCzesi%20%C3%87ukurcuma%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -66,7 +66,7 @@ window.extraPlaces = [
     "areaLabel": "Eminönü",
     "category": "shopping",
     "name": "Spice Bazaar",
-    "description": "Behind the waterfront by the New Mosque, the Egyptian Bazaar brings together stalls of spices, tea and sweets.",
+    "description": "Covered market behind the New Mosque with spice and food stalls.",
     "tip": "Ask for the price per 100 grams before anything is weighed or boxed.",
     "source": "https://istanbul.ktb.gov.tr/TR-276968/fatih-misir-carsisi---baharat-hediyelik-esya.html",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=M%C4%B1s%C4%B1r%20%C3%87ar%C5%9F%C4%B1s%C4%B1%20Emin%C3%B6n%C3%BC%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -78,7 +78,7 @@ window.extraPlaces = [
     "areaLabel": "Sultanahmet",
     "category": "culture",
     "name": "Topkapı Palace",
-    "description": "Walk through successive courtyards of the Ottoman palace and make time for the views from the terraces.",
+    "description": "Ottoman palace complex with courtyards overlooking the Bosphorus.",
     "tip": "Check which ticket covers the Harem before joining the queue. Leave half a day if you want to explore slowly.",
     "source": "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Topkap%C4%B1%20Saray%C4%B1%20Fatih%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -90,7 +90,7 @@ window.extraPlaces = [
     "areaLabel": "Şişli",
     "category": "nightlife",
     "name": "Cemal Reşit Rey Concert Hall",
-    "description": "For a seated evening of live music, look through the programme at this concert hall in Harbiye.",
+    "description": "Concert hall in Şişli with a changing programme of live music.",
     "tip": "Search for the initials CRR on local event listings. Confirm the performance date and venue before booking.",
     "source": "https://crrkonsersalonu.ibb.istanbul/Home/contact?CRRLang=en-US",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cemal%20Re%C5%9Fit%20Rey%20Konser%20Salonu%20%C5%9Ei%C5%9Fli%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -102,7 +102,7 @@ window.extraPlaces = [
     "areaLabel": "Beşiktaş",
     "category": "shopping",
     "name": "İstanbul Kitapçısı at Beşiktaş Pier",
-    "description": "The historic ferry pier has a bookshop where you can browse Istanbul titles while waiting to cross the water.",
+    "description": "Bookshop at the ferry pier selling books about Istanbul.",
     "tip": "Look for the historic Beşiktaş pier and check the departure board before settling in.",
     "source": "https://www.istanbulkitapcisi.com/besiktas-subesi",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C4%B0stanbul%20Kitap%C3%A7%C4%B1s%C4%B1%20Be%C5%9Fikta%C5%9F%20%C4%B0skelesi%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -114,7 +114,7 @@ window.extraPlaces = [
     "areaLabel": "Beşiktaş",
     "category": "hidden",
     "name": "Yıldız Park",
-    "description": "Follow the wooded paths between historic pavilions for a slower afternoon away from the busy Beşiktaş waterfront.",
+    "description": "Wooded park with paths connecting historic pavilions.",
     "tip": "The paths climb in places. Pick a short loop if you are walking on to Ortaköy.",
     "source": "https://visit.istanbul/yildiz-park",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Y%C4%B1ld%C4%B1z%20Park%C4%B1%20Be%C5%9Fikta%C5%9F%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -126,7 +126,7 @@ window.extraPlaces = [
     "areaLabel": "Kadıköy",
     "category": "food",
     "name": "Çiya Sofrası",
-    "description": "A stop in the Kadıköy market for regional Anatolian cooking. The changing menu makes it worth asking what is in the pots today.",
+    "description": "Regional Anatolian dishes in Kadıköy’s market district.",
     "tip": "Look for the Sofrası sign. Çiya has several nearby restaurants with different menus.",
     "source": "https://www.ciya.com.tr/",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C3%87iya%20Sofras%C4%B1%20Kad%C4%B1k%C3%B6y%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -138,7 +138,7 @@ window.extraPlaces = [
     "areaLabel": "Kadıköy",
     "category": "nightlife",
     "name": "Karga",
-    "description": "On Kadife Street, this multi-floor bar brings music and alternative arts events together in the heart of Kadıköy.",
+    "description": "Multi-storey bar and arts venue on Kadife Street.",
     "tip": "Check the programme for upstairs events and plan your journey back before the evening starts.",
     "source": "https://www.kadyagrup.com.tr/karga",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Karga%20Bar%20Kad%C4%B1k%C3%B6y%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -150,7 +150,7 @@ window.extraPlaces = [
     "areaLabel": "Moda",
     "category": "culture",
     "name": "Barış Manço House",
-    "description": "Step inside the former Moda home of Turkish musician Barış Manço to explore his life through personal belongings and music.",
+    "description": "Museum in the former Moda home of musician Barış Manço.",
     "tip": "Listen to one of his songs before visiting, then continue to the Moda shoreline.",
     "source": "https://barismanco.kadikoy.bel.tr/",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bar%C4%B1%C5%9F%20Man%C3%A7o%20Evi%20Moda%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -162,7 +162,7 @@ window.extraPlaces = [
     "areaLabel": "Üsküdar",
     "category": "bosphorus",
     "name": "Maiden’s Tower",
-    "description": "This small tower stands on its own islet off Üsküdar. The Salacak shore gives you a view across the water without a ticket.",
+    "description": "Tower on an islet off the Salacak shore.",
     "tip": "For an interior visit, check the official boat departure point and operating conditions on the day.",
     "source": "https://kizkulesi.gov.tr/en/visit",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=K%C4%B1z%20Kulesi%20%C3%9Csk%C3%BCdar%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -174,7 +174,7 @@ window.extraPlaces = [
     "areaLabel": "Kuzguncuk",
     "category": "food",
     "name": "İsmet Baba",
-    "description": "Seasonal fish and traditional meze on the Kuzguncuk waterfront make this a natural finish to a walk down İcadiye Street.",
+    "description": "Fish and meze restaurant on the Kuzguncuk waterfront.",
     "tip": "Ask whether the fish is priced by portion or by weight and confirm the total before ordering.",
     "source": "https://ismetbaba.com/en/",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C4%B0smet%20Baba%20Kuzguncuk%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -186,7 +186,7 @@ window.extraPlaces = [
     "areaLabel": "Çengelköy",
     "category": "cafes",
     "name": "Tarihi Çınaraltı",
-    "description": "Order tea beneath the old plane tree and watch the boats go by at this Bosphorus tea garden.",
+    "description": "Bosphorus tea garden beneath a historic plane tree.",
     "tip": "If the waterfront tables are taken, sit under the tree and take your photos from the shore afterwards.",
     "source": "https://www.cengelkoycinaralti.com/",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tarihi%20%C3%87%C4%B1naralt%C4%B1%20%C3%87engelk%C3%B6y%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
@@ -198,7 +198,7 @@ window.extraPlaces = [
     "areaLabel": "Göztepe",
     "category": "culture",
     "name": "Istanbul Toy Museum",
-    "description": "Explore miniature worlds and toys from different generations in a Göztepe mansion. A useful rainy-day option for families.",
+    "description": "Collection of toys from different countries and eras in a Göztepe mansion.",
     "tip": "Use the Turkish name İstanbul Oyuncak Müzesi when looking up directions and check school group visiting arrangements.",
     "source": "https://istanbuloyuncakmuzesi.com/en/pages/iletisim",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C4%B0stanbul%20Oyuncak%20M%C3%BCzesi%20G%C3%B6ztepe%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"

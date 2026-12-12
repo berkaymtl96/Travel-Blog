@@ -9,12 +9,10 @@ let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'
 let side=['europe','asia'].includes(param.get('side'))?param.get('side'):'all',area=Object.hasOwn(labels,param.get('area'))?param.get('area'):'all',cat=Object.hasOwn(categories,param.get('category'))?param.get('category'):'all',only=false,showMap=false,map,markers,visible=[];
 if(area!='all')side=sides[area];
 $('query').value=param.get('q')||'';
-const rank=['galata-tower','moda-seaside-walk','ortakoy-mosque','balat-colourful-houses','uskudar-sunset-shore','istanbul-modern','blue-mosque','muze-gazhane','galata-bridge'];
-const score=p=>rank.includes(p.id)?rank.indexOf(p.id):p.image&&p.photoCredit?.license&&!p.imageCaption?12:p.affiliateUrl?25:16;
-spots.sort((a,b)=>score(a)-score(b));
+spots.sort((a,b)=>a.name.localeCompare(b.name,'tr'));
 function card(p){
 const c=p.photoCredit, image=p.image&&c?.license&&!p.imageCaption&&!p.affiliateLabel, src=p.source||p.sourceUrl, keep=saved.has(p.id), maps=p.mapUrl||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((p.id==='karakoy-after-rain'?'Tophane':p.name)+', '+labels[p.area]+', İstanbul');
-return '<article id="'+p.id+'">'+(image?'<img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.imageAlt||p.name)+'">':'')+'<button class="heart" data-id="'+p.id+'" aria-label="Save '+esc(p.name)+'" aria-pressed="'+keep+'">'+(keep?'♥':'♡')+'</button><div class="copy"><small>'+esc(labels[p.area])+' · '+esc(categories[p.category])+'</small><h3>'+esc(p.name)+'</h3><p>'+esc(p.description)+'</p><details><summary>Local tip</summary><p>'+esc(p.tip)+'</p></details><div class="actions">'+(!p.affiliateUrl||p.sourceUrl?'<a class="btn" href="'+esc(maps)+'">Open map ↗</a>':'')+(src&&!src.includes('commons.wikimedia')?'<a href="'+esc(src)+'">Visitor info ↗</a>':'')+'</div>'+(p.affiliateUrl?'<p class="ad"><b>Ad · Affiliate link</b> — TwoConts may earn a commission if you book, at no extra cost to you.<a rel="sponsored noopener" href="'+esc(p.affiliateUrl)+'">'+esc(p.affiliateLabel||'View on GetYourGuide')+' ↗</a></p>':'')+(image?'<div class="photo"><a href="'+esc(c.url)+'">'+esc(c.label)+'</a> '+(c.licenseUrl?'<a href="'+esc(c.licenseUrl)+'">'+esc(c.license)+'</a> ':esc(c.license))+esc(c.changes)+'</div>':'')+'</div></article>'}
+return '<article id="'+p.id+'">'+(image?'<img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.imageAlt||p.name)+'">':'')+'<button class="heart" data-id="'+p.id+'" aria-label="Save '+esc(p.name)+'" aria-pressed="'+keep+'">'+(keep?'♥':'♡')+'</button><div class="copy"><small>'+esc(labels[p.area])+' · '+esc(categories[p.category])+'</small><h3>'+esc(p.name)+'</h3><p>'+esc(p.description)+'</p><div class="actions">'+(!p.affiliateUrl||p.sourceUrl?'<a class="btn" href="'+esc(maps)+'">Open map ↗</a>':'')+(src&&!src.includes('commons.wikimedia')?'<a href="'+esc(src)+'">Visitor info ↗</a>':'')+'</div>'+(p.affiliateUrl?'<p class="ad"><b>Ad · Affiliate link</b> — TwoConts may earn a commission if you book, at no extra cost to you.<a rel="sponsored noopener" href="'+esc(p.affiliateUrl)+'">'+esc(p.affiliateLabel||'View on GetYourGuide')+' ↗</a></p>':'')+(image?'<div class="photo"><a href="'+esc(c.url)+'">'+esc(c.label)+'</a> '+(c.licenseUrl?'<a href="'+esc(c.licenseUrl)+'">'+esc(c.license)+'</a> ':esc(c.license))+esc(c.changes)+'</div>':'')+'</div></article>'}
 $('share').onclick=async()=>{const text='My Istanbul picks\n'+visible.map(p=>p.name+' · '+labels[p.area]+' '+new URL('index.html?q='+encodeURIComponent(p.name)+'#discover',location.href)).join('\n');try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('shared').textContent='Copied to clipboard.'}}catch(e){if(e.name!=='AbortError')$('shared').textContent=text}};
 function render(preserve=false){
 if(preserve!==true)shown=12;
@@ -29,9 +27,9 @@ const has=(p,k)=>p.category===k||p.secondaryCategories?.includes(k);
 const cats=Object.keys(categories).filter(k=>k==='all'||pool.some(p=>has(p,k)));
 if(!cats.includes(cat))cat='all';
 $('cats').innerHTML=cats.map(k=>'<button data-cat="'+k+'" aria-pressed="'+(cat===k)+'">'+categories[k]+'</button>').join('');
-visible=pool.filter(p=>(cat==='all'||has(p,cat))&&q.every(word=>norm([p.name,p.description,p.tip,labels[p.area],categories[p.category],p.kicker].join(' ')).includes(word)));
+visible=pool.filter(p=>(cat==='all'||has(p,cat))&&q.every(word=>norm([p.name,p.description,labels[p.area],categories[p.category],p.kicker].join(' ')).includes(word)));
 $('title').textContent=only?'Saved places':labels[area]||({all:'Explore Istanbul',europe:'European side',asia:'Asian side'})[side];
-$('intro').textContent=area==='all'?'':d.editorial.intros[area]||'';
+$('intro').textContent='';
 $('count').textContent=visible.length+' result'+(visible.length===1?'':'s')+(showMap?' · Approximate neighbourhood centres. Tap a circle to filter.':'');
 $('share').hidden=!only||!visible.length;
 const term=q.join(' '),travel=/^(airport(s)?|ist|saw|transfer(s)?|istanbul airport|sabiha|istanbulkart|bus|metro|ferry|transport|taksim|top up|ticket machine)$/.test(term);

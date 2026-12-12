@@ -13,7 +13,7 @@
       category: "shopping", secondaryCategories: ["hidden"],
       name: "Grand Bazaar: From Rooftops to the Secret Passages",
       kicker: "Guided market and hidden-passage walk",
-      description: "Explore the Grand Bazaar district with a guide, discovering traditional shops, artisan workshops and historic courtyards. The experience includes rooftop access for a different perspective on the market.",
+      description: "Guided tour of the Grand Bazaar district and its shops.",
       tip: "Check your chosen option for the meeting point, route and current inclusions. Itineraries may change.",
       affiliateUrl: "https://www.getyourguide.com/istanbul-l56/tour-of-grand-bazaarfrom-rooftops-to-the-secret-passages-t643510/?partner_id=GTFXDFQ&utm_medium=online_publisher"
     });
@@ -24,7 +24,7 @@
       id: "sultanahmet-three-landmarks-tour", side: "europe", area: "sultanahmet", category: "culture",
       name: "Blue Mosque, Hagia Sophia & Basilica Cistern Tour",
       kicker: "Three Sultanahmet landmarks with a guide",
-      description: "Explore three of the old city’s major landmarks on a small-group guided tour. The listing includes pre-reserved Hagia Sophia and Basilica Cistern admission alongside a visit to the Blue Mosque.",
+      description: "Small-group tour of three historic sites in Sultanahmet.",
       tip: "Check your selected option for the meeting point, language, admission details and visitor requirements before booking.",
       image: photo && photo.image, imageAlt: "Blue Mosque, one of the landmarks on this tour",
       photoCredit: photo && photo.photoCredit,
@@ -47,7 +47,7 @@
     {
       id: "uskudar-bosphorus-zipline", side: "asia", area: "uskudar", category: "bosphorus",
       name: "Zipline Adventure with Bosphorus Views", kicker: "Nakkaştepe Park · Üsküdar",
-      description: "Ride a zipline over Nakkaştepe Park with views towards the Bosphorus and Istanbul’s skyline. The experience takes place within the park, with equipment and an orientation provided by the operator.",
+      description: "Zipline over Nakkaştepe Park overlooking the Bosphorus.",
       tip: "Check current operating conditions, participant requirements and meeting instructions before booking.",
       affiliateLabel: "Book the Nakkaştepe zipline",
       affiliateUrl: "https://www.getyourguide.com/istanbul-l56/istanbul-zipline-with-bosphorus-view-t438955/?partner_id=GTFXDFQ&utm_medium=online_publisher"
@@ -55,7 +55,7 @@
     {
       id: "sultanahmet-sand-coffee-workshop", side: "europe", area: "sultanahmet", category: "cafes", secondaryCategories: ["culture"],
       name: "Sand-Brewed Turkish Coffee Workshop", kicker: "A hands-on coffee experience in Sultanahmet",
-      description: "Learn how Turkish coffee is prepared using heated sand, explore its cultural significance and taste the finished coffee. A short workshop to pair with a day in the old city.",
+      description: "Workshop on making Turkish coffee using heated sand.",
       tip: "The listed meeting point is Villa Sphendone Suites in Sultanahmet. Follow the venue and arrival instructions on your booking confirmation.",
       affiliateLabel: "Book the Turkish coffee workshop",
       affiliateUrl: "https://www.getyourguide.com/istanbul-l56/istanbul-sand-brewed-turkish-coffee-workshop-in-old-town-t980464/?partner_id=GTFXDFQ&utm_medium=online_publisher"
@@ -63,7 +63,7 @@
     {
       id: "fener-balat-walking-tour", side: "europe", area: "balat", category: "culture", secondaryCategories: ["hidden"],
       name: "Fener & Balat Guided Walking Tour", kicker: "Historic streets and neighbourhood heritage",
-      description: "Walk through Fener and Balat with a guide to explore colourful streets and the neighbourhoods’ Greek, Armenian, Jewish and Bulgarian heritage. Discover religious landmarks and the stories behind the area’s historic buildings.",
+      description: "Guided walk through the streets of Fener and Balat.",
       tip: "Check the current meeting point and itinerary on your booking. Wear comfortable shoes for the neighbourhood’s slopes and follow visitor guidance at religious sites.",
       image: balatPhoto && balatPhoto.image, imageAlt: "Colourful houses in Balat", photoCredit: balatPhoto && balatPhoto.photoCredit,
       affiliateLabel: "Book the Fener & Balat walking tour",
@@ -72,7 +72,7 @@
     {
       id: "laleli-private-turkish-bath", side: "europe", area: "laleli", category: "culture",
       name: "Private Turkish Bath, Massage & Spa in the Old City", kicker: "A hammam experience in Laleli",
-      description: "Take a break from sightseeing with a Turkish bath experience featuring a body scrub and foam treatment. Massage options vary by package. Bath and massage rooms are private for your booking; sauna, steam room and waiting areas are shared.",
+      description: "Private hammam experience with a body scrub and massage.",
       tip: "Check your selected package for the exact venue, treatment duration and what is included. Follow the provider’s preparation instructions.",
       affiliateLabel: "Book the Turkish bath & spa experience",
       affiliateUrl: "https://www.getyourguide.com/istanbul-l56/istanbul-private-turkish-bath-massage-and-spa-in-old-city-t593344/?partner_id=GTFXDFQ&utm_medium=online_publisher"
@@ -82,5 +82,5 @@
     if (!data.places.some(place => place.id === experience.id)) data.places.push(experience);
   });
 data.places.find(p=>p.id==='galata-tower').affiliateUrl="https://www.getyourguide.com/istanbul-l56/istanbul-galata-tower-entry-ticket-with-audio-guide-t446343/?partner_id=GTFXDFQ&utm_medium=online_publisher";
-data.places.push({id:"two-continents-food",name:"Street food across two continents",category:"food",side:"europe",area:"karakoy",description:"Start in Karaköy and cross to Kadıköy with a guide.",tip:"Budget separately for food, drinks and transport. Check the meeting point before leaving.",affiliateUrl:"https://www.getyourguide.com/istanbul-l56/taste-of-istanbul-food-tour-street-food-culture-t1361409/?partner_id=GTFXDFQ&utm_medium=online_publisher"});
+data.places.push({id:"two-continents-food",name:"Street food across two continents",category:"food",side:"europe",area:"karakoy",description:"Guided food tour from Karaköy to Kadıköy.",tip:"Budget separately for food, drinks and transport. Check the meeting point before leaving.",affiliateUrl:"https://www.getyourguide.com/istanbul-l56/taste-of-istanbul-food-tour-street-food-culture-t1361409/?partner_id=GTFXDFQ&utm_medium=online_publisher"});
 })();
