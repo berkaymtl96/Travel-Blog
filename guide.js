@@ -1,0 +1,63 @@
+(()=>{
+const $=id=>document.getElementById(id), d=window.TwoContsData, spots=d.places.concat(window.extraPlaces), labels={}, sides={}, categories=Object.fromEntries(d.categories.map(x=>[x.id,x.label])),key='twoconts-saved-places-v1';
+for(const [side,v] of Object.entries(d.sides))for(const a of v.areas){labels[a.id]=a.label;sides[a.id]=side}
+for(const p of window.extraPlaces){labels[p.area]=p.areaLabel;sides[p.area]=p.side}
+const centres={karakoy:[41.024,28.976],galata:[41.026,28.974],besiktas:[41.043,29.006],sariyer:[41.167,29.057],eyupsultan:[41.048,28.934],beyoglu:[41.033,28.977],sirkeci:[41.015,28.976],ortakoy:[41.048,29.027],balat:[41.032,28.948],sultanahmet:[41.006,28.977],sisli:[41.06,28.987],zeyrek:[41.02,28.957],beyazit:[41.01,28.965],laleli:[41.01,28.955],moda:[40.981,29.025],kadikoy:[40.99,29.026],uskudar:[41.026,29.016],kuzguncuk:[41.037,29.03],beylerbeyi:[41.045,29.046],kandilli:[41.075,29.058],beykoz:[41.132,29.09],camlica:[41.027,29.068],atasehir:[40.99,29.123],sultanbeyli:[40.96,29.269],cukurcuma:[41.03,28.98],eminonu:[41.017,28.971],cengelkoy:[41.051,29.052],goztepe:[40.973,29.067]};
+const param=new URLSearchParams(location.search),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i'), esc=t=>String(t||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+let side=['europe','asia'].includes(param.get('side'))?param.get('side'):'all',area=Object.hasOwn(labels,param.get('area'))?param.get('area'):'all',cat=Object.hasOwn(categories,param.get('category'))?param.get('category'):'all',only=false,showMap=false,map,markers,visible=[];
+if(area!='all')side=sides[area];
+$('query').value=param.get('q')||'';
+const rank=['galata-tower','moda-seaside-walk','ortakoy-mosque','balat-colourful-houses','uskudar-sunset-shore','istanbul-modern','blue-mosque','muze-gazhane','galata-bridge'];
+const score=p=>rank.includes(p.id)?rank.indexOf(p.id):p.image&&!p.imageCaption?12:p.affiliateUrl?25:16;
+spots.sort((a,b)=>score(a)-score(b));
+function card(p){
+const c=p.photoCredit, image=p.image&&c&&!p.imageCaption&&!p.affiliateLabel, src=p.source||p.sourceUrl, keep=saved.has(p.id), maps=p.mapUrl||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((p.id==='karakoy-after-rain'?'Tophane':p.name)+', '+labels[p.area]+', İstanbul');
+return '<article id="'+p.id+'">'+(image?'<img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.imageAlt||p.name)+'">':'')+'<button class="heart" data-id="'+p.id+'" aria-label="Save '+esc(p.name)+'" aria-pressed="'+keep+'">'+(keep?'♥':'♡')+'</button><div class="copy"><small>'+esc(labels[p.area])+' · '+esc(categories[p.category])+'</small><h3>'+esc(p.name)+'</h3><p>'+esc(p.description)+'</p><details><summary>Local tip</summary><p>'+esc(p.tip)+'</p></details><div class="actions">'+(!p.affiliateUrl||p.sourceUrl?'<a class="btn" href="'+esc(maps)+'">Open map ↗</a>':'')+(src&&!src.includes('commons.wikimedia')?'<a href="'+esc(src)+'">Visitor info ↗</a>':'')+'</div>'+(p.affiliateUrl?'<p class="ad"><b>Ad · Affiliate link</b> — TwoConts may earn a commission if you book, at no extra cost to you.<a rel="sponsored noopener" href="'+esc(p.affiliateUrl)+'">'+esc(p.affiliateLabel||'View on GetYourGuide')+' ↗</a></p>':'')+(image?'<div class="photo"><a href="'+esc(c.url)+'">'+esc(c.label)+'</a> '+(c.licenseUrl?'<a href="'+esc(c.licenseUrl)+'">'+esc(c.license)+'</a> ':esc(c.license))+esc(c.changes)+'</div>':'')+'</div></article>'}
+$('share').onclick=async()=>{const text='My Istanbul picks\n'+visible.map(p=>p.name+' · '+labels[p.area]+' '+new URL('index.html?q='+encodeURIComponent(p.name)+'#discover',location.href)).join('\n');try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('shared').textContent='Copied to clipboard.'}}catch(e){if(e.name!=='AbortError')$('shared').textContent=text}};
+function render(){
+$('shared').textContent='';$('areaPage').hidden=area==='all';$('areaPage').href='area-'+area+'.html';
+const q=norm($('query').value.trim()).split(/\s+/);
+const areas=Object.keys(labels).filter(a=>side==='all'||sides[a]===side).sort((a,b)=>labels[a].localeCompare(labels[b]));
+$('area').innerHTML='<option value="all">All neighbourhoods</option>'+areas.map(a=>'<option value="'+a+'">'+labels[a]+'</option>').join('');
+$('area').value=area;
+document.querySelectorAll('[data-side]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.side===side));
+const pool=spots.filter(p=>(!only||saved.has(p.id))&&(side==='all'||p.side===side)&&(area==='all'||p.area===area||area==='galata'&&p.id==='galata-tower'));
+const has=(p,k)=>p.category===k||p.secondaryCategories?.includes(k);
+const cats=Object.keys(categories).filter(k=>k==='all'||pool.some(p=>has(p,k)));
+if(!cats.includes(cat))cat='all';
+$('cats').innerHTML=cats.map(k=>'<button data-cat="'+k+'" aria-pressed="'+(cat===k)+'">'+categories[k]+'</button>').join('');
+visible=pool.filter(p=>(cat==='all'||has(p,cat))&&q.every(word=>norm([p.name,p.description,p.tip,labels[p.area],categories[p.category],p.kicker].join(' ')).includes(word)));
+$('title').textContent=only?'Saved places':labels[area]||({all:'Explore Istanbul',europe:'European side',asia:'Asian side'})[side];
+$('intro').textContent=area==='all'?'':d.editorial.intros[area]||'';
+$('count').textContent=visible.length+' result'+(visible.length===1?'':'s')+(showMap?' · Approximate neighbourhood centres. Tap a circle to filter.':'');
+$('share').hidden=!only||!visible.length;
+$('cards').innerHTML=visible.map(card).join('')||'<p>'+(only?'No matching saves. Tap a heart while exploring to save a place on this device.':'Try a different spelling or reset the filters.')+'</p>';
+for(const b of [$('saved'),$('mobileSaved')]){b.textContent=only?'Explore all':'♡ Saved '+saved.size;b.setAttribute('aria-pressed',only)}
+$('map').hidden=!showMap;$('mapToggle').setAttribute('aria-pressed',showMap);$('mapToggle').textContent=showMap?'Hide map':'⌖ Map';
+if(showMap)draw();
+const url=new URL(location.href);for(const [k,v] of Object.entries({side,area,category:cat,q:$('query').value.trim()}))if(v&&v!=='all')url.searchParams.set(k,v);else url.searchParams.delete(k);history.replaceState(null,'',url);
+}
+function draw(){
+if(!visible.length&&!map){$('map').textContent='No matching neighbourhoods.';return}if(!window.L){if($('leaf'))return;
+$('map').textContent='Loading neighbourhood map…';
+const style=document.createElement('link');style.rel='stylesheet';style.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.append(style);
+const lib=document.createElement('script');lib.id='leaf';lib.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';lib.onload=()=>{if(showMap)draw()};lib.onerror=()=>{$('map').textContent='Map unavailable. Use the individual map links below.';lib.remove()};document.head.append(lib);return}
+if(!map){$('map').textContent='';map=L.map('map',{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);markers=L.layerGroup().addTo(map)}
+map.invalidateSize();markers.clearLayers();const points=[];
+for(const a of new Set(visible.map(p=>p.area))){if(!centres[a])continue;points.push(centres[a]);L.circleMarker(centres[a],{radius:10,color:'white',fillColor:sides[a]==='asia'?'#ad4624':'#075466',fillOpacity:1,weight:2}).bindTooltip(labels[a]).on('click',()=>{area=a;side=sides[a];render()}).addTo(markers)}
+if(points.length)map.fitBounds(points,{padding:[22,22],maxZoom:14});else map.setView([41.025,29],11)
+}
+function clear(){side=area=cat='all';$('query').value='';only=false}
+function focusList(){render();$('discover').scrollIntoView()}
+$('sides').onclick=e=>{if(e.target.dataset.side){clear();side=e.target.dataset.side;focusList()}};
+$('area').onchange=e=>{area=e.target.value;cat='all';render()};
+$('query').oninput=render;
+$('cats').onclick=e=>{if(e.target.dataset.cat){cat=e.target.dataset.cat;render();$('cats').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+$('saved').onclick=$('mobileSaved').onclick=()=>{const v=!only;clear();only=v;focusList()};
+$('reset').onclick=()=>{clear();showMap=false;render()};
+$('cards').onclick=e=>{const id=e.target.dataset.id;if(!id)return;saved.has(id)?saved.delete(id):saved.add(id);let ok=true;try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{ok=false}render();if(!ok)$('count').textContent+=' · Saves only last until you reload this page.';document.getElementById(id)?.querySelector('button').focus({preventScroll:true})};
+$('mapToggle').onclick=()=>{showMap=!showMap;render()};
+$('cards').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.hidden=true},true);
+render();
+})();
