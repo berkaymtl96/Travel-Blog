@@ -1,0 +1,173 @@
+[
+  {
+    "id": "assos",
+    "name": "Assos",
+    "region": "Çanakkale",
+    "heading": "Hilltop ruins and a stone harbour",
+    "styles": [
+      "History",
+      "Coast"
+    ],
+    "time": "Leave a full day for the hill and harbour",
+    "story": "Start in Behramkale. Above the village, the columns of the Temple of Athena frame a stretch of the Aegean. Down at the old harbour, small boats sit against a row of stone buildings.",
+    "tip": "The hilltop and the harbour are separate stops. If you park by the village, plan how you’ll get back uphill after lunch.",
+    "source": "GoTürkiye · Assos",
+    "url": "https://goturkiye.com/culturaljourneys/sunset-at-assos",
+    "stops": [
+      [
+        "Temple of Athena",
+        "Assos Athena Tapınağı, Behramkale, Çanakkale"
+      ],
+      [
+        "Old harbour",
+        "Assos Antik Liman, Behramkale, Çanakkale"
+      ]
+    ],
+    "image": "assets/img/routes/assos.webp",
+    "imageAlt": "Stone waterfront buildings and boats in Assos harbour",
+    "photoCredit": {
+      "label": "Kadı Kadı / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Assos_Antik_Liman_(26072023).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  {
+    "id": "foca",
+    "name": "Foça",
+    "region": "İzmir",
+    "heading": "Fishing boats and harbour lanes",
+    "styles": [
+      "Coast",
+      "Town walks"
+    ],
+    "time": "An afternoon into sunset",
+    "story": "At Eski Foça, follow the curve of Küçükdeniz past the fishing boats. Turn inland for a street or two to see the stone houses, then return to the waterfront by the five gates of Beşkapılar Castle.",
+    "tip": "Check the town on your ticket or booking. Eski Foça and Yeni Foça are separate places. This walk starts in Eski Foça.",
+    "source": "GoTürkiye · Foça",
+    "url": "https://goturkiye.com/sustainable-destinations/foca",
+    "stops": [
+      [
+        "Küçükdeniz harbour",
+        "Küçükdeniz, Eski Foça, İzmir"
+      ],
+      [
+        "Beşkapılar Castle",
+        "Beşkapılar Kalesi, Foça, İzmir"
+      ]
+    ],
+    "image": "assets/img/routes/foca.webp",
+    "imageAlt": "Sunset over the water at Eski Foça",
+    "photoCredit": {
+      "label": "Ferit BAYCUMAN / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Eski_Fo%C3%A7a_G%C3%BCnbat%C4%B1m%C4%B1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  {
+    "id": "alacati",
+    "name": "Alaçatı",
+    "region": "İzmir",
+    "heading": "Stone lanes and a windsurfing bay",
+    "styles": [
+      "Coast",
+      "Town walks"
+    ],
+    "time": "Half a day in town, longer with a lesson",
+    "story": "Start by the windmills above the old town, then wander down the cobbled streets. For a different view of Alaçatı, head south to the bay where windsurfers launch from the shore.",
+    "tip": "The windmills and the surf schools have different meeting points. Ask your school for its exact location and whether kit hire is included.",
+    "source": "GoTürkiye · Windsurfing",
+    "url": "https://goturkiye.com/culturaljourneys/windsurfing",
+    "stops": [
+      [
+        "Windmills",
+        "Alaçatı Yel Değirmenleri, Çeşme, İzmir"
+      ],
+      [
+        "Windsurfing bay",
+        "Alaçatı Sörf Plajı, Çeşme, İzmir"
+      ]
+    ],
+    "image": "assets/img/routes/alacati.webp",
+    "imageAlt": "A narrow cobbled lane between stone houses in Alaçatı",
+    "photoCredit": {
+      "label": "omergulat / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Ala%C3%A7at%C4%B1_Sokaklar%C4%B1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  {
+    "id": "pamukkale",
+    "name": "Pamukkale",
+    "region": "Denizli",
+    "heading": "White terraces and a Roman theatre",
+    "styles": [
+      "History",
+      "Inland"
+    ],
+    "time": "Allow half a day or more",
+    "story": "The white ledges are travertine, formed as mineral-rich water deposits calcium carbonate. Beyond them lies Hierapolis. The steep rows of the Roman theatre give a sense of how large the city once was.",
+    "tip": "Decide which entrance you’ll use before booking a transfer. Check the ticket office closing time separately from the site closing time, and follow the marked paths on the terraces.",
+    "source": "Museum authority · Hours and tickets",
+    "url": "https://muze.gov.tr/muze-detay?DistId=PMK&SectionId=PMK01&lang=en",
+    "stops": [
+      [
+        "Travertines",
+        "Pamukkale Travertenleri, Denizli"
+      ],
+      [
+        "Hierapolis theatre",
+        "Hierapolis Antik Tiyatro, Denizli"
+      ]
+    ],
+    "image": "assets/img/routes/pamukkale.webp",
+    "imageAlt": "White travertine terraces and shallow pools at Pamukkale",
+    "photoCredit": {
+      "label": "Slyronit / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:The_travertines_of_Pamukkale_3.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  {
+    "id": "marmaris",
+    "name": "Marmaris",
+    "region": "Muğla",
+    "heading": "Castle walls above the marina",
+    "styles": [
+      "History",
+      "Coast",
+      "Town walks"
+    ],
+    "time": "A morning in the old town",
+    "story": "From the harbour, follow the lanes uphill to Marmaris Castle. The museum sits inside its walls. Look back across the masts towards the mountains, then wind your way down to the waterfront.",
+    "tip": "If you’re joining a boat trip afterwards, ask for the boat name and a pin for the exact berth. The marina covers more than one landing point.",
+    "source": "Museum authority · Marmaris Castle (Turkish)",
+    "url": "https://muze.gov.tr/muze-detay?DistId=MRK&SectionId=MRM01",
+    "stops": [
+      [
+        "Castle and museum",
+        "Marmaris Kalesi ve Arkeoloji Müzesi, Muğla"
+      ],
+      [
+        "Marina",
+        "Netsel Marmaris Marina, Muğla"
+      ]
+    ],
+    "image": "assets/img/routes/marmaris.webp",
+    "imageAlt": "Masts and mountains beyond the walls of Marmaris Castle",
+    "photoCredit": {
+      "label": "Janlight / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Fort_Marmaris_(castle).JPG",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  }
+]

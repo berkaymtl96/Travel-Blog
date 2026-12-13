@@ -1,4 +1,9 @@
 *{box-sizing:border-box}
+nav .beyond{color:var(--rust)}
+@media(max-width:930px){nav:has(.beyond){gap:10px;font-size:14px}}
+@media(max-width:810px){nav:has(.beyond) a[href="/airports"]{display:none}}
+@media(max-width:680px){nav:has(.beyond) a.beyond{display:flex;align-items:center;font-size:13px;min-height:44px}nav:has(.beyond){gap:6px}}
+@media(max-width:365px){nav:has(.beyond) .brand{font-size:24px}nav:has(.beyond) #saved{padding-inline:6px}nav:has(.beyond) a.beyond{font-size:12px}}
 .journey{background:#e5efeb}
 .journey a{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;width:min(1160px,92%);margin:auto;padding:12px 0;min-height:48px;text-decoration:none}
 .journey span{font:21px Georgia,serif;color:var(--ink)}

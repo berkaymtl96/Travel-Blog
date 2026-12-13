@@ -37,11 +37,14 @@ $('count').textContent=visible.length+' result'+(visible.length===1?'':'s')+(sho
 $('share').hidden=!only||!visible.length;
 const term=q.join(' '),travel=/^(airport(s)?|ist|saw|transfer(s)?|istanbul airport|sabiha|istanbulkart|bus|metro|ferry|transport|taksim|top up|ticket machine)$/.test(term);
 const crossing=/\b(ferry|ferries|vapur|karakoy to kadikoy|kadikoy to karakoy)\b/.test(term);
-$('shortcut').hidden=!travel&&!crossing;
-$('shortcut').innerHTML=crossing?'<a href="/transit#ferry">Karaköy ↔ Kadıköy ferry guide and timetable →</a>':travel?'<a href="/airports?port='+(term==='saw'||term==='sabiha'?'saw':'ist')+'">IST &amp; SAW airport routes →</a> &nbsp; <a href="/transit">Istanbulkart, buses and ferries →</a>':'';
+const trips={"assos":"Assos","foca":"Foça","alacati":"Alaçatı","pamukkale":"Pamukkale","marmaris":"Marmaris"};
+const match=Object.keys(trips).find(k=>term===k);
+const beyond=match||['beyond','beyond istanbul','aegean'].includes(term);
+$('shortcut').hidden=!travel&&!crossing&&!beyond;
+$('shortcut').innerHTML=beyond?'<a href="/beyond'+(match?'#'+match:'')+'">Beyond Istanbul · '+(match?trips[match]:'Five trips in western Türkiye')+' →</a>':crossing?'<a href="/transit#ferry">Karaköy ↔ Kadıköy ferry guide and timetable →</a>':travel?'<a href="/airports?port='+(term==='saw'||term==='sabiha'?'saw':'ist')+'">IST &amp; SAW airport routes →</a> &nbsp; <a href="/transit">Istanbulkart, buses and ferries →</a>':'';
 $('more').hidden=visible.length<=shown;
 $('more').textContent='Show '+Math.min(12,Math.max(0,visible.length-shown))+' more places';
-$('cards').innerHTML=visible.slice(0,shown).map(card).join('')||(travel||crossing?'':'<p>'+(only?'No matching saves. Tap a heart while exploring to save a place on this device.':'Try a different spelling or reset the filters.')+'</p>');
+$('cards').innerHTML=visible.slice(0,shown).map(card).join('')||(travel||crossing||beyond?'':'<p>'+(only?'No matching saves. Tap a heart while exploring to save a place on this device.':'Try a different spelling or reset the filters.')+'</p>');
 for(const b of [$('saved'),$('mobileSaved')]){b.textContent=only?'Explore all':'♡ Saved '+saved.size;b.setAttribute('aria-pressed',only)}
 $('map').hidden=!showMap;$('mapToggle').setAttribute('aria-pressed',showMap);$('mapToggle').textContent=showMap?'Hide map':'⌖ Map';
 if(showMap)draw();

@@ -220,6 +220,39 @@ const additions=[
   }
 ];
 const photos={
+  "karakoy-after-rain": {
+    "image": "assets/img/routes/karakoy-after-rain.webp",
+    "imageAlt": "Stone façades along a Karaköy street",
+    "photoCredit": {
+      "label": "Metuboy / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Streets_of_Karak%C3%B6y_in_%C4%B0stanbul.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Street view in Karaköy · Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  "moda-cafe-streets": {
+    "image": "assets/img/routes/moda-cafe-streets.webp",
+    "imageAlt": "Tram tracks and shopfronts on Moda Caddesi",
+    "photoCredit": {
+      "label": "Vano111ru / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Moda_Caddesi.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Moda Caddesi · street view · Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  "grand-bazaar-rooftops-tour": {
+    "image": "assets/img/routes/grand-bazaar-rooftops-tour.webp",
+    "imageAlt": "Painted vaults inside Istanbul’s Grand Bazaar",
+    "photoCredit": {
+      "label": "Ibrahim Husain Meraj / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Roof_of_Grand_Bazaar_in_Istanbul.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Grand Bazaar interior · location photo · Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
   "karabatak": {
     "image": "assets/img/venues/karabatak.webp",
     "imageAlt": "Outdoor tables outside Karabatak in Karaköy",
