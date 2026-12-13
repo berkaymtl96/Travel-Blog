@@ -3,13 +3,13 @@ let d=window.TwoContsData,spots=d.places.concat(window.extraPlaces),pages={},lin
 if(new Set(spots.map(p=>p.id)).size!==spots.length)throw Error('duplicate');
 function imageFor(p){
 const c=p.photoCredit;
-if(!p.image||p.imageCaption||(p.affiliateLabel&&p.id!=="dolmabahce-palace")||!c?.license)return '';
+if(!p.image||p.imageCaption||(p.affiliateLabel&&!p.context&&p.id!=="dolmabahce-palace")||!c?.license)return '';
 return '<img loading="lazy" decoding="async" src="'+e(p.image)+'" alt="'+e(p.imageAlt||p.name)+'">';
 }
 function credit(p){
 if(!imageFor(p))return '';
 const c=p.photoCredit;
-return '<span class="photo"><a href="'+e(c.url)+'">'+e(c.label)+'</a> · '+(c.licenseUrl?'<a href="'+e(c.licenseUrl)+'">'+e(c.license)+'</a>':e(c.license))+' · '+e(c.changes||'Cropped for display')+'</span>';
+return '<span class="photo">'+(p.context?'<b>'+e(p.context)+'</b><br>':'')+'<a href="'+e(c.url)+'">'+e(c.label)+'</a> · '+(c.licenseUrl?'<a href="'+e(c.licenseUrl)+'">'+e(c.license)+'</a>':e(c.license))+' · '+e(c.changes||'Cropped for display')+'</span>';
 }
 for(const [side,v] of Object.entries(d.sides)){
 links+='<div class="shore"><h3>'+v.label+'</h3>';

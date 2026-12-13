@@ -220,6 +220,54 @@ const additions=[
   }
 ];
 const photos={
+  "besiktas-books": {
+    "image": "assets/img/guide/besiktas-books.webp",
+    "imageAlt": "Entrance to Beşiktaş ferry pier",
+    "context": "Pier exterior · bookshop nearby",
+    "photoCredit": {
+      "label": "Ygmr01 / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Be%C5%9Fikta%C5%9F_%C4%B0skelesi_%C4%B0stanbul_IMG_0613.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped."
+    }
+  },
+  "yeldegirmeni-cafes": {
+    "image": "assets/img/guide/yeldegirmeni-cafes.webp",
+    "imageAlt": "Corner building on Karakolhane Street in Yeldeğirmeni",
+    "context": "Neighbourhood street view",
+    "photoCredit": {
+      "label": "Vano111ru / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Building_at_Rasimpa%C5%9Fa_Karakolhane_Soka%C4%9F%C4%B1_No._47.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped."
+    }
+  },
+  "sultanahmet-sand-coffee-workshop": {
+    "image": "assets/img/guide/sultanahmet-sand-coffee-workshop.webp",
+    "imageAlt": "Turkish coffee being poured from a copper pot",
+    "context": "Illustration of the technique, not the workshop",
+    "photoCredit": {
+      "label": "oğulcan bakiler, soner k. / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Cezve_-_kumda_kahve.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "changes": "Resized, converted to WebP and displayed cropped."
+    }
+  },
+  "two-continents-food": {
+    "image": "assets/img/guide/two-continents-food.webp",
+    "imageAlt": "Stack of sesame-covered simit",
+    "context": "Example street food · tour menu varies",
+    "photoCredit": {
+      "label": "Wiki leylek / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%22Simit,%22_a_Traditional_Turkish_Street_Food_16.11.2026.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped."
+    }
+  },
   "karakoy-after-rain": {
     "image": "assets/img/routes/karakoy-after-rain.webp",
     "imageAlt": "Stone façades along a Karaköy street",
@@ -576,6 +624,8 @@ const photos={
 };
 window.extraPlaces.push(...additions);
 for(const p of window.TwoContsData.places.concat(window.extraPlaces)){
+ if(p.id==='sultanahmet-three-landmarks-tour')p.context='Blue Mosque · location photo';
+ if(p.id==='fener-balat-walking-tour')p.context='Balat · neighbourhood photo';
  if(Object.hasOwn(photos,p.id))Object.assign(p,photos[p.id],{imageCaption:''});
 }
 })();

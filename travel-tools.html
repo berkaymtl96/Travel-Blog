@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Türkiye currency converter, daily budget and Turkish phrases | TwoConts</title><meta name="description" content="Convert lira, plan a shared trip and find the Turkish words to use at the counter.">
+<link rel="canonical" href="https://twoconts.com/travel-tools"><link rel="icon" href="/assets/img/twoconts-favicon.svg">
+<link rel="stylesheet" href="/visitor.css"><link rel="stylesheet" href="/travel-tools.css"><script defer src="/travel-tools.js"></script></head>
+<body><nav><a class="brand" href="/">Two<span>Conts</span></a><a href="/booking">Booking checks →</a></nav>
+<header><div class="wrap"><small>Türkiye · Ireland &amp; UK</small><h1>Travel <i>tools</i></h1><p>Convert lira, plan a shared trip and find the Turkish words to use at the counter.</p><div class="links"><a href="#currency">Currency</a><a href="#budget">Budget</a><a href="#phrases">Turkish phrases</a><a href="/travel-tips">Scams &amp; mistakes →</a></div></div></header>
+<main><noscript><p class="note">Enable JavaScript for the calculators and audio. The phrase cards work without it.</p></noscript>
+<section id="currency"><small>01 / Exchange rates</small><h2>What does that cost?</h2>
+<div class="box"><div class="fields">
+<label>Amount<input id="amount" type="number" inputmode="decimal" min="0" step="any" value="1000"></label>
+<label>From<select id="from"><option>TRY</option><option>EUR</option><option>GBP</option></select></label>
+</div><div class="results" id="converted" aria-live="polite">Loading rates…</div>
+<p id="rateStatus" role="status">Requesting ECB reference rates…</p>
+<button type="button" id="refresh">Refresh rates</button>
+<details id="manual"><summary>Use my own exchange rates</summary>
+<div class="fields"><label>TRY for €1<input id="tryRate" type="number" inputmode="decimal" min="0" step="any"></label><label>GBP for €1<input id="gbpRate" type="number" inputmode="decimal" min="0" step="any"></label></div>
+<button id="apply" type="button">Use both rates</button><span id="manualError" role="alert"></span></details></div>
+<p>Estimates use the <a href="https://www.ecb.europa.eu/stats/exchange_rates/html/index.en.html">ECB reference rates</a> supplied by <a href="https://frankfurter.dev/">Frankfurter</a>. Weekends and holidays can delay updates. Card fees, cash exchange spreads and merchant rates can change what you pay.</p></section>
+<section id="budget"><small>02 / Trip planner</small><h2>How much per day?</h2>
+<p>Enter costs in Turkish lira. Use one total for all rooms and split it equally. Daily costs and one-off extras are per traveller. Blank cost fields count as zero.</p>
+<div class="box">
+<div class="fields"><label>Travellers<input type="number" id="people" min="1" step="1" max="999" inputmode="numeric" value="2"></label><label>Days<input type="number" id="days" min="1" step="1" max="999" inputmode="numeric" value="4"></label><label>Nights<input type="number" id="nights" min="0" step="1" max="999" inputmode="numeric" value="3"></label><label>All rooms per night<input type="number" id="hotel" min="0" step="any" inputmode="decimal" placeholder="₺0" value=""></label><label>Food per person per day<input type="number" id="meals" min="0" step="any" inputmode="decimal" placeholder="₺0" value=""></label><label>Transport per person per day<input type="number" id="rides" min="0" step="any" inputmode="decimal" placeholder="₺0" value=""></label><label>Activities per person per day<input type="number" id="visits" min="0" step="any" inputmode="decimal" placeholder="₺0" value=""></label><label>One-off extras per person<input type="number" id="extras" min="0" step="any" inputmode="decimal" placeholder="₺0" value=""></label></div>
+<label>Display totals in<select id="display"><option>EUR</option><option>GBP</option><option>TRY</option></select></label>
+<div class="results" id="total" aria-live="polite"></div><p id="basis"></p>
+<div class="controls"><button id="sample">Try example costs</button><button id="clear">Reset budget</button></div>
+</div><p>Example costs are fictional. Add flights or transfers under one-off extras if you want to include them. The daily average spreads all costs over the trip. Figures stay on this page and clear when you reload.</p></section>
+<section id="phrases"><small>03 / Speak Turkish</small><h2>At the counter</h2><p>Show the Turkish line or try the approximate pronunciation. For <b>ü</b>, say “ee” with rounded lips. For <b>ö</b>, round your lips while saying “eh”. The sound <b>ı</b> is close to a short, unrounded “uh”.</p>
+<p id="voice" role="status"></p><div class="grid"><article><small>Hello</small><h3 lang="tr">Merhaba</h3><p>mehr-hah-bah</p><button hidden aria-label="Listen to Merhaba">Listen in Turkish</button></article>
+<article><small>Thank you</small><h3 lang="tr">Teşekkür ederim</h3><p>teh-shehk-kür eh-deh-reem</p><button hidden aria-label="Listen to Teşekkür ederim">Listen in Turkish</button></article>
+<article><small>How much is this?</small><h3 lang="tr">Bu ne kadar?</h3><p>boo neh kah-dahr</p><button hidden aria-label="Listen to Bu ne kadar?">Listen in Turkish</button></article>
+<article><small>Can I pay by card?</small><h3 lang="tr">Kartla ödeyebilir miyim?</h3><p>kahrt-lah ö-deh-yeh-bee-leer mee-yeem</p><button hidden aria-label="Listen to Kartla ödeyebilir miyim?">Listen in Turkish</button></article>
+<article><small>One tea, please.</small><h3 lang="tr">Bir çay, lütfen.</h3><p>beer chai, lüt-fen</p><button hidden aria-label="Listen to Bir çay, lütfen.">Listen in Turkish</button></article>
+<article><small>The bill, please.</small><h3 lang="tr">Hesap, lütfen.</h3><p>heh-sahp, lüt-fen</p><button hidden aria-label="Listen to Hesap, lütfen.">Listen in Turkish</button></article>
+<article><small>Where is the ferry pier?</small><h3 lang="tr">Vapur iskelesi nerede?</h3><p>vah-poor ees-keh-leh-see neh-reh-deh</p><button hidden aria-label="Listen to Vapur iskelesi nerede?">Listen in Turkish</button></article>
+<article><small>Does this go to Kadıköy?</small><h3 lang="tr">Bu Kadıköy’e gider mi?</h3><p>boo kah-duh-köy-eh gee-dehr mee</p><button hidden aria-label="Listen to Bu Kadıköy’e gider mi?">Listen in Turkish</button></article>
+<article><small>Where can I top up my card?</small><h3 lang="tr">Kartıma nerede para yükleyebilirim?</h3><p>kahr-tuh-mah neh-reh-deh pah-rah yük-leh-yeh-bee-lee-reem</p><button hidden aria-label="Listen to Kartıma nerede para yükleyebilirim?">Listen in Turkish</button></article>
+<article><small>Please turn on the meter.</small><h3 lang="tr">Taksimetreyi açar mısınız?</h3><p>tahk-see-meh-treh-yee ah-chahr muh-suh-nuhz</p><button hidden aria-label="Listen to Taksimetreyi açar mısınız?">Listen in Turkish</button></article>
+<article><small>Could you help me?</small><h3 lang="tr">Bana yardım eder misiniz?</h3><p>bah-nah yahr-duhm eh-dehr mee-see-neez</p><button hidden aria-label="Listen to Bana yardım eder misiniz?">Listen in Turkish</button></article>
+<article><small>Please call an ambulance.</small><h3 lang="tr">Lütfen ambulans çağırın.</h3><p>lüt-fen ahm-boo-lahns chah-uh-ruhn</p><button hidden aria-label="Listen to Lütfen ambulans çağırın.">Listen in Turkish</button></article></div></section></main>
+<footer><a href="/#discover">Explore Istanbul</a><a href="/airports">Airport transfers</a><a href="/transit">Istanbulkart</a><a href="/beyond">Beyond Istanbul</a></footer></body></html>
