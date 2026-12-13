@@ -40,11 +40,13 @@ const crossing=/\b(ferry|ferries|vapur|karakoy to kadikoy|kadikoy to karakoy)\b/
 const trips={"assos":"Assos","foca":"Foça","alacati":"Alaçatı","pamukkale":"Pamukkale","marmaris":"Marmaris"};
 const match=Object.keys(trips).find(k=>term===k);
 const beyond=match||['beyond','beyond istanbul','aegean'].includes(term);
-$('shortcut').hidden=!travel&&!crossing&&!beyond;
-$('shortcut').innerHTML=beyond?'<a href="/beyond'+(match?'#'+match:'')+'">Beyond Istanbul · '+(match?trips[match]:'Five trips in western Türkiye')+' →</a>':crossing?'<a href="/transit#ferry">Karaköy ↔ Kadıköy ferry guide and timetable →</a>':travel?'<a href="/airports?port='+(term==='saw'||term==='sabiha'?'saw':'ist')+'">IST &amp; SAW airport routes →</a> &nbsp; <a href="/transit">Istanbulkart, buses and ferries →</a>':'';
+const booking=/\b(hotels?|stays?|accommodation|tursab|booking|agency|operator|certificate|registration|pera palace|armada|doubletree|wyndham)\b/.test(term);
+const departure=/\b(passports?|visa|irish|ireland|british|uk|insurance|checklist|entry requirements|before you fly)\b/.test(term);
+$('shortcut').hidden=!travel&&!crossing&&!beyond&&!booking&&!departure;
+$('shortcut').innerHTML=departure?'<a href="/before-you-fly">Before you fly · Ireland and UK checklist →</a>':booking?'<a href="/booking">Check hotel and tour registrations →</a>':beyond?'<a href="/beyond'+(match?'#'+match:'')+'">Beyond Istanbul · '+(match?trips[match]:'Five trips in western Türkiye')+' →</a>':crossing?'<a href="/transit#ferry">Karaköy ↔ Kadıköy ferry guide and timetable →</a>':travel?'<a href="/airports?port='+(term==='saw'||term==='sabiha'?'saw':'ist')+'">IST &amp; SAW airport routes →</a> &nbsp; <a href="/transit">Istanbulkart, buses and ferries →</a>':'';
 $('more').hidden=visible.length<=shown;
 $('more').textContent='Show '+Math.min(12,Math.max(0,visible.length-shown))+' more places';
-$('cards').innerHTML=visible.slice(0,shown).map(card).join('')||(travel||crossing||beyond?'':'<p>'+(only?'No matching saves. Tap a heart while exploring to save a place on this device.':'Try a different spelling or reset the filters.')+'</p>');
+$('cards').innerHTML=visible.slice(0,shown).map(card).join('')||(travel||crossing||beyond||booking||departure?'':'<p>'+(only?'No matching saves. Tap a heart while exploring to save a place on this device.':'Try a different spelling or reset the filters.')+'</p>');
 for(const b of [$('saved'),$('mobileSaved')]){b.textContent=only?'Explore all':'♡ Saved '+saved.size;b.setAttribute('aria-pressed',only)}
 $('map').hidden=!showMap;$('mapToggle').setAttribute('aria-pressed',showMap);$('mapToggle').textContent=showMap?'Hide map':'⌖ Map';
 if(showMap)draw();
