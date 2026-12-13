@@ -19,7 +19,7 @@ function render(preserve=false){
 $('cards').classList.toggle('compact',compact);
 $('compact').setAttribute('aria-pressed',String(compact));
 if(preserve!==true)shown=12;
-$('shared').textContent='';$('areaPage').hidden=area==='all';$('areaPage').href='area-'+area+'.html';
+$('shared').textContent='';$('areaPage').hidden=area==='all';$('areaPage').href=area==='all'?'/plan':'area-'+area+'.html';
 const q=norm($('query').value.trim()).split(/\s+/);
 const areas=Object.keys(labels).filter(a=>side==='all'||sides[a]===side).sort((a,b)=>labels[a].localeCompare(labels[b]));
 $('area').innerHTML='<option value="all">All neighbourhoods</option>'+areas.map(a=>'<option value="'+a+'">'+labels[a]+'</option>').join('');
@@ -36,18 +36,19 @@ $('intro').textContent='';
 $('count').textContent=visible.length+' result'+(visible.length===1?'':'s')+(showMap?' · Approximate neighbourhood centres. Tap a circle to filter.':'');
 $('share').hidden=!only||!visible.length;
 const term=q.join(' '),travel=/^(airport(s)?|ist|saw|transfer(s)?|istanbul airport|sabiha|istanbulkart|bus|metro|ferry|transport|taksim|top up|ticket machine)$/.test(term);
-$('shortcut').hidden=!travel;
-$('shortcut').innerHTML=travel?'<a href="/airports?port='+(term==='saw'||term==='sabiha'?'saw':'ist')+'">IST &amp; SAW airport routes →</a> &nbsp; <a href="/transit">Istanbulkart, buses and ferries →</a>':'';
+const crossing=/\b(ferry|ferries|vapur|karakoy to kadikoy|kadikoy to karakoy)\b/.test(term);
+$('shortcut').hidden=!travel&&!crossing;
+$('shortcut').innerHTML=crossing?'<a href="/transit#ferry">Karaköy ↔ Kadıköy ferry guide and timetable →</a>':travel?'<a href="/airports?port='+(term==='saw'||term==='sabiha'?'saw':'ist')+'">IST &amp; SAW airport routes →</a> &nbsp; <a href="/transit">Istanbulkart, buses and ferries →</a>':'';
 $('more').hidden=visible.length<=shown;
 $('more').textContent='Show '+Math.min(12,Math.max(0,visible.length-shown))+' more places';
-$('cards').innerHTML=visible.slice(0,shown).map(card).join('')||(travel?'':'<p>'+(only?'No matching saves. Tap a heart while exploring to save a place on this device.':'Try a different spelling or reset the filters.')+'</p>');
+$('cards').innerHTML=visible.slice(0,shown).map(card).join('')||(travel||crossing?'':'<p>'+(only?'No matching saves. Tap a heart while exploring to save a place on this device.':'Try a different spelling or reset the filters.')+'</p>');
 for(const b of [$('saved'),$('mobileSaved')]){b.textContent=only?'Explore all':'♡ Saved '+saved.size;b.setAttribute('aria-pressed',only)}
 $('map').hidden=!showMap;$('mapToggle').setAttribute('aria-pressed',showMap);$('mapToggle').textContent=showMap?'Hide map':'⌖ Map';
 if(showMap)draw();
 const url=new URL(location.href);for(const [k,v] of Object.entries({side,area,category:cat,q:$('query').value.trim()}))if(v&&v!=='all')url.searchParams.set(k,v);else url.searchParams.delete(k);history.replaceState(null,'',url);
 }
 function draw(){
-if(!visible.length&&!map){$('map').textContent='No matching neighbourhoods.';return}if(!window.L){if($('leaf'))return;
+if(!visible.length&&map){markers.clearLayers();map.setView([41.025,29],11);return}if(!visible.length&&!map){$('map').textContent='No matching neighbourhoods.';return}if(!window.L){if($('leaf'))return;
 $('map').textContent='Loading neighbourhood map…';
 const style=document.createElement('link');style.rel='stylesheet';style.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.append(style);
 const lib=document.createElement('script');lib.id='leaf';lib.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';lib.onload=()=>{if(showMap)draw()};lib.onerror=()=>{$('map').textContent='Map unavailable. Use the individual map links below.';lib.remove()};document.head.append(lib);return}
