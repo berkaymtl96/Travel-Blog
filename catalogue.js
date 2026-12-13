@@ -220,6 +220,105 @@ const additions=[
   }
 ];
 const photos={
+  "karabatak": {
+    "image": "assets/img/venues/karabatak.webp",
+    "imageAlt": "Outdoor tables outside Karabatak in Karaköy",
+    "photoCredit": {
+      "label": "Dor Shabashewitz / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Karabatak_cafe_in_Karak%C3%B6y.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  "ismet-baba": {
+    "image": "assets/img/venues/ismet-baba.webp",
+    "imageAlt": "The waterfront entrance to İsmet Baba in Kuzguncuk",
+    "photoCredit": {
+      "label": "Oxorca / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%C4%B0smet_Baba_Bal%C4%B1k_Restaurant_giri%C5%9Fi.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  "viktor-levi": {
+    "image": "assets/img/venues/viktor-levi.webp",
+    "imageAlt": "The two-storey façade of Viktor Levi in Moda",
+    "photoCredit": {
+      "label": "Chromehoney / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Viktor_Levi_%C5%9Earap_Evi_2026_(2).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  "uncular-gastronomi-sokagi": {
+    "image": "assets/img/venues/uncular-gastronomi-sokagi.webp",
+    "imageAlt": "Outdoor dining under strings of lights on Uncular Caddesi",
+    "photoCredit": {
+      "label": "Codas / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Uncular_cd.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  "recaizade-street": {
+    "image": "assets/img/venues/recaizade-street.webp",
+    "imageAlt": "Row houses with projecting windows on Recaizade Street",
+    "photoCredit": {
+      "label": "Vano111ru / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Recaizade_Sokak_S%C4%B1ra_Evleri.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  "baylan-kadikoy": {
+    "image": "assets/img/venues/baylan-kadikoy.webp",
+    "imageAlt": "Baylan’s Kup Griye served in a tall dessert glass",
+    "photoCredit": {
+      "label": "Basak / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:20230419_Kup_Griye,_Baylan_Pastanesi.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  "kubbeli-pera": {
+    "image": "assets/img/venues/kubbeli-pera.webp",
+    "imageAlt": "Chandeliers and red armchairs in the Kubbeli Lounge at Pera Palace",
+    "photoCredit": {
+      "label": "Canerol86 / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Kubbeli_Saloon_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  "sultanahmet-koftesi": {
+    "image": "assets/img/venues/sultanahmet-koftesi.webp",
+    "imageAlt": "The sign and entrance to Tarihi Sultanahmet Köftecisi",
+    "photoCredit": {
+      "label": "Sultanahmetkoftecisi / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Tarihi_Sultanahmet_K%C3%B6ftecisi_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  "hafiz-sirkeci": {
+    "image": "assets/img/venues/hafiz-sirkeci.webp",
+    "imageAlt": "Trays of Turkish delight from Hafız Mustafa",
+    "photoCredit": {
+      "label": "Maurice Flesier / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Turkish_delight_from_Hac%C4%B1_%C4%B0smail_Hakk%C4%B1zade_Haf%C4%B1z_Mustafa.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
   "pierre-loti-hill": {
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Pierre_Loti_Hill_-_View_of_the_Golden_Horn.jpg/960px-Pierre_Loti_Hill_-_View_of_the_Golden_Horn.jpg",
     "imageAlt": "Golden Horn seen from Pierre Loti Hill",
