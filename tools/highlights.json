@@ -6,5 +6,21 @@
   "istanbul-modern": {
     "text": "Renzo Piano Building Workshop designed the museum’s new home on the same stretch of Karaköy waterfront where the museum first opened.",
     "url": "https://www.istanbulmodern.org/en/press-releases/istanbul-modern-opens-in-new-landmark-building-designed-by-renzo-piano"
+  },
+  "basilica-cistern": {
+    "text": "Beneath the old city, 336 columns support a reservoir built during the reign of Emperor Justinian I.",
+    "url": "https://yerebatansarnici.gov.tr/en/"
+  },
+  "dolmabahce-palace": {
+    "text": "Sultan Abdülmecid commissioned Dolmabahçe to replace the old Beşiktaş waterfront palace.",
+    "url": "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi?culture=en"
+  },
+  "beylerbeyi-palace": {
+    "text": "This summer palace also hosted visiting guests of the Ottoman state.",
+    "url": "https://www.millisaraylar.gov.tr/Lokasyon/4/Beylerbeyi-Sarayi?culture=en"
+  },
+  "topkapi-palace": {
+    "text": "Check the combination ticket if you want to visit the Harem and Hagia Irene as well as the palace. Compare the sections listed before paying.",
+    "url": "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en"
   }
 }
