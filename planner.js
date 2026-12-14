@@ -32,13 +32,21 @@ if($('days')){
 }
 if($('dish')){
  const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i').trim();
+ let type='All';
+ const filters=[...document.querySelectorAll('#types button')];
+ filters.forEach(btn=>btn.onclick=()=>{
+  type=btn.textContent;
+  filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  $('dish').oninput();
+ });
+ $('dish').value=new URLSearchParams(location.search).get('q')||'';
  $('dish').oninput=()=>{
    let n=0;
    for(const a of $('menu').children){
-    a.hidden=!normal([...a.querySelectorAll('small,h3,p')].map(e=>e.textContent).join(' ')).includes(normal($('dish').value));
+    a.hidden=(type!=="All"&&a.querySelector("small").textContent!==type)||!normal([...a.querySelectorAll('small,h3,p')].map(e=>e.textContent).join(' ')).includes(normal($('dish').value));
     if(!a.hidden)n++;
    }
-   $('matches').textContent=n?n+' menu '+(n===1?'entry':'entries'):'No match. Try tea, lamb or rice.';
+   $('matches').textContent=n?n+' menu '+(n===1?'entry':'entries'):'No match. Clear the search or choose All.';
  };
  $('dish').oninput();
 }

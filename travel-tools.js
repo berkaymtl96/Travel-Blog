@@ -15,16 +15,23 @@ function convert(){
  if(!rate){$('converted').textContent='Enter both rates below to convert.';return}
  result($('converted'),Object.keys(rate).filter(k=>k!==from).map(k=>[k,money(amount*rate[k]/rate[from],k)]))
 }
-const fields=['people','days','nights','hotel','meals','rides','visits','extras'];
+const fields=['people','days','nights','hotel','meals','rides','visits','extras','flights'];
 function budget(){
  const values=fields.map((id,i)=>i>=3&&$(id).value===''&&!$(id).validity.badInput?0:$(id).valueAsNumber);
- const [p,d,n,h,m,r,v,e]=values;
- $('basis').textContent='';
+ const [p,d,n,h,m,r,v,e,air]=values;
+ $('basis').textContent='';$('allTotals').replaceChildren();
  if(values.some((x,i)=>!Number.isFinite(x)||x>1e9||!$(fields[i]).validity.valid||x<0)){
  $('total').textContent='Use whole numbers for travellers, days and nights (up to 999). Enter at least one traveller and one day. Costs must be between 0 and 1 billion.';return}
- const sum=h*n+p*(d*(m+r+v)+e),code=rate?$('display').value:'TRY',fx=rate?rate[code]/rate.TRY:1;
- result($('total'),[['Group total',money(sum*fx,code)],['Per person',money(sum*fx/p,code)],['Daily per person',money(sum*fx/p/d,code)]]);
- $('basis').textContent='Rooms '+money(h*n,'TRY')+' · Other costs '+money(p*(d*(m+r+v)+e),'TRY')+' · '+(code==='TRY'?'No conversion':source)
+ const home=$('roomCode').value,flight=$('flightCode').value;
+ if(!rate&&((h*n&&home!=='TRY')||(air&&flight!=='TRY'))){
+  $('total').textContent='Enter exchange rates above or use TRY for flights and rooms.';return
+ }
+ const lira=(value,c)=>rate?value*rate.TRY/rate[c]:value;
+ const rooms=lira(h*n,home),fares=lira(p*air,flight),local=p*(d*(m+r+v)+e);
+ const sum=rooms+fares+local,code=rate?$('display').value:'TRY',fx=rate?rate[code]/rate.TRY:1;
+ result($('total'),[['Flights',money(fares*fx,code)],['Rooms',money(rooms*fx,code)],['Daily costs and extras',money(local*fx,code)],['Group total',money(sum*fx,code)],['Per person',money(sum*fx/p,code)],['Daily per person',money(sum*fx/p/d,code)]]);
+ if(rate)result($('allTotals'),['EUR','GBP','TRY'].map(c=>['Trip total · '+c,money(sum*rate[c]/rate.TRY,c)]));
+ $('basis').textContent=rate?source:'Lira only until rates are available.'
 }
 function update(){convert();budget()}
 function set(data,label){rate=data;source=label;$('rateStatus').textContent=label+(data?' · €1 = '+data.TRY+' TRY / '+data.GBP+' GBP':'');update()}
@@ -55,8 +62,8 @@ $('apply').onclick=()=>{
 };
 $('refresh').onclick=refresh;
 $('currency').oninput=convert;$('budget').oninput=budget;
-function fill(costs){fields.forEach((f,i)=>$(f).value=costs[i]??'');budget()}
-$('sample').onclick=()=>fill([2,4,3,3000,900,150,300,500]);
+function fill(costs){$('roomCode').value='TRY';$('flightCode').value='EUR';fields.forEach((f,i)=>$(f).value=costs[i]??'');budget()}
+$('sample').onclick=()=>fill([2,4,3,3000,900,150,300,500,220]);
 $('clear').onclick=()=>fill([2,4,3]);
 budget();refresh();
 const synth=window.speechSynthesis;
