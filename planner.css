@@ -1,0 +1,13 @@
+#menu img{width:100%;height:auto;aspect-ratio:620/450;object-fit:cover;border-radius:12px;margin-bottom:16px}
+.credit,#storage{font-size:14px;color:#425b60;margin-top:auto}
+#dish{width:100%;height:50px;border:1px solid #718982;border-radius:12px;padding:12px;font:inherit}
+label[for=dish]{border:0;font-weight:bold}
+.stop{display:flex;align-items:center;gap:12px;border-bottom:1px solid #dae2df}
+.stop label{border:0;flex:1}
+.stop a{padding:10px 0;white-space:nowrap}
+#days article:first-child{grid-column:1/-1}
+#days .links{margin:10px 0 0}
+#days .note{margin:auto 0 0;font-size:14px}
+#days{margin-bottom:32px}
+#months button{flex:1 0 65px}
+@media print{nav,footer,.controls,.links,.note,#storage{display:none}header{background:white;color:black}header i{color:black}#days{display:block}article{break-inside:avoid}article:not([hidden]){display:block}}
