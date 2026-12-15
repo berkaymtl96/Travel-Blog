@@ -276,7 +276,16 @@ window.extraPlaces = [
     "description": "A royal tomb in the Laleli Mosque complex where both Mustafa III and Selim III are buried.",
     "tip": "Look for the word “Türbe”. The tomb has its own entrance, so check access separately from the mosque.",
     "source": "https://islamansiklopedisi.org.tr/laleli-kulliyesi",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=III.%20Mustafa%20T%C3%BCrbesi%20Laleli%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=III.%20Mustafa%20T%C3%BCrbesi%20Laleli%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/mustafa-iii-tomb.webp",
+    "imageAlt": "Stone arches and windows of Mustafa III’s tomb in Laleli",
+    "photoCredit": {
+      "label": "R Prazeres / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Laleli_Mosque_tomb_exterior_DSCF5984.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and cropped for display under the same licence."
+    }
   },
   {
     "id": "cengelkoy-pier",
@@ -363,7 +372,16 @@ window.extraPlaces = [
     "description": "A cluster of booksellers in Beyazıt where you can browse second-hand books and older editions.",
     "tip": "Sahaf means second-hand bookseller. If you’re tracking down a book, show the seller the title and author on your phone.",
     "source": "https://www.fatih.bel.tr/tr/main/news/baskan-turan-beyazit-sahaflar-carsisinda-esna/9056",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Beyaz%C4%B1t%20Sahaflar%20%C3%87ar%C5%9F%C4%B1s%C4%B1%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Beyaz%C4%B1t%20Sahaflar%20%C3%87ar%C5%9F%C4%B1s%C4%B1%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/sahaflar-carsisi.webp",
+    "imageAlt": "Books and framed artwork in a shop at Sahaflar market",
+    "photoCredit": {
+      "label": "Yesilgundem1 / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Sahaf.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and cropped for display under the same licence."
+    }
   },
   {
     "id": "beyazit-mosque",
@@ -642,6 +660,15 @@ window.extraPlaces = [
     "description": "A mosque designed by Mimar Sinan in Kanlıca, a short walk from the ferry landing.",
     "tip": "Include Kanlıca in your map search. Several mosques in Istanbul share the İskender Paşa name.",
     "source": "https://islamansiklopedisi.org.tr/iskender-pasa-kulliyesi--istanbul",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kanl%C4%B1ca%20%C4%B0skender%20Pa%C5%9Fa%20Camii%20Beykoz%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kanl%C4%B1ca%20%C4%B0skender%20Pa%C5%9Fa%20Camii%20Beykoz%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/kanlica-iskender.webp",
+    "imageAlt": "The minaret and stone walls of İskender Paşa Mosque in Kanlıca",
+    "photoCredit": {
+      "label": "Dosseman / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Gazi_Iskender_Pasha_Camii_0831.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and cropped for display under the same licence."
+    }
   }
 ];

@@ -35,8 +35,8 @@ for (const name of pages) {
   const page = {'@type':name.startsWith('area-') || name === 'plan.html' ? 'CollectionPage':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:'en-GB',isPartOf:{'@id':website['@id']}};
   if (name.startsWith('area-')) {
     page.about = {'@type':'Place',name:plain(body.match(/<h1[^>]*>(.*?)<\/h1>/i)?.[1] || title),containedInPlace:{'@type':'City',name:'Istanbul'}};
-    const items = [...body.matchAll(/<article\b[^>]*>[\s\S]*?<h3[^>]*>(.*?)<\/h3>/gi)];
-    if(items.length) page.mainEntity = {'@type':'ItemList',itemListElement:items.map((m,i)=>({'@type':'ListItem',position:i+1,name:plain(m[1])}))};
+    const items = [...body.matchAll(/<article\b[^>]*>[\s\S]*?<h3[^>]*>(.*?)<\/h3>[\s\S]*?href="(\/places\/[^"]+)"/gi)];
+    if(items.length) page.mainEntity = {'@type':'ItemList',itemListElement:items.map((m,i)=>({'@type':'ListItem',position:i+1,name:plain(m[1]),url:origin+m[2]}))};
   }
   const schema = JSON.stringify({'@context':'https://schema.org','@graph':[website,page]}).replaceAll('<','\\u003c');
   const tags = ['<!-- tc-seo -->','<link rel="canonical" href="'+url+'">'];
