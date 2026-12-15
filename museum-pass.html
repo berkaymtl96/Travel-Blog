@@ -7,10 +7,11 @@
 <style>
 label{display:block;border:none;padding:4px 0;font-weight:600;font-size:14px;min-width:0}
 input,select{width:100%;height:46px;padding:8px;border:1px solid #759490;font:16px system-ui;border-radius:9px;background:white;color:#142f34;min-width:0}
-.ticket,.pair{display:grid;grid-template-columns:2fr 1fr 1.4fr auto;align-items:end;gap:12px;padding:12px 0;border-bottom:1px solid #cedad5}
+.ticket,.pair{display:grid;grid-template-columns:2fr 1fr .8fr 1.3fr auto;align-items:end;gap:12px;padding:12px 0;border-bottom:1px solid #cedad5}
 .ticket button{margin-bottom:6px}.pair{grid-template-columns:1fr 1fr;border:0;max-width:480px}
 #result{background:#083f49;color:white;border:0;overflow-wrap:anywhere}#result small{color:#ffe0ba}#result h2{font-size:clamp(26px,4vw,36px)}#result p{margin:4px 0}
 @media(max-width:680px){.ticket{grid-template-columns:1fr 1.3fr;gap:4px 10px}.ticket label:first-child{grid-column:1/-1}.ticket button{padding:0;border:0;background:transparent;color:#943b23;justify-self:start;margin:0}}
+.ticket .info,.ticket .balance{grid-column:1/-1;margin:0;font-size:15px}.ticket .info:empty{display:none}.ticket{align-items:end}#pick{max-width:100%}.ticket .balance{max-width:300px}#rateText{font-size:14px}#result{overflow-wrap:anywhere}
 </style></head>
 <body><nav><a class="brand" href="/">Two<span>Conts</span></a><a href="/travel-tools#budget">Trip budget →</a></nav>
 <header><div class="wrap"><small>Istanbul · Museum tickets</small><h1>Pass or <i>separate tickets?</i></h1><p>Enter the places you actually plan to visit. See what the pass would save you and which tickets could change the answer.</p><div class="links"><a href="#compare">Compare tickets ↓</a><a href="#sources">Check prices ↓</a></div></div></header>
@@ -19,13 +20,17 @@ input,select{width:100%;height:46px;padding:8px;border:1px solid #759490;font:16
 <div class="pair"><label>Pass per person (€)<input id="pass" type="number" value="105" min="0.01" step="0.01" inputmode="decimal"></label><label>People<input id="people" type="number" min="1" max="99" step="1" value="1" inputmode="numeric"></label></div>
 <p>Use one group for visitors paying the same prices. Compare child or concession tickets separately.</p><a href="https://muze.gov.tr/urun-detay?CatalogNo=WEB-MSP01-05-009">Official pass price and entry rules ↗</a></section>
 <section id="compare"><small>02 / Your itinerary</small><h2>Which tickets would you buy?</h2>
-<p>Enter the separate admission price per person in euros. Choose Covered only for entries you’ve confirmed fall within your pass and dates. Add separately priced extras as their own rows. Avoid counting a bundled ticket twice.</p>
+<p>Choose an attraction or add your own ticket. Prices are per adult visiting from abroad. Check the coverage for your dates and ticket type. Add separately priced extras as their own rows. Avoid counting a bundled ticket twice.</p>
+<div class="box"><label>Find an attraction<select id="pick"><option value="">Choose from 30 attractions</option></select></label>
+<p id="preview"></p><button id="insert" disabled>Add to comparison</button>
+<p>Checked 15 December 2026. Seven prices are estimates from the <a target="_blank" rel="noopener" href="https://muze.gov.tr/document/bakanlik_yonergesi_en.pdf#page=27">undated Ministry schedule ↗</a>. Confirm the current rate before buying. Unsure means we haven’t confirmed full coverage.</p></div>
+<div id="fx" hidden><label>Turkish lira per €1<input id="rate" type="number" step="any" min="0.000001" max="1000000" inputmode="decimal"></label><p id="rateText">Enter the rate you want to use.</p></div>
 <noscript>Enable JavaScript to calculate totals.</noscript>
 <div id="tickets"></div>
-<template id="row"><div class="ticket"><label>Place or extra<input type="text" placeholder="e.g. Galata Tower" maxlength="80"></label><label>Price (€)<input type="number" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="0.00"></label><label>Pass coverage<select><option value="unknown">Unsure</option><option value="yes">Covered</option><option value="no">Pay extra</option></select></label><button>Remove</button></div></template>
+<template id="row"><div class="ticket"><label>Place or extra<input type="text" placeholder="e.g. Galata Tower" maxlength="80"></label><label>Price<input type="number" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="0.00"></label><label>Currency<select class="unit"><option>EUR</option><option>TRY</option></select></label><label>Pass coverage<select><option value="unknown">Unsure</option><option value="yes">Covered</option><option value="no">Pay extra</option><option value="partial">Discount</option></select></label><button>Remove</button><label class="balance" hidden>Price with pass (same currency)<input type="number" min="0" max="100000" step="0.01" inputmode="decimal"></label><div class="info"></div></div></template>
 <div class="controls"><button id="add">+ Add ticket</button><button id="reset">Reset</button></div>
 <section class="box" id="result" aria-live="polite"><small>03 / Group totals</small><h2 id="verdict">Enter your ticket prices</h2><p id="separate"></p><p id="combined"></p><p id="explain"></p></section>
-<p>Prices update as you type. Your entries clear on reload. For a lira quote, use the <a href="/travel-tools#currency" target="_blank" rel="noopener">currency converter in a new tab ↗</a>.</p></section>
+<p>Prices update as you type. Your entries clear on reload. For other currencies, use the <a href="/travel-tools#currency" target="_blank" rel="noopener">currency converter in a new tab ↗</a>.</p></section>
 <section id="sources"><h2>Check the ticket details</h2>
 <div class="grid"><article><h3>Topkapı Palace</h3><p>Check whether your quote includes the Harem and Hagia Irene. Compare the same sections on both sides of the calculation.</p><a href="https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en">Palace tickets ↗</a></article>
 <article><h3>Basilica Cistern</h3><p>Check your visit time and the ticket type before entering a price. Keep coverage set to Unsure until you’ve confirmed it.</p><a href="https://yerebatansarnici.gov.tr/en/buy-ticket/">Cistern tickets ↗</a></article></div></section>
