@@ -202,5 +202,221 @@ window.extraPlaces = [
     "tip": "Use the Turkish name İstanbul Oyuncak Müzesi when looking up directions and check school group visiting arrangements.",
     "source": "https://istanbuloyuncakmuzesi.com/en/pages/iletisim",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C4%B0stanbul%20Oyuncak%20M%C3%BCzesi%20G%C3%B6ztepe%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
+  },
+  {
+    "id": "kandilli-pier",
+    "area": "kandilli",
+    "areaLabel": "Kandilli",
+    "side": "asia",
+    "category": "bosphorus",
+    "name": "Kandilli Pier",
+    "description": "A small ferry landing on the Asian shore, with a red-tiled roof and views across the water.",
+    "tip": "Look for Kandilli İskelesi on the departure board. Check the return sailing too, as some ferries pass without stopping.",
+    "source": "https://sehirhatlari.istanbul/tr/iskeleler/kandilli-149",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kandilli%20%C4%B0skelesi%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/kandilli-pier.webp",
+    "imageAlt": "The tiled roof and entrance of Kandilli Pier",
+    "photoCredit": {
+      "label": "Evrifaessa / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Kandilli_%C4%B0skelesi_2020.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  {
+    "id": "adile-sultan-palace",
+    "area": "kandilli",
+    "areaLabel": "Kandilli",
+    "side": "asia",
+    "category": "culture",
+    "name": "Adile Sultan Palace",
+    "description": "A palace on Liseli Sokak that hosts private celebrations and events.",
+    "tip": "Contact the venue before travelling to check access. A listing here does not mean you can walk in for a tour.",
+    "source": "https://www.adilesultan.com/en",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Adile%20Sultan%20Saray%C4%B1%20Kandilli%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/adile-sultan-palace.webp",
+    "imageAlt": "Entrance staircase of Adile Sultan Palace",
+    "photoCredit": {
+      "label": "Denizaltinbuken / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:AdileSultanPalace.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  {
+    "id": "laleli-mosque",
+    "area": "laleli",
+    "areaLabel": "Laleli",
+    "side": "europe",
+    "category": "culture",
+    "name": "Laleli Mosque",
+    "description": "Sultan Mustafa III commissioned this 18th-century mosque. Inside, tiers of windows bring light into the dome.",
+    "tip": "Plan a visit outside prayer times. Follow signs at the entrance for visitor access and where to leave your shoes.",
+    "source": "https://www.fatih.bel.tr/en/main/pages/selatin-mosques-in-fatih/579",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Laleli%20Camii%20Fatih%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/laleli-mosque.webp",
+    "imageAlt": "Windows and hanging lamps beneath the dome of Laleli Mosque",
+    "photoCredit": {
+      "label": "Özgür Arda BAYRAM / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Laleli_Camii_(11070).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  {
+    "id": "mustafa-iii-tomb",
+    "area": "laleli",
+    "areaLabel": "Laleli",
+    "side": "europe",
+    "category": "culture",
+    "name": "Tomb of Mustafa III",
+    "description": "A royal tomb in the Laleli Mosque complex where both Mustafa III and Selim III are buried.",
+    "tip": "Look for the word “Türbe”. The tomb has its own entrance, so check access separately from the mosque.",
+    "source": "https://islamansiklopedisi.org.tr/laleli-kulliyesi",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=III.%20Mustafa%20T%C3%BCrbesi%20Laleli%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
+  },
+  {
+    "id": "cengelkoy-pier",
+    "area": "cengelkoy",
+    "areaLabel": "Çengelköy",
+    "side": "asia",
+    "category": "bosphorus",
+    "name": "Çengelköy Pier",
+    "description": "A ferry stop on the Asian shore with a crossing to İstinye on the European side.",
+    "tip": "On the timetable, Çengelköy Kalkış means departures from Çengelköy. Check the day of travel before heading to the pier.",
+    "source": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/bogaz-hatlari/cengelkoy-istinye-170",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C3%87engelk%C3%B6y%20%C4%B0skelesi%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/cengelkoy-pier.webp",
+    "imageAlt": "Waiting area and turnstiles at Çengelköy Pier",
+    "photoCredit": {
+      "label": "Kurmanbek / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%87engelk%C3%B6y_Pier_(1).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  {
+    "id": "cengelkoy-borekcisi",
+    "area": "cengelkoy",
+    "areaLabel": "Çengelköy",
+    "side": "asia",
+    "category": "food",
+    "name": "Çengelköy Börekçisi",
+    "description": "A bakery serving breakfast and su böreği, a soft, layered pastry baked in a tray.",
+    "tip": "For this branch, look for number 104/A-1 on Prof. Dr. Beynun Akyavaş Caddesi. Ask what fillings are available by the slice.",
+    "source": "https://www.cengelkoyborekcisi.com/iletisim/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C3%87engelk%C3%B6y%20B%C3%B6rek%C3%A7isi%20Prof.%20Dr.%20Beynun%20Akyava%C5%9F%20Cd.%20104%2FA-1%20%C3%9Csk%C3%BCdar%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
+  },
+  {
+    "id": "goztepe-60-yil",
+    "area": "goztepe",
+    "areaLabel": "Göztepe",
+    "side": "asia",
+    "category": "hidden",
+    "name": "Göztepe 60. Yıl Parkı",
+    "description": "A neighbourhood park with winding paths and beds of spring tulips.",
+    "tip": "If you’re coming for the flowers, check the city’s spring updates. The bloom varies with the weather.",
+    "source": "https://istanbulseninhaber.ibb.istanbul/haber-detay/istanbulda-lale-mevsimi",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=G%C3%B6ztepe%2060.%20Y%C4%B1l%20Park%C4%B1%20Kad%C4%B1k%C3%B6y%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/goztepe-60-yil.webp",
+    "imageAlt": "Beds of spring tulips in Göztepe 60. Yıl Parkı",
+    "photoCredit": {
+      "label": "Basak / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:20240415_G%C3%B6ztepe_60_Y%C4%B1l_park%C4%B1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  {
+    "id": "goztepe-ozgurluk",
+    "area": "goztepe",
+    "areaLabel": "Göztepe",
+    "side": "asia",
+    "category": "hidden",
+    "name": "Özgürlük Parkı",
+    "description": "A green space in Göztepe with walking paths and a municipal sports centre.",
+    "tip": "Search for Selamiçeşme Özgürlük Parkı. If you’re meeting someone, share a pin for the same entrance.",
+    "source": "https://buzzfest.kadikoy.bel.tr/Genel/TesisBilgi/ozgurluk-parki-spor-merkez",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Selami%C3%A7e%C5%9Fme%20%C3%96zg%C3%BCrl%C3%BCk%20Park%C4%B1%20G%C3%B6ztepe%20Kad%C4%B1k%C3%B6y%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/goztepe-ozgurluk.webp",
+    "imageAlt": "Paths at the east entrance to the park in Selamiçeşme",
+    "photoCredit": {
+      "label": "alibarisondul / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Selami%C3%A7e%C5%9Fme_park%C4%B1ndan,_do%C4%9Fu_giri%C5%9F_kap%C4%B1s%C4%B1,_g%C3%B6ztepe_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  {
+    "id": "sahaflar-carsisi",
+    "area": "beyazit",
+    "areaLabel": "Grand Bazaar &amp; Beyazıt",
+    "side": "europe",
+    "category": "shopping",
+    "name": "Sahaflar Book Market",
+    "description": "A cluster of booksellers in Beyazıt where you can browse second-hand books and older editions.",
+    "tip": "Sahaf means second-hand bookseller. If you’re tracking down a book, show the seller the title and author on your phone.",
+    "source": "https://www.fatih.bel.tr/tr/main/news/baskan-turan-beyazit-sahaflar-carsisinda-esna/9056",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Beyaz%C4%B1t%20Sahaflar%20%C3%87ar%C5%9F%C4%B1s%C4%B1%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
+  },
+  {
+    "id": "beyazit-mosque",
+    "area": "beyazit",
+    "areaLabel": "Grand Bazaar &amp; Beyazıt",
+    "side": "europe",
+    "category": "culture",
+    "name": "Beyazıt Mosque",
+    "description": "An Ottoman mosque on Beyazıt Square with an ornate entrance and a courtyard lined with arches.",
+    "tip": "The mosque is also known as Bayezid II Mosque. Check the visitor entrance and allow worshippers space during prayers.",
+    "source": "https://islamansiklopedisi.org.tr/beyazit-ii-camii-ve-kulliyesi--istanbul",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Beyaz%C4%B1t%20Camii%20Fatih%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/beyazit-mosque.webp",
+    "imageAlt": "Gold calligraphy above the entrance to Beyazıt Mosque",
+    "photoCredit": {
+      "label": "HALUK COMERTEL / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Beyaz%C4%B1t_camii_-_Giri%C5%9F_kap%C4%B1s%C4%B1.%C4%B0stanbul_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  {
+    "id": "cukurcuma-hamami",
+    "area": "cukurcuma",
+    "areaLabel": "Çukurcuma",
+    "side": "europe",
+    "category": "culture",
+    "name": "Çukurcuma Hamamı",
+    "description": "A restored Turkish bath dating to 1831, with a street entrance framed by tall windows.",
+    "tip": "Check the bath’s booking page for session times, what to bring and which treatments are included.",
+    "source": "https://cukurcumahamami.com/tr/cukurcuma-hamami-tarihi",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C3%87ukurcuma%20Hamam%C4%B1%201831%20Beyo%C4%9Flu%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/cukurcuma-hamami.webp",
+    "imageAlt": "Street entrance to Çukurcuma Hamamı",
+    "photoCredit": {
+      "label": "Özgür Arda BAYRAM / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%87ukurcuma_Hamam%C4%B1_(99394).jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Resized, converted to WebP and displayed cropped under the same licence."
+    }
+  },
+  {
+    "id": "galeri-erol",
+    "area": "cukurcuma",
+    "areaLabel": "Çukurcuma",
+    "side": "europe",
+    "category": "shopping",
+    "name": "Galeri Erol Sanat & Antika",
+    "description": "A gallery and antiques shop in Çukurcuma with oil paintings and decorative objects.",
+    "tip": "Check opening hours before making a special trip and ask before photographing works inside.",
+    "source": "https://www.visit.istanbul/galeri-erol-sanat-antika",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Galeri%20Erol%20Sanat%20Antika%20%C3%87ukurcuma%20Beyo%C4%9Flu%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
   }
 ];

@@ -3,7 +3,7 @@ function neighbourhood(id){
  if(!a)return {intro:'',more:''};
  const [alt,author,url,licence,code]=a.photo||[];
  const image=alt?'<img style="display:block;width:100%;height:auto;max-height:400px;object-fit:cover;border-radius:16px" src="assets/img/guide/'+id+'.webp" alt="'+alt+'">':'';
- const credit=alt?'<details class="photo-credits" style="margin:18px 0;overflow-wrap:anywhere"><summary style="cursor:pointer;padding:12px 0">Photo credits</summary><a href="https://commons.wikimedia.org/wiki/File:'+url+'">'+alt+' · '+author+' / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/'+code+'/">'+licence+'</a> · Resized, converted to WebP and cropped for display under the same licence.</details>':'';
+ const credit=alt?'<details class="photo-credits" style="margin:18px 0;overflow-wrap:anywhere"><summary style="cursor:pointer;padding:12px 0">Neighbourhood photo credit</summary><a href="https://commons.wikimedia.org/wiki/File:'+url+'">'+alt+' · '+author+' / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/'+code+'/">'+licence+'</a> · Resized, converted to WebP and cropped for display under the same licence.</details>':'';
  return {intro:'<p style="max-width:65ch">'+a.intro+'</p>'+image,more:'<h2>Explore other neighbourhoods</h2><p>'+a.links.map(k=>'<a style="display:inline-block;padding:12px 18px 12px 0" href="/area-'+k+'">'+data[k].label+' →</a>').join(' ')+'</p>'+credit}
 }
 const fs=require('fs');global.window={};require('../assets/js/twoconts-data.js');require('../experiences.js');require('../extras.js');require('../catalogue.js');
