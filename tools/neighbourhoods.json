@@ -1,0 +1,240 @@
+{
+  "karakoy": {
+    "label": "Karaköy",
+    "intro": "Down by the water, Galata Bridge leads across the Golden Horn. Walk inland for the curved Camondo Stairs and the old bank buildings along Bankalar Caddesi.",
+    "links": [
+      "galata",
+      "eminonu"
+    ]
+  },
+  "besiktas": {
+    "label": "Beşiktaş",
+    "intro": "The palace gardens and the book stalls show two sides of Beşiktaş. Check which palace entrance you need before setting out along the waterfront.",
+    "links": [
+      "ortakoy",
+      "sisli"
+    ]
+  },
+  "sariyer": {
+    "label": "Sarıyer",
+    "intro": "This guide covers a wide stretch of northern Istanbul. Pick a starting point first, whether it’s the paths of Emirgan Park or the village of Garipçe.",
+    "links": [
+      "besiktas",
+      "beykoz"
+    ]
+  },
+  "eyupsultan": {
+    "label": "Eyüpsultan",
+    "intro": "The lanes around Eyüp Sultan Mosque sit below Pierre Loti Hill. From above, you can trace the curve of the Golden Horn back towards the city.",
+    "links": [
+      "balat",
+      "zeyrek"
+    ]
+  },
+  "beyoglu": {
+    "label": "Beyoğlu",
+    "intro": "İstiklal Avenue is the busy centre of this guide. Step into the Flower Passage for a look at the galleries above the tables, or head towards Pera for museums and music.",
+    "links": [
+      "galata",
+      "cukurcuma"
+    ]
+  },
+  "sirkeci": {
+    "label": "Sirkeci",
+    "intro": "Sirkeci gets busy in summer. Between the restaurants and pastry shops, Gülhane Park offers a break under the trees.",
+    "links": [
+      "eminonu",
+      "sultanahmet"
+    ]
+  },
+  "ortakoy": {
+    "label": "Ortaköy",
+    "intro": "Ortaköy Mosque stands right on the Bosphorus. The square and waterfront are close together, so you can explore both on foot.",
+    "links": [
+      "besiktas",
+      "sariyer"
+    ]
+  },
+  "sisli": {
+    "label": "Şişli",
+    "intro": "Check the neighbourhood name as well as the district. The concert venues in Harbiye and Bomonti and the cafés of Nişantaşı are in different parts of Şişli.",
+    "links": [
+      "besiktas",
+      "beyoglu"
+    ]
+  },
+  "moda": {
+    "label": "Moda",
+    "intro": "At Moda Pier, a library looks out over the water. Follow the shore for a seaside walk or head back into the side streets for cafés and the Barış Manço house.",
+    "links": [
+      "kadikoy",
+      "goztepe"
+    ]
+  },
+  "beylerbeyi": {
+    "label": "Beylerbeyi",
+    "intro": "Beylerbeyi Palace and its gardens face the Bosphorus. Around the harbour, the focus shifts to small restaurants and boats along the quay.",
+    "links": [
+      "kuzguncuk",
+      "cengelkoy"
+    ]
+  },
+  "kandilli": {
+    "label": "Kandilli",
+    "intro": "Look for the low, red-roofed Kandilli Pier on the Asian shore. If you’re leaving by boat, check that your sailing calls here before settling in for tea and pastries.",
+    "links": [
+      "cengelkoy",
+      "beykoz"
+    ],
+    "photo": [
+      "Kandilli Pier on the Bosphorus",
+      "Evrifaessa",
+      "Kandilli_%C4%B0skelesi_2020_yandan.jpg",
+      "CC BY-SA 4.0",
+      "by-sa/4.0"
+    ]
+  },
+  "kuzguncuk": {
+    "label": "Kuzguncuk",
+    "intro": "The community garden and tea shops are part of everyday life in Kuzguncuk. The research library by the pond requires a reservation.",
+    "links": [
+      "uskudar",
+      "beylerbeyi"
+    ]
+  },
+  "beykoz": {
+    "label": "Beykoz",
+    "intro": "Beykoz covers a long section of the Asian shore. Check the distance between Küçüksu Pavilion and Anadolu Kavağı before putting both into one outing.",
+    "links": [
+      "kandilli",
+      "cengelkoy"
+    ]
+  },
+  "zeyrek": {
+    "label": "Zeyrek",
+    "intro": "Two very different buildings tell the story of water in Zeyrek. One stored it underground, while the other brought people together in a tiled bathhouse.",
+    "links": [
+      "balat",
+      "beyazit"
+    ]
+  },
+  "balat": {
+    "label": "Fener &amp; Balat",
+    "intro": "This guide includes neighbouring Fener. Look uphill for the red school and towards the water for St Stephen’s Church. The school is in use, so enjoy the view from the street.",
+    "links": [
+      "eyupsultan",
+      "zeyrek"
+    ]
+  },
+  "sultanahmet": {
+    "label": "Sultanahmet",
+    "intro": "The Blue Mosque and the cisterns are close to the square. Allow a separate stretch of time for Topkapı Palace and its courtyards.",
+    "links": [
+      "sirkeci",
+      "beyazit"
+    ]
+  },
+  "kadikoy": {
+    "label": "Kadıköy",
+    "intro": "Kadıköy’s market streets are busy around mealtimes. For a different pace, explore the murals of Yeldeğirmeni or the exhibitions at Müze Gazhane.",
+    "links": [
+      "moda",
+      "uskudar"
+    ]
+  },
+  "atasehir": {
+    "label": "Ataşehir",
+    "intro": "For a day outdoors, the botanic garden has a collection of plants grown for conservation. Watergarden is a shopping and entertainment complex.",
+    "links": [
+      "goztepe",
+      "kadikoy"
+    ]
+  },
+  "sultanbeyli": {
+    "label": "Sultanbeyli",
+    "intro": "This guide focuses on Aydos Castle and its museum. Check the approach to the hilltop site before you travel out to Sultanbeyli.",
+    "links": [
+      "atasehir",
+      "camlica"
+    ]
+  },
+  "galata": {
+    "label": "Galata",
+    "intro": "Galata Tower is the landmark to look for above Karaköy. Serdar Ekrem Street runs through the surrounding lanes, with cafés and shops along the way.",
+    "links": [
+      "karakoy",
+      "beyoglu"
+    ]
+  },
+  "uskudar": {
+    "label": "Üsküdar",
+    "intro": "The market and Mihrimah Sultan Mosque are near the piers. For a view of the Maiden’s Tower, follow the waterfront towards Salacak.",
+    "links": [
+      "kuzguncuk",
+      "camlica"
+    ]
+  },
+  "camlica": {
+    "label": "Çamlıca",
+    "intro": "The hilltop park, mosque and observation tower are separate destinations. Check which entrance your map is taking you to, especially if you’re walking uphill.",
+    "links": [
+      "uskudar",
+      "atasehir"
+    ]
+  },
+  "beyazit": {
+    "label": "Grand Bazaar &amp; Beyazıt",
+    "intro": "The Grand Bazaar has several gates. Save the name of the one you enter through and check the meeting point separately if you’ve booked a rooftop visit.",
+    "links": [
+      "laleli",
+      "sultanahmet"
+    ]
+  },
+  "laleli": {
+    "label": "Laleli",
+    "intro": "Laleli Mosque is a landmark on the way through the Old City. If you’ve booked a bath, use the exact address on your confirmation to find the entrance.",
+    "links": [
+      "beyazit",
+      "zeyrek"
+    ],
+    "photo": [
+      "Steps leading up to Laleli Mosque",
+      "Martin Furtschegger",
+      "Laleli_Camii_(Tulpenmoschee),_Istanbul_-_panoramio.jpg",
+      "CC BY 3.0",
+      "by/3.0"
+    ]
+  },
+  "cukurcuma": {
+    "label": "Çukurcuma",
+    "intro": "The Museum of Innocence uses everyday objects to tell a story set in Istanbul. Give yourself time to explore the streets around the museum afterwards.",
+    "links": [
+      "beyoglu",
+      "galata"
+    ]
+  },
+  "eminonu": {
+    "label": "Eminönü",
+    "intro": "The Spice Bazaar brings the smells of tea and spices to the streets behind the ferry piers. You’ll also find Pandeli in the bazaar.",
+    "links": [
+      "karakoy",
+      "sirkeci"
+    ]
+  },
+  "cengelkoy": {
+    "label": "Çengelköy",
+    "intro": "The plane tree at Çınaraltı shades tables beside the Bosphorus. From the tea garden, you can watch the boats passing between the two shores.",
+    "links": [
+      "beylerbeyi",
+      "kandilli"
+    ]
+  },
+  "goztepe": {
+    "label": "Göztepe",
+    "intro": "The Istanbul Toy Museum is in a residential part of Göztepe. Save the museum entrance on your map before you leave the main road.",
+    "links": [
+      "moda",
+      "kadikoy"
+    ]
+  }
+}
