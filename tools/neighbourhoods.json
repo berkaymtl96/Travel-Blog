@@ -236,5 +236,37 @@
       "moda",
       "kadikoy"
     ]
+  },
+  "bebek": {
+    "label": "Bebek",
+    "intro": "Breakfast by the water is part of the rhythm of Bebek. The park, mosque and ferry landing sit close together, so there’s time for a slow walk along the bay afterwards.",
+    "links": [
+      "arnavutkoy",
+      "besiktas"
+    ]
+  },
+  "suleymaniye": {
+    "label": "Süleymaniye",
+    "intro": "The climb from the Golden Horn ends at the mosque complex. From its grounds you can look back across the water, then follow the outer walls to find the much smaller tomb of the architect.",
+    "links": [
+      "beyazit",
+      "eminonu"
+    ]
+  },
+  "arnavutkoy": {
+    "label": "Arnavutköy",
+    "intro": "This is the Bosphorus neighbourhood of Beşiktaş, between Kuruçeşme and Bebek. Wooden houses line the shore here. Include Beşiktaş in your map search to avoid the district near Istanbul Airport.",
+    "links": [
+      "bebek",
+      "ortakoy"
+    ]
+  },
+  "kanlica": {
+    "label": "Kanlıca",
+    "intro": "A ferry landing, a mosque and a local speciality share this stretch of the Asian shore. Look for small portions of Kanlıca yoghurt around the pier.",
+    "links": [
+      "beykoz",
+      "kandilli"
+    ]
   }
 }

@@ -418,5 +418,230 @@ window.extraPlaces = [
     "tip": "Check opening hours before making a special trip and ask before photographing works inside.",
     "source": "https://www.visit.istanbul/galeri-erol-sanat-antika",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Galeri%20Erol%20Sanat%20Antika%20%C3%87ukurcuma%20Beyo%C4%9Flu%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
+  },
+  {
+    "id": "bebek-park",
+    "area": "bebek",
+    "areaLabel": "Bebek",
+    "side": "europe",
+    "category": "bosphorus",
+    "name": "Bebek Park",
+    "description": "A strip of green beside the Bosphorus, with benches looking out towards the ferry landing.",
+    "tip": "For a breakfast walk, meet at the park and follow the water south towards Arnavutköy.",
+    "source": "https://besiktas.bel.tr/kurumsal/mahalleler-ve-muhtarliklar/bebek/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bebek%20Park%C4%B1%20Be%C5%9Fikta%C5%9F%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/bebek-park.webp",
+    "imageAlt": "Benches under the trees facing Bebek Pier",
+    "photoCredit": {
+      "label": "Sadrettin / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Bebek_Park%C4%B1_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and cropped for display under the same licence."
+    }
+  },
+  {
+    "id": "bebek-pier",
+    "area": "bebek",
+    "areaLabel": "Bebek",
+    "side": "europe",
+    "category": "bosphorus",
+    "name": "Bebek Pier",
+    "description": "The ferry landing beside the park in Bebek Bay.",
+    "tip": "Check the stop list as well as the destination. Some boats pass the bay without calling here.",
+    "source": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar/sehir-hatlari/bebek-136",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bebek%20%C4%B0skelesi%20Be%C5%9Fikta%C5%9F%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/bebek-pier.webp",
+    "imageAlt": "Bebek Pier beside the waterfront path",
+    "photoCredit": {
+      "label": "Sadrettin / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Bebek_Pier_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and cropped for display under the same licence."
+    }
+  },
+  {
+    "id": "bebek-mosque",
+    "area": "bebek",
+    "areaLabel": "Bebek",
+    "side": "europe",
+    "category": "culture",
+    "name": "Bebek Mosque",
+    "description": "A domed mosque among the trees by the waterfront, also known as Hümâyûn-u Âbâd Camii.",
+    "tip": "Look for the dome from the park. If you want to go inside, check visitor access outside prayer times.",
+    "source": "https://kultur.istanbul/bebek-ve-arnavutkoy-kesfedilecek-tarihi-yerler/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bebek%20Camii%20Be%C5%9Fikta%C5%9F%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/bebek-mosque.webp",
+    "imageAlt": "Bebek Mosque and its minaret among the trees",
+    "photoCredit": {
+      "label": "Güldem Üstün / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Bebek_Camii_01.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Resized, converted to WebP and cropped for display under the same licence."
+    }
+  },
+  {
+    "id": "suleymaniye-mosque",
+    "area": "suleymaniye",
+    "areaLabel": "Süleymaniye",
+    "side": "europe",
+    "category": "culture",
+    "name": "Süleymaniye Mosque",
+    "description": "Mimar Sinan designed this Ottoman mosque for Sultan Süleyman. The dome rises above the hillside overlooking the Golden Horn.",
+    "tip": "Allow time for the view from the grounds. Check the visitor entrance and plan around daily prayers.",
+    "source": "https://visit.istanbul/suleymaniye-mosque",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=S%C3%BCleymaniye%20Camii%20Fatih%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/suleymaniye-mosque.webp",
+    "imageAlt": "Süleymaniye Mosque above the neighbourhood rooftops",
+    "photoCredit": {
+      "label": "Jakub Hałun / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:S%C3%BCleymaniye_Mosque,_Istanbul,_20260606_0805_1307.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "changes": "Resized, converted to WebP and cropped for display under the same licence."
+    }
+  },
+  {
+    "id": "hurrem-sultan-tomb",
+    "area": "suleymaniye",
+    "areaLabel": "Süleymaniye",
+    "side": "europe",
+    "category": "culture",
+    "name": "Tomb of Hürrem Sultan",
+    "description": "A tiled mausoleum in the mosque grounds commemorating Hürrem Sultan, wife of Süleyman the Magnificent.",
+    "tip": "Look for Hürrem Sultan Türbesi. The tomb may have different access hours from the mosque.",
+    "source": "https://muze.gov.tr/s3/MysFileLibrary/c56ae86a-e46b-460c-ad46-121787eeaa13.pdf#page=50",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=H%C3%BCrrem%20Sultan%20T%C3%BCrbesi%20S%C3%BCleymaniye%20Fatih%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/hurrem-sultan-tomb.webp",
+    "imageAlt": "Tiled walls and decorated grave covers inside Hürrem Sultan’s tomb",
+    "photoCredit": {
+      "label": "Slnsnturk / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:H%C3%BCrrem_Sultan_T%C3%BCrbesi.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Resized, converted to WebP and cropped for display under the same licence."
+    }
+  },
+  {
+    "id": "sinan-tomb",
+    "area": "suleymaniye",
+    "areaLabel": "Süleymaniye",
+    "side": "europe",
+    "category": "hidden",
+    "name": "Tomb of Mimar Sinan",
+    "description": "The architect of Süleymaniye has a small tomb on a street corner near the mosque complex.",
+    "tip": "Search for Mimar Sinan Türbesi separately on your map. It sits outside the main mosque grounds.",
+    "source": "https://www.fatih.bel.tr/tr/main/read/dosyalar?file=1452-mimar-sinan-gezi-rotalari-20230324-114238.pdf#page=18",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Mimar%20Sinan%20T%C3%BCrbesi%20S%C3%BCleymaniye%20Fatih%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
+  },
+  {
+    "id": "arnavutkoy-houses",
+    "area": "arnavutkoy",
+    "areaLabel": "Arnavutköy",
+    "side": "europe",
+    "category": "bosphorus",
+    "name": "Arnavutköy Waterfront Houses",
+    "description": "A row of historic wooden homes faces the Bosphorus along the waterfront road.",
+    "tip": "Use the pier as your starting point. Stay on the public pavement and respect the privacy of residents.",
+    "source": "https://goturkiye.com/tr/gastrocity/blog/the-most-luxurious-districts-in-istanbul",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Arnavutk%C3%B6y%20Sahili%20Be%C5%9Fikta%C5%9F%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/arnavutkoy-houses.webp",
+    "imageAlt": "Arnavutköy waterfront houses seen from the Bosphorus",
+    "photoCredit": {
+      "label": "Özgür Okkalı / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Arnavutkoy-SA400006.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "changes": "Resized, converted to WebP and cropped for display under the same licence."
+    }
+  },
+  {
+    "id": "arnavutkoy-pier",
+    "area": "arnavutkoy",
+    "areaLabel": "Arnavutköy",
+    "side": "europe",
+    "category": "bosphorus",
+    "name": "Arnavutköy Pier",
+    "description": "A small public ferry landing on the European shore between Kuruçeşme and Bebek.",
+    "tip": "Check the timetable for your day of travel before relying on a boat back.",
+    "source": "https://sehirhatlari.istanbul/tr/iskeleler/arnavutkoy-23",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Arnavutk%C3%B6y%20%C4%B0skelesi%20Be%C5%9Fikta%C5%9F%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/arnavutkoy-pier.webp",
+    "imageAlt": "The low ferry building at Arnavutköy Pier",
+    "photoCredit": {
+      "label": "CeeGee / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Arnavutk%C3%B6yPier.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and cropped for display under the same licence."
+    }
+  },
+  {
+    "id": "arnavutkoy-balikcisi",
+    "area": "arnavutkoy",
+    "areaLabel": "Arnavutköy",
+    "side": "europe",
+    "category": "food",
+    "name": "Arnavutköy Balıkçısı",
+    "description": "A fish restaurant with its original branch in the waterfront neighbourhood of Arnavutköy.",
+    "tip": "Check that you have the Arnavutköy branch. For fish sold by weight, ask for the total price before ordering.",
+    "source": "https://www.arnavutkoybalikcisirestaurant.com/",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Arnavutk%C3%B6y%20Bal%C4%B1k%C3%A7%C4%B1s%C4%B1%20Arnavutk%C3%B6y%20Be%C5%9Fikta%C5%9F%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
+  },
+  {
+    "id": "kanlica-pier",
+    "area": "kanlica",
+    "areaLabel": "Kanlıca",
+    "side": "asia",
+    "category": "bosphorus",
+    "name": "Kanlıca Pier",
+    "description": "A landing for Bosphorus ferries on the Asian shore in Beykoz.",
+    "tip": "Check the stops on your particular sailing. For a return trip, look for departures marked Kanlıca Kalkış.",
+    "source": "https://sehirhatlari.istanbul/tr/iskeleler/kanlica-150",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kanl%C4%B1ca%20%C4%B0skelesi%20Beykoz%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/kanlica-pier.webp",
+    "imageAlt": "Kanlıca Pier seen from the water",
+    "photoCredit": {
+      "label": "Kurmanbek / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Kanl%C4%B1ca_Pier.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and cropped for display under the same licence."
+    }
+  },
+  {
+    "id": "kanlica-yoghurt",
+    "area": "kanlica",
+    "areaLabel": "Kanlıca",
+    "side": "asia",
+    "category": "food",
+    "name": "Kanlıca Yoghurt by the Pier",
+    "description": "Around the square, cafés serve the neighbourhood’s namesake yoghurt in individual portions.",
+    "tip": "The map points to the area. Look for “Kanlıca yoğurdu” on the menu and ask for “sade” if you prefer it plain.",
+    "source": "https://goturkiye.com/tr/gastronomy/blog/caninizin-cektigine-doyun-istanbulda-ne-yenir-ve-nerede-yenir",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kanl%C4%B1ca%20Yo%C4%9Furdu%20Kanl%C4%B1ca%20Meydan%C4%B1%20Beykoz%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye",
+    "image": "assets/img/venues/kanlica-yoghurt.webp",
+    "imageAlt": "An individual portion of Kanlıca yoghurt",
+    "photoCredit": {
+      "label": "CeeGee / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Kanl%C4%B1caYogurt.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Resized, converted to WebP and cropped for display under the same licence."
+    }
+  },
+  {
+    "id": "kanlica-iskender",
+    "area": "kanlica",
+    "areaLabel": "Kanlıca",
+    "side": "asia",
+    "category": "culture",
+    "name": "İskender Paşa Mosque",
+    "description": "A mosque designed by Mimar Sinan in Kanlıca, a short walk from the ferry landing.",
+    "tip": "Include Kanlıca in your map search. Several mosques in Istanbul share the İskender Paşa name.",
+    "source": "https://islamansiklopedisi.org.tr/iskender-pasa-kulliyesi--istanbul",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kanl%C4%B1ca%20%C4%B0skender%20Pa%C5%9Fa%20Camii%20Beykoz%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
   }
 ];
