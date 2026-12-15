@@ -42,7 +42,24 @@ summary{cursor:pointer;min-height:48px;padding:.7rem 0;font-weight:650}details+d
 #credit button{padding-inline:1rem;cursor:pointer}
 #credit output,#phrase{display:block;background:#064c57;color:white;border-radius:.8rem;margin:1rem 0;padding:1rem;font-weight:600}
 #speak select{width:100%;margin-top:.5rem}#phrase{font:normal clamp(1.45rem,6vw,2rem)/1.3 Georgia,serif;overflow-wrap:anywhere}
-</style></head>
+</style><style>
+.walk{background:#e2eeea;border-radius:20px;overflow:hidden;margin:1rem 0}
+.walk .scene{display:grid;place-items:center;background:#073f4b;color:white;padding:1rem}
+.scene svg{display:block;width:100%;max-width:245px}
+.scene small{font-size:.8rem;text-align:center;color:#ffdfb4}
+.walk .words{padding:1.1rem;min-width:0}
+.walk h3{margin:.25rem 0;font-size:1.32rem}
+.walk p{margin-bottom:.75rem}
+.walk button{cursor:pointer;border:1px solid #075466;background:white;color:#075466;font:inherit;font-weight:600;min-height:46px;padding:.5rem .85rem;border-radius:2rem}
+.walk button:last-child{background:#075466;color:white}
+.walk button:disabled{opacity:.55;cursor:default}
+.walk button:focus-visible{outline:3px solid #aa4824;outline-offset:3px}
+.walk .controls{display:flex;flex-wrap:wrap;gap:.55rem}
+.walk+details{padding:.35rem 0}
+@media(min-width:680px){.walk{display:grid;grid-template-columns:40% 1fr}.walk .words{padding:1.35rem}}
+@media print{.walk,.walk+details summary{display:none}.walk+details ol{display:block}}
+</style>
+</head>
 <body>
 <header id="top"><div class="wrap">
 <div class="bar"><a class="brand" href="index.html">TwoConts</a><a href="index.html">← Explore Istanbul</a></div>
@@ -128,8 +145,8 @@ out.textContent='Trip total '+money(total)+'. '+(diff<0?'Add at least '+money(-d
 <h2>Karaköy to Kadıköy by ferry</h2>
 <p>Start on the European waterfront and cross to the Asian side. Look for the <span lang="tr">Şehir Hatları</span> public ferry pier at Karaköy.</p>
 <ol>
-<li>Choose <strong>Karaköy departures</strong> on the <a href="https://sehirhatlari.istanbul/en/timetables/domestic-trips/inner-istanbul-ferry-lines/kadikoy-karakoy-eminonu-line-163">official ferry timetable</a>. Check the day of the week and any service notices.</li>
-<li>Confirm that the next sailing calls at <strong>Kadıköy</strong>. Several routes use the waterfront. Tap your card at the entrance gate and follow the boarding signs.</li>
+<li>Look for <strong>Karaköy departures</strong> (<span lang="tr">Kalkış</span>) on the <a href="https://sehirhatlari.istanbul/en/timetables/domestic-trips/inner-istanbul-ferry-lines/kadikoy-karakoy-eminonu-line-163">official ferry timetable</a>. Check the day of the week and any service notices.</li>
+<li>Confirm that the next sailing calls at <strong>Kadıköy</strong>. On a Turkish timetable, <span lang="tr">Varış</span> means arrival. Several routes use the waterfront. Tap your card at the entrance gate and follow the boarding signs.</li>
 <li>For the journey back, switch to <strong>Kadıköy departures</strong> and check the last service to Karaköy before you head off for dinner.</li>
 </ol>
 <p><strong>Explore either shore</strong></p>
@@ -171,6 +188,38 @@ menu.onchange();box.hidden=false})();
 <li><a href="https://sehirhatlari.istanbul/en/price-list">Şehir Hatları · Public ferry fares</a></li></ul>
 </section>
 </main>
-<footer class="wrap"><span>Sources checked 12 December 2026</span><a href="#top">Back to top ↑</a></footer>
+<footer class="wrap"><span>Visual guide updated 15 December 2026</span><a href="#top">Back to top ↑</a></footer>
+<script>
+(()=>{
+const steps={
+buy:[['Choose a language','English','Dil','screen'],['Choose a travel card','İstanbulkart','Kart satışı','screen'],['Check what you get','Card cost','Travel credit','screen'],['Check how to pay','Payment','Ödeme','screen'],['Collect your card','İstanbulkart','Check balance','collect']],
+'top-up':[['Place your card','İstanbulkart','Card reader','reader'],['Find the balance','Bakiye','Yükleme','screen'],['Check the amount','TL','Check fees','screen'],['Wait for confirmation','✓','New balance','reader']],
+ferry:[['Find your departure','Karaköy','Kalkış · Departure','boat'],['Check the destination','Kadıköy','Varış · Arrival','boat'],['Plan your return','Kadıköy','Back to Karaköy','boat']]
+};
+function draw([title,line,detail,type],idx){
+const ferry=type==='boat',x=ferry?120:105;
+return '<svg aria-hidden="true" viewBox="0 0 240 175" fill="none" stroke-linejoin="round">'+
+(ferry?'<rect x="10" y="5" width="220" height="70" rx="8" fill="#fff9ed"/><path d="M22 145H218M28 157H80M101 157H174M193 157H231" stroke="#8fd3cb" stroke-width="3" stroke-linecap="round"/><g transform="'+(idx===2?'translate(240 0) scale(-1 1)':'translate(0 0)')+'"><path fill="#ee965f" d="M96 109V82H111V109M130 109V82H145V109"/><path fill="#fff9ed" d="M59 122V99H162L182 122Z"/><path d="M70 110H160" stroke="#075466" stroke-width="7" stroke-dasharray="10 5"/><path d="M38 120H207L180 141H54Z" fill="#ffca82"/></g>':
+'<rect x="22" y="3" width="196" height="168" rx="14" fill="#ffca82"/><rect x="32" y="13" width="176" height="89" rx="7" fill="#19363a"/><rect x="38" y="19" width="134" height="77" rx="4" fill="#fff9ed"/><path d="M182 36H198M182 56H198M182 76H198" stroke="white" stroke-width="6"/><rect x="40" y="115" width="75" height="42" rx="6" fill="#19363a"/><rect x="128" y="119" width="76" height="12" rx="5" fill="#19363a"/>'+
+(type==='reader'||type==='collect'?'<g transform="'+(type==='reader'?'translate(46 116)':'translate(135 125)')+'"><rect width="62" height="38" rx="5" fill="#b73a25" stroke="white" stroke-width="2"/><path d="M7 27Q25 6 55 18M10 31Q25 14 55 22" stroke="white" stroke-width="2"/></g>':''))+
+'<g fill="#073f4b" text-anchor="middle" font-family="system-ui"><text x="'+x+'" y="'+(ferry?34:49)+'" font-size="18" font-weight="700">'+line+'</text><text x="'+x+'" y="'+(ferry?57:76)+'" font-size="15">'+detail+'</text></g></svg>'
+}
+for(const [id,slides] of Object.entries(steps)){
+const list=document.querySelector('#'+id+' ol'),items=[...list.children];
+if(items.length!==slides.length)continue;
+const panel=document.createElement('div'),all=document.createElement('details');
+panel.className='walk';panel.innerHTML='<div class="scene"><div style="width:100%;display:grid;justify-items:center"></div><small>'+(id==='ferry'?'Example crossing · no live times':'Illustration · machine layouts vary')+'</small></div><div class="words"><div aria-live="polite" aria-atomic="true"></div><div class="controls"><button type="button">Back</button><button type="button">Next step</button></div></div>';
+let i=0;const [back,next]=panel.querySelectorAll('button');
+function show(){
+panel.querySelector('.scene div').innerHTML=draw(slides[i],i);
+panel.querySelector('[aria-live]').innerHTML='<div class="tag">Step '+(i+1)+' of '+slides.length+'</div><h3>'+slides[i][0]+'</h3><p>'+items[i].innerHTML+'</p>';
+back.disabled=i===0;next.textContent=i===slides.length-1?'Start again':'Next step';
+}
+back.onclick=()=>{if(i>0)i--;show();if(!i)next.focus({preventScroll:true})};
+next.onclick=()=>{i=(i+1)%slides.length;show()};
+show();all.innerHTML='<summary>Read all '+slides.length+' steps</summary>';list.before(panel,all);all.append(list)
+}
+})();
+</script>
 </body>
 </html>
