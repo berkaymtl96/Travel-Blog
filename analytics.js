@@ -1,0 +1,85 @@
+(()=>{
+'use strict';
+if(location.hostname!=='twoconts.com'||window.tcMeasurement)return;
+window.tcMeasurement=true;
+const id='G-ZR118HGHLY',key='tc-analytics-v1',duration=180*86400000;
+let active=false,timer,choice='';
+function read(){
+ try{
+  const c=JSON.parse(localStorage.getItem(key));
+  if(c&&c.until>Date.now()&&['yes','no'].includes(c.value)){
+   clearTimeout(timer);
+   timer=setTimeout(sync,Math.min(c.until-Date.now()+1,2000000000));
+   return c.value;
+  }
+ }catch{}
+ return '';
+}
+function clear(){
+ window['ga-disable-'+id]=true;
+ for(const name of document.cookie.split(';').map(c=>c.trim().split('=')[0])){
+  if(name==='_ga'||name==='_ga_'+id.slice(2)){
+   for(const domain of ['','; Domain=twoconts.com'])document.cookie=name+'=; Max-Age=0; Path=/; Secure'+domain;
+  }
+ }
+}
+function start(){
+ if(active||location.search)return;
+ active=true;
+ window['ga-disable-'+id]=false;
+ window.dataLayer=window.dataLayer||[];
+ function tag(){window.dataLayer.push(arguments)}
+ tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ tag('js',new Date());
+ let ref='';
+ try{ref=new URL(document.referrer).origin+'/'}catch{}
+ tag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:duration/1000,cookie_update:false,page_location:location.origin+location.pathname,page_referrer:ref,send_page_view:false});
+ tag('event','page_view',{page_location:location.origin+location.pathname,page_referrer:ref,send_to:id});
+ const script=document.createElement('script');
+ script.async=true;
+ script.referrerPolicy='no-referrer';
+ script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+ document.head.append(script);
+}
+function init(){
+ const host=document.createElement('div');
+ const root=host.attachShadow({mode:'open'});
+ root.innerHTML=`<style>
+ :host{all:initial;display:block;font:15px/1.45 system-ui,sans-serif;color:#12383e}
+ *{box-sizing:border-box}
+ section{position:fixed;z-index:2147483640;bottom:16px;left:4%;width:min(440px,92%);background:#fffdf7;border:1px solid #afc8c4;border-radius:16px;padding:17px;box-shadow:0 6px 36px #062a3633;max-height:62vh;overflow:auto}
+ h2{font:600 19px/1.3 system-ui;margin:0}p{margin:8px 0 14px}
+ a,button{color:#075466}button{cursor:pointer;font:600 15px system-ui;min-height:44px}
+ div{display:flex;gap:8px;flex-wrap:wrap}
+ div button{flex:1;background:#075466;color:white;border:0;border-radius:25px;padding:9px}
+ button:focus-visible,a:focus-visible{outline:3px solid #c65a20;outline-offset:2px}
+ #settings{display:block;background:none;border:0;text-decoration:underline;margin:0 auto;padding:10px 12px}
+ #settings[hidden],section[hidden]{display:none}
+ @media(max-width:810px){section{bottom:calc(65px + env(safe-area-inset-bottom))}#settings{margin-bottom:calc(65px + env(safe-area-inset-bottom))}}
+ @media print{:host{display:none}}
+ </style><section role="region" aria-labelledby="question" hidden><h2 id="question">Allow analytics cookies?</h2>
+ <p>With your permission, Two Conts uses Google Analytics to see which pages people visit. You can use every guide without it. <a href="/privacy#analytics">Privacy details</a></p>
+ <div><button id="no">Decline</button><button id="yes">Allow</button></div></section>
+ <button id="settings">Cookie settings</button>`;
+ document.body.append(host);
+ const box=root.querySelector('section'),settings=root.querySelector('#settings');
+ function display(open){box.hidden=!open;settings.hidden=open}
+ settings.onclick=()=>{display(true);root.querySelector('#no').focus({preventScroll:true})};
+ root.addEventListener('keydown',e=>{if(e.key==='Escape'){display(false);settings.focus()}});
+ for(const value of ['no','yes'])root.getElementById(value).onclick=()=>{
+  try{localStorage.setItem(key,JSON.stringify({value,until:Date.now()+duration}));read()}catch{}
+  choice=value;display(false);
+  if(value==='yes')start();else{clear();if(active)location.reload()}
+ };
+ window.tcSyncConsent=()=>{
+  choice=read();
+  if(choice==='yes')start();else{clear();if(active){location.reload();return}}
+  display(!choice&&location.pathname!=='/privacy');
+ };
+ sync();
+}
+function sync(){window.tcSyncConsent?.()}
+window.addEventListener('storage',e=>{if(!e.key||e.key===key)sync()});
+window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();

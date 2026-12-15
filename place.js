@@ -22,3 +22,5 @@
   }catch(err){if(err.name!=='AbortError')notice.textContent=url}
  };
 })();
+
+;(()=>{if(!document.querySelector('script[src="/analytics.js"]')){const s=document.createElement("script");s.src="/analytics.js";document.head.append(s)}})();

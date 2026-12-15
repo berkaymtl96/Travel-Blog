@@ -10,3 +10,4 @@ document.addEventListener('error',event=>{
   img.hidden=true;
   img.closest('article').querySelector('.photo')?.setAttribute('hidden','');
 },true);
+;(()=>{if(!document.querySelector('script[src="/analytics.js"]')){const s=document.createElement("script");s.src="/analytics.js";document.head.append(s)}})();
