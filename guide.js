@@ -86,3 +86,11 @@ $('more').onclick=()=>{let index=shown;shown+=12;render(true);$('cards').childre
 
 render();
 })();
+
+;(()=>{
+ const menu=document.querySelector('nav .quick');
+ if(!menu)return;
+ document.addEventListener('click',event=>{if(!menu.contains(event.target)||event.target.closest('a'))menu.open=false});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+ document.addEventListener('focusin',event=>{if(!menu.contains(event.target))menu.open=false});
+})();

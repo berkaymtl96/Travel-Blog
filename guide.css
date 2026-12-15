@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 nav .beyond{color:var(--rust)}
 @media(max-width:930px){nav:has(.beyond){gap:10px;font-size:14px}}
-@media(max-width:810px){nav:has(.beyond) a[href="/airports"]{display:none}}
+@media(max-width:810px){nav:has(.beyond)>a[href="/airports"]{display:none}}
 @media(max-width:680px){nav:has(.beyond) a.beyond{display:flex;align-items:center;font-size:13px;min-height:44px}nav:has(.beyond){gap:6px}}
 @media(max-width:365px){nav:has(.beyond) .brand{font-size:24px}nav:has(.beyond) #saved{padding-inline:6px}nav:has(.beyond) a.beyond{font-size:12px}}
 .journey{background:#e5efeb}
@@ -33,3 +33,18 @@ html{--sea:#075466;--ink:#112f34;--rust:#a43f24;--line:#d6ddd9;scroll-padding-to
 .trip-links{width:min(1160px,92%);margin:8px auto 0;display:flex;flex-wrap:wrap;gap:0 24px}.trip-links a{font-size:14px;font-weight:600;display:inline-flex;align-items:center;min-height:44px}@media(max-width:530px){.trip-links{display:grid;grid-template-columns:1fr 1fr;gap:14px}.trip-links a{font-size:13px;line-height:1.35}}
 
 .skip{position:absolute;left:8px;top:-150px;background:white;padding:14px;z-index:2000}.skip:focus{top:8px}footer .links{display:flex;flex-wrap:wrap;gap:0 20px}footer .links a{display:inline-flex;align-items:center;min-height:44px}
+
+nav .quick{display:none}
+@media(max-width:810px){
+nav:has(.quick){position:relative;gap:8px;z-index:10}
+nav:has(.quick) a.beyond,nav:has(.quick)>a:not(.brand){display:none}
+nav .quick{display:block}
+nav .quick summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:600;padding:0 10px}
+nav .quick summary::after{content:"＋";margin-left:4px}
+nav .quick[open] summary::after{content:"−"}
+nav .quick div{position:absolute;right:0;top:100%;width:min(310px,100%);background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 16px;box-shadow:0 12px 32px #123e4926;max-height:65vh;overflow:auto}
+nav .quick div a{display:flex;align-items:center;min-height:46px;font-size:16px}
+nav .quick a+a{border-top:1px solid var(--line)}
+nav:not(:has(.quick)){height:auto;min-height:60px;flex-wrap:wrap;gap:6px 12px}
+nav:not(:has(.quick)) a:not(.brand){display:flex;align-items:center;min-height:44px;font-size:14px}
+}

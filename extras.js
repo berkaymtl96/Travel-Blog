@@ -356,7 +356,7 @@ window.extraPlaces = [
   {
     "id": "sahaflar-carsisi",
     "area": "beyazit",
-    "areaLabel": "Grand Bazaar &amp; Beyazıt",
+    "areaLabel": "Grand Bazaar & Beyazıt",
     "side": "europe",
     "category": "shopping",
     "name": "Sahaflar Book Market",
@@ -368,7 +368,7 @@ window.extraPlaces = [
   {
     "id": "beyazit-mosque",
     "area": "beyazit",
-    "areaLabel": "Grand Bazaar &amp; Beyazıt",
+    "areaLabel": "Grand Bazaar & Beyazıt",
     "side": "europe",
     "category": "culture",
     "name": "Beyazıt Mosque",

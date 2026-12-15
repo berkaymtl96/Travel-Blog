@@ -9,7 +9,7 @@ const write = (name, body) => fs.writeFileSync(file(name), body, 'utf8');
 const decode = s => s.replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');
 const plain = s => decode(s.replace(/<[^>]+>/g, ' ').replace(/\s+/g,' ').trim());
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const pages = fs.readdirSync(root).filter(n => /^[a-z0-9-]+\.html$/.test(n) && !/^(?:404|500|template|preview|admin|test|draft|plan-template)\./.test(n)).sort();
+const pages = fs.readdirSync(root).filter(n => /^[a-z0-9-]+\.html$/.test(n) && !/^(?:404|500|berkay|articles|article-istanbul|destinations|template|preview|admin|test|draft|plan-template)\./.test(n)).sort();
 const urls = [];
 const home = read('index.html');
 const hero = home.match(/<img[^>]*src="([^"]*)"[^>]*alt="([^"]+)"/i);
