@@ -622,6 +622,56 @@ const photos={
     }
   }
 };
+Object.assign(photos,{
+  "basta-kadikoy": {
+    "image": "assets/img/venues/basta-kadikoy.webp",
+    "imageAlt": "Basta! Street Food Bar"
+  },
+  "ciya-sofrasi": {
+    "image": "assets/img/venues/ciya-sofrasi.webp",
+    "imageAlt": "Çiya Sofrası"
+  },
+  "duatepe-park": {
+    "image": "assets/img/venues/duatepe-park.webp",
+    "imageAlt": "Duatepe Park"
+  },
+  "fazil-bey": {
+    "image": "assets/img/venues/fazil-bey.webp",
+    "imageAlt": "Fazıl Bey’in Türk Kahvesi"
+  },
+  "old-java-galata": {
+    "image": "assets/img/venues/old-java-galata.webp",
+    "imageAlt": "Old Java Galata"
+  },
+  "kandilli-pastanesi": {
+    "image": "assets/img/venues/kandilli-pastanesi.webp",
+    "imageAlt": "Kandilli Pastanesi"
+  },
+  "karga-kadikoy": {
+    "image": "assets/img/venues/karga-kadikoy.webp",
+    "imageAlt": "Karga"
+  },
+  "moc-nisantasi": {
+    "image": "assets/img/venues/moc-nisantasi.webp",
+    "imageAlt": "MOC Nişantaşı"
+  },
+  "bomonti-moda": {
+    "image": "assets/img/venues/bomonti-moda.webp",
+    "imageAlt": "Bomonti Moda"
+  },
+  "sukunet-library": {
+    "image": "assets/img/venues/sukunet-library.webp",
+    "imageAlt": "Sükûnet Library"
+  },
+  "the-roof": {
+    "image": "assets/img/venues/the-roof.webp",
+    "imageAlt": "The Roof"
+  },
+  "visorante": {
+    "image": "assets/img/venues/visorante.webp",
+    "imageAlt": "Visorante"
+  }
+});
 window.extraPlaces.push(...additions);
 for(const p of window.TwoContsData.places.concat(window.extraPlaces)){
  if(p.id==='sultanahmet-three-landmarks-tour')p.context='Blue Mosque · location photo';
