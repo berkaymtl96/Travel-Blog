@@ -672,6 +672,13 @@ Object.assign(photos,{
     "imageAlt": "Visorante"
   }
 });
+// Replace inherited neighbourhood credits only for the supplied venue photos.
+for (const id of ["duatepe-park","visorante","the-roof","bomonti-moda","kandilli-pastanesi","sukunet-library","ciya-sofrasi","karga-kadikoy","moc-nisantasi","fazil-bey","basta-kadikoy","old-java-galata"]) {
+ const photo=photos[id];
+ if(photo?.image==='assets/img/venues/'+id+'.webp'){
+  photo.photoCredit={label:'TwoConts submission',url:photo.image,license:'Used with permission',changes:''};
+ }
+}
 window.extraPlaces.push(...additions);
 for(const p of window.TwoContsData.places.concat(window.extraPlaces)){
  if(p.id==='sultanahmet-three-landmarks-tour')p.context='Blue Mosque · location photo';
