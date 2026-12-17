@@ -309,18 +309,6 @@ window.extraPlaces = [
     }
   },
   {
-    "id": "cengelkoy-borekcisi",
-    "area": "cengelkoy",
-    "areaLabel": "Çengelköy",
-    "side": "asia",
-    "category": "food",
-    "name": "Çengelköy Börekçisi",
-    "description": "A bakery serving breakfast and su böreği, a soft, layered pastry baked in a tray.",
-    "tip": "For this branch, look for number 104/A-1 on Prof. Dr. Beynun Akyavaş Caddesi. Ask what fillings are available by the slice.",
-    "source": "https://www.cengelkoyborekcisi.com/iletisim/",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C3%87engelk%C3%B6y%20B%C3%B6rek%C3%A7isi%20Prof.%20Dr.%20Beynun%20Akyava%C5%9F%20Cd.%20104%2FA-1%20%C3%9Csk%C3%BCdar%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
-  },
-  {
     "id": "goztepe-60-yil",
     "area": "goztepe",
     "areaLabel": "Göztepe",
