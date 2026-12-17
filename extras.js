@@ -519,18 +519,6 @@ window.extraPlaces = [
     }
   },
   {
-    "id": "sinan-tomb",
-    "area": "suleymaniye",
-    "areaLabel": "Süleymaniye",
-    "side": "europe",
-    "category": "hidden",
-    "name": "Tomb of Mimar Sinan",
-    "description": "The architect of Süleymaniye has a small tomb on a street corner near the mosque complex.",
-    "tip": "Search for Mimar Sinan Türbesi separately on your map. It sits outside the main mosque grounds.",
-    "source": "https://www.fatih.bel.tr/tr/main/read/dosyalar?file=1452-mimar-sinan-gezi-rotalari-20230324-114238.pdf#page=18",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Mimar%20Sinan%20T%C3%BCrbesi%20S%C3%BCleymaniye%20Fatih%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
-  },
-  {
     "id": "arnavutkoy-houses",
     "area": "arnavutkoy",
     "areaLabel": "Arnavutköy",
