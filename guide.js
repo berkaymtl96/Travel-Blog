@@ -8,7 +8,7 @@ const centres={kanlica:[41.1008,29.0647],arnavutkoy:[41.0674,29.0435],suleymaniy
 const param=new URLSearchParams(location.search),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i'), esc=t=>String(t||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
 let side=['europe','asia'].includes(param.get('side'))?param.get('side'):'all',area=Object.hasOwn(labels,param.get('area'))?param.get('area'):'all',cat=Object.hasOwn(categories,param.get('category'))?param.get('category'):'all',only=false,showMap=false,map,markers,visible=[];
-if(area!='all')side=sides[area];
+if(area!='all')side=sides[area];else if(!location.search&&!location.hash)side='europe';
 $('query').value=param.get('q')||'';
 spots.sort((a,b)=>a.name.localeCompare(b.name,'tr'));
 function hasPhoto(p){return p.image&&p.photoCredit?.license&&!p.imageCaption&&(!p.affiliateLabel||p.context||p.id==="dolmabahce-palace")}
@@ -19,9 +19,12 @@ if(credits)credits.innerHTML=spots.filter(hasPhoto).sort((a,b)=>a.name.localeCom
 }).join('');
 function card(p){
 const image=!compact&&hasPhoto(p), src=p.source||p.sourceUrl, keep=saved.has(p.id), maps=p.mapUrl||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((p.id==='karakoy-after-rain'?'Tophane':p.name)+', '+labels[p.area]+', İstanbul');
-return '<article id="'+p.id+'">'+(image?'<img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.imageAlt||p.name)+'">':'')+'<button class="heart" data-id="'+p.id+'" aria-label="Save '+esc(p.name)+'" aria-pressed="'+keep+'">'+(keep?'♥':'♡')+'</button><div class="copy"><small>'+(p.side==='asia'?'Asia':'Europe')+' · '+esc(labels[p.area])+' · '+esc(categories[p.category])+'</small><h3><a href="/places/'+esc(p.id)+'">'+esc(p.name)+'</a></h3><p>'+esc(p.description)+'</p><div class="actions">'+(!p.affiliateUrl||p.sourceUrl?'<a class="btn" href="'+esc(maps)+'">Open map ↗</a>':'')+(src&&!src.includes('commons.wikimedia')?'<a href="'+esc(src)+'">Visitor info ↗</a>':'')+'</div>'+(p.affiliateUrl?'<p class="ad"><b>Ad · Affiliate link</b> — TwoConts may earn a commission if you book, at no extra cost to you.<a rel="sponsored noopener" href="'+esc(p.affiliateUrl+'&cmp=tc_directory_'+p.id.replaceAll('-','_'))+'">'+esc(p.affiliateLabel||'View on GetYourGuide')+' ↗</a></p>':'')+'</div></article>'}
+return '<article id="'+p.id+'">'+(image?'<a class="photo" href="/places/'+esc(p.id)+'"><img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.imageAlt||p.name)+'"></a>':'')+'<button class="heart" data-id="'+p.id+'" aria-label="Save '+esc(p.name)+'" aria-pressed="'+keep+'">'+(keep?'♥':'♡')+'</button><div class="copy"><small>'+(p.side==='asia'?'Asia':'Europe')+' · '+esc(labels[p.area])+' · '+esc(categories[p.category])+'</small><h3><a href="/places/'+esc(p.id)+'">'+esc(p.name)+'</a></h3><details><summary>Details & directions</summary><p>'+esc(p.description)+'</p><div class="actions">'+(!p.affiliateUrl||p.sourceUrl?'<a class="btn" href="'+esc(maps)+'">Open map ↗</a>':'')+(src&&!src.includes('commons.wikimedia')?'<a href="'+esc(src)+'">Visitor info ↗</a>':'')+'</div>'+(p.affiliateUrl?'<p class="ad"><b>Ad · Affiliate link</b> — TwoConts may earn a commission if you book, at no extra cost to you.<a rel="sponsored noopener" href="'+esc(p.affiliateUrl+'&cmp=tc_directory_'+p.id.replaceAll('-','_'))+'">'+esc(p.affiliateLabel||'View on GetYourGuide')+' ↗</a></p>':'')+'</details></div></article>'}
 $('share').onclick=async()=>{const text='My Istanbul picks\n'+visible.map(p=>p.name+' · '+labels[p.area]+' '+new URL('index.html?q='+encodeURIComponent(p.name)+'#discover',location.href)).join('\n');try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('shared').textContent='Copied to clipboard.'}}catch(e){if(e.name!=='AbortError')$('shared').textContent=text}};
 function render(preserve=false){
+const east=side==='asia',hero=$('hero'),image=east?'uskudar-sunset-shore':'ortakoy-mosque';
+if(hero.dataset.place!==image){hero.dataset.place=image;hero.src='assets/img/places/'+image+'.webp';hero.alt=east?'Üsküdar waterfront':'Ortaköy Mosque';hero.getAnimations?.().forEach(a=>{a.cancel();a.play()})}
+$('ferry').classList.toggle('east',east);$('locationText').textContent=east?'Üsküdar waterfront · Asian shore':'Ortaköy Mosque · European shore';
 $('cards').classList.toggle('compact',compact);
 $('compact').setAttribute('aria-pressed',String(compact));
 if(preserve!==true)shown=12;
@@ -36,7 +39,7 @@ const has=(p,k)=>p.category===k||p.secondaryCategories?.includes(k);
 const cats=Object.keys(categories).filter(k=>k==='all'||pool.some(p=>has(p,k)));
 if(!cats.includes(cat))cat='all';
 $('cats').innerHTML=cats.map(k=>'<button data-cat="'+k+'" aria-pressed="'+(cat===k)+'">'+categories[k]+'</button>').join('');
-visible=pool.filter(p=>(cat==='all'||has(p,cat))&&q.every(word=>norm([p.name,p.description,labels[p.area],categories[p.category],p.kicker].join(' ')).includes(word)));
+visible=pool.filter(p=>(cat==='all'||has(p,cat))&&q.every(word=>norm([p.name,p.description,labels[p.area],categories[p.category],p.kicker].join(' ')).includes(word))).sort((a,b)=>Number(!!hasPhoto(b))-Number(!!hasPhoto(a)));
 $('title').textContent=only?'Saved places':labels[area]||({all:'Explore Istanbul',europe:'European side',asia:'Asian side'})[side];
 $('intro').textContent='';
 $('count').textContent=visible.length+' result'+(visible.length===1?'':'s')+(showMap?' · Approximate neighbourhood centres. Tap a circle to filter.':'');
@@ -73,7 +76,7 @@ if(points.length)map.fitBounds(points,{padding:[22,22],maxZoom:14});else map.set
 }
 function clear(){side=area=cat='all';$('query').value='';only=false}
 function focusList(){render();$('discover').scrollIntoView()}
-$('sides').onclick=e=>{if(e.target.dataset.side){clear();side=e.target.dataset.side;focusList()}};
+$('sides').onclick=e=>{if(e.target.dataset.side){clear();side=e.target.dataset.side;render()}};
 $('area').onchange=e=>{area=e.target.value;cat='all';render()};
 $('query').oninput=render;
 $('cats').onclick=e=>{if(e.target.dataset.cat){cat=e.target.dataset.cat;render();$('cats').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};

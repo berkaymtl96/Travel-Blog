@@ -679,6 +679,7 @@ for (const id of ["duatepe-park","visorante","the-roof","bomonti-moda","kandilli
   photo.photoCredit={label:'TwoConts submission',url:photo.image,license:'Used with permission',changes:''};
  }
 }
+photos['fener-red-school-walk']={image:'assets/img/places/red-school.png',imageAlt:'Red brick façade of Fener Greek school',photoCredit:{label:'TwoConts submission',url:'assets/img/places/red-school.png',license:'Used with permission',changes:''}};
 window.extraPlaces.push(...additions);
 for(const p of window.TwoContsData.places.concat(window.extraPlaces)){
  if(p.id==='sultanahmet-three-landmarks-tour')p.context='Blue Mosque · location photo';
