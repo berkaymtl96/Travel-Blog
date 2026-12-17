@@ -414,18 +414,6 @@ window.extraPlaces = [
     }
   },
   {
-    "id": "galeri-erol",
-    "area": "cukurcuma",
-    "areaLabel": "Çukurcuma",
-    "side": "europe",
-    "category": "shopping",
-    "name": "Galeri Erol Sanat & Antika",
-    "description": "A gallery and antiques shop in Çukurcuma with oil paintings and decorative objects.",
-    "tip": "Check opening hours before making a special trip and ask before photographing works inside.",
-    "source": "https://www.visit.istanbul/galeri-erol-sanat-antika",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Galeri%20Erol%20Sanat%20Antika%20%C3%87ukurcuma%20Beyo%C4%9Flu%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
-  },
-  {
     "id": "bebek-park",
     "area": "bebek",
     "areaLabel": "Bebek",
