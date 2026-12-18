@@ -31,6 +31,11 @@ for (const name of pages) {
     ? 'Choose an Istanbul neighbourhood, build a two to four stop walk and plan a ferry day or a getaway to the Turkish coast with TwoConts.'
     : plain(body.match(/<p>([\s\S]*?)<\/p>/i)?.[1] || title).slice(0,160);
   head = head.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>|<meta\b[^>]*(?:property|name)=["'](?:og:|twitter:)[^>]*>/gi,'');
+  const candidates=[...body.matchAll(/<img[^>]*src="(\/?assets\/img\/[^"]+)"[^>]*alt="([^"]+)"/gi)];
+  const chosen=require('./local-routes.json')[name.slice(5,-5)]?.photo;
+  const localPhoto=candidates.find(m=>chosen&&m[1].includes('/'+chosen+'.'))||candidates[0];
+  const imageURL=localPhoto?new URL(localPhoto[1],origin).href:heroUrl;
+  const imageCaption=localPhoto?plain(localPhoto[2]):heroAlt;
   const website = {'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'TwoConts',inLanguage:'en-GB'};
   const page = {'@type':name.startsWith('area-') || name === 'plan.html' ? 'CollectionPage':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:'en-GB',isPartOf:{'@id':website['@id']}};
   if (name.startsWith('area-')) {
@@ -41,7 +46,7 @@ for (const name of pages) {
   const schema = JSON.stringify({'@context':'https://schema.org','@graph':[website,page]}).replaceAll('<','\\u003c');
   const tags = ['<!-- tc-seo -->','<link rel="canonical" href="'+url+'">'];
   if(!existing) tags.push('<meta name="description" content="'+esc(description)+'">');
-  for(const [key,value] of Object.entries({'og:type':'website','og:site_name':'TwoConts','og:url':url,'og:title':title,'og:description':description,'og:image':heroUrl,'og:image:alt':heroAlt,'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':description,'twitter:image':heroUrl,'twitter:image:alt':heroAlt})) {
+  for(const [key,value] of Object.entries({'og:type':'website','og:site_name':'TwoConts','og:url':url,'og:title':title,'og:description':description,'og:image':imageURL,'og:image:alt':imageCaption,'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':description,'twitter:image':imageURL,'twitter:image:alt':imageCaption})) {
     tags.push('<meta '+(key.startsWith('og:')?'property':'name')+'="'+key+'" content="'+esc(value)+'">');
   }
   tags.push('<script type="application/ld+json">'+schema+'</script>','<!-- end-tc-seo -->');

@@ -1,0 +1,45 @@
+{
+  "uskudar": {
+    "title": "Üsküdar, Istanbul | Uncular Food Street and Maiden’s Tower",
+    "description": "Walk from Üsküdar pier to Uncular food street, browse the market and follow the waterfront towards Salacak for views of Maiden’s Tower.",
+    "before": "<details id=\"walk\" style=\"max-width:68ch;margin:18px 0 28px;background:#f2eee3;border-radius:16px;padding:12px 20px\"><summary style=\"cursor:pointer;font:normal 23px Georgia;padding:10px 0\">Walk from the pier to Uncular and Salacak</summary><div style=\"max-width:68ch;line-height:1.65;margin:8px 0\"><p>Coming from the old city? Take <a href=\"/istanbul-europe-or-asia\">Marmaray from Sirkeci</a> or start at the Üsküdar ferry piers. Look for Mihrimah Sultan Mosque by the water. For lunch, turn inland towards Yeni Valide Mosque and look for the street sign <i lang=\"tr\">Uncular Caddesi</i>.</p><p><strong>Choose your lunch.</strong> Walk along <a href=\"/places/uncular-gastronomi-sokagi\">Uncular</a> to compare menus. For a sit-down plate of stew and rice, try <a href=\"/places/kanaat-uskudar\">Kanaat Lokantası</a> instead. Ask <i lang=\"tr\">“Bugün ne var?”</i> for the day’s dishes.</p><p><strong>Finish by the water.</strong> Return to the piers and walk towards Salacak with the Bosphorus on your right. You can see <a href=\"/places/maidens-tower\">Maiden’s Tower</a> from the shore without visiting the island. If daylight is running short, do this part first.</p></div></details><script>if(location.hash==='#instagram')document.getElementById('walk').open=true</script>",
+    "after": "",
+    "photo": "uncular-gastronomi-sokagi"
+  },
+  "kandilli": {
+    "title": "Kandilli, Istanbul | A Bosphorus walk, tea and the ferry pier",
+    "description": "Plan a quiet stop on Istanbul’s Asian shore with Kandilli Pier, a pastry break and practical advice for visiting Adile Sultan Palace.",
+    "before": "",
+    "after": "<div style=\"max-width:68ch;line-height:1.65;margin:32px 0\"><h2>A slow stop on the Asian shore</h2><p>Start at <a href=\"/places/kandilli-pier\">Kandilli Pier</a>. Pause beside the red-tiled landing to watch the boats on the Bosphorus. Check the return sailing before you head for tea. Look for <i lang=\"tr\">Kandilli İskelesi</i> on the timetable.</p><p><strong>Time for tea?</strong> At <a href=\"/places/kandilli-pastanesi\">Kandilli Pastanesi</a>, ask <i lang=\"tr\">“Bugün ne taze?”</i> to find out what’s fresh. If you have a boat to catch, <i lang=\"tr\">“Paket olur mu?”</i> means “Can I get it to take away?”</p><p><strong>Thinking of going uphill?</strong> <a href=\"/places/adile-sultan-palace\">Adile Sultan Palace</a> hosts private events. Confirm visitor access before making the climb. For a shorter outing, stay near the water and use the <a href=\"/transit#ferry\">ferry guide</a> to plan the journey back.</p></div>"
+  },
+  "karakoy": {
+    "title": "Karaköy, Istanbul | Things to Do & Map",
+    "description": "Explore Karaköy on Istanbul’s European side. See Banks Street and Camondo Stairs, with directions and visitor tips.",
+    "before": "",
+    "after": "",
+    "link": " &nbsp; <a href=\"/karakoy-lunch\">Three-stop lunch walk →</a>",
+    "photo": "galata-tower"
+  },
+  "bebek": {
+    "title": "Bebek, Istanbul | Breakfast by the Bosphorus and a coastal walk",
+    "description": "Start at Bebek Park, plan breakfast by the Bosphorus and choose between a shoreline walk to Arnavutköy and an uphill visit to Aşiyan Museum.",
+    "before": "<details class=\"local-route\" style=\"max-width:68ch;margin:18px 0 28px;background:#f2eee3;border-radius:16px;padding:12px 20px;line-height:1.65\"><summary style=\"cursor:pointer;font:normal 23px Georgia;padding:10px 0\">Breakfast and a walk by the water</summary><p>Meet at <a href=\"/places/bebek-park\">Bebek Park</a> before choosing a café. I’d walk along the bay first and look for a table with a clear view of the water. Ask <i lang=\"tr\">“Deniz kenarında yer var mı?”</i> for a seat by the sea.</p><p><strong>Before you order.</strong> If you see <i lang=\"tr\">serpme kahvaltı</i>, expect a spread of small dishes. Ask <i lang=\"tr\">“Fiyat kişi başı mı?”</i> to check whether the price is per person. For something smaller, look for menemen on the <a href=\"/food\">Turkish menu guide</a>.</p><p><strong>Two ways to finish.</strong> For a gentle walk, follow the shore south with the water on your left towards <a href=\"/area-arnavutkoy\">Arnavutköy’s wooden houses</a>. For a literary stop, go the other way towards <a href=\"/places/asiyan-museum\">Aşiyan Museum</a>. The final approach is uphill. Check access before setting out.</p></details>",
+    "photo": "bebek-park"
+  },
+  "arnavutkoy": {
+    "title": "Arnavutköy, Beşiktaş | Wooden houses and a Bosphorus walk",
+    "description": "Find the waterfront Arnavutköy in Beşiktaş, Istanbul. Start at the pier, see the wooden houses and follow the coast towards Bebek.",
+    "before": "<details class=\"local-route\" style=\"max-width:68ch;margin:18px 0 28px;background:#f2eee3;border-radius:16px;padding:12px 20px;line-height:1.65\"><summary style=\"cursor:pointer;font:normal 23px Georgia;padding:10px 0\">How to find the wooden houses</summary><p>Use <a href=\"/places/arnavutkoy-pier\">Arnavutköy Pier</a> as your map pin. Zoom out before you set off. You should see the Bosphorus beside the pin, with Bebek to the north. A result near the airport takes you to a different part of Istanbul.</p><p><strong>At the pier.</strong> Turn away from the water to see the <a href=\"/places/arnavutkoy-houses\">wooden façades</a> across the road. Stay on the public pavement and give residents space around their doors and windows.</p><p><strong>Lunch or a longer walk?</strong> If you’re ordering fish by weight, ask <i lang=\"tr\">“Bu balığın toplam fiyatı ne kadar?”</i> for the total price of that fish. To continue on foot, keep the water on your right and head towards <a href=\"/area-bebek\">Bebek Park</a>. For the mosque and bridge view in the other direction, plan a separate stop in <a href=\"/area-ortakoy\">Ortaköy</a>.</p></details>",
+    "photo": "arnavutkoy-houses"
+  },
+  "ortakoy": {
+    "title": "Ortaköy Mosque and the Bosphorus Bridge | Istanbul photo walk",
+    "description": "Find the mosque and bridge view in Ortaköy Square, plan a short waterfront stop after Dolmabahçe and choose where to go next.",
+    "before": "<details class=\"local-route\" style=\"max-width:68ch;margin:18px 0 28px;background:#f2eee3;border-radius:16px;padding:12px 20px;line-height:1.65\"><summary style=\"cursor:pointer;font:normal 23px Georgia;padding:10px 0\">Where to stand for the mosque and bridge</summary><p>From <a href=\"/places/ortakoy-waterfront\">Ortaköy Square</a>, go to the water before walking up to the mosque. Move along the public waterfront until you can frame the dome and the bridge together. If the bridge disappears behind the building, step farther back into the square.</p><p><strong>Only have a short stop?</strong> The view is outdoors. If you also want to enter <a href=\"/places/ortakoy-mosque\">Ortaköy Mosque</a>, avoid prayer times and follow the entrance signs. Keep the entrance clear when taking photos.</p><p><strong>Make it a half day.</strong> Start at <a href=\"/places/dolmabahce-palace\">Dolmabahçe Palace</a>, pause at Beşiktaş pier and continue to Ortaköy. If you’ve already seen the palace, start with <a href=\"/area-bebek\">breakfast in Bebek</a> and work south via <a href=\"/area-arnavutkoy\">Arnavutköy</a>.</p></details>"
+  },
+  "sisli": {
+    "title": "Şişli, Istanbul | Nişantaşı cafés and live music in Bomonti and Harbiye",
+    "description": "Plan an evening in Şişli around Babylon at Bomontiada or the CRR Concert Hall in Harbiye, with a café stop in Nişantaşı.",
+    "before": "<details class=\"local-route\" style=\"max-width:68ch;margin:18px 0 28px;background:#f2eee3;border-radius:16px;padding:12px 20px;line-height:1.65\"><summary style=\"cursor:pointer;font:normal 23px Georgia;padding:10px 0\">Which part of Şişli is on your ticket?</summary><p><strong>Babylon or Bomontiada.</strong> Head for <a href=\"/places/babylon-bomontiada\">Babylon in Bomonti</a>, inside the former brewery complex. Check the event listing for age restrictions and doors opening time before making dinner plans.</p><p><strong>CRR or Cemal Reşit Rey.</strong> Use the <a href=\"/places/crr-harbiye\">concert hall in Harbiye</a> as your destination. If you have time beforehand, look at <a href=\"/places/moc-nisantasi\">MOC in Nişantaşı</a> for coffee. Check the route from the café to the hall before you sit down.</p><p><strong>Reading the programme.</strong> <i lang=\"tr\">Kapı açılışı</i> means doors open. <i lang=\"tr\">Etkinlik başlangıcı</i> means the event starts. Save the venue pin with your ticket so you can find the right entrance later.</p></details>"
+  }
+}
