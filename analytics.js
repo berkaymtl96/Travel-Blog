@@ -3,6 +3,7 @@
 if(location.hostname!=='twoconts.com'||window.tcMeasurement)return;
 window.tcMeasurement=true;
 const id='G-ZR118HGHLY',key='tc-analytics-v1',duration=180*86400000;
+const enteredWithQuery=Boolean(location.search);
 let active=false,timer,choice='';
 function read(){
  try{
@@ -24,7 +25,7 @@ function clear(){
  }
 }
 function start(){
- if(active||location.search)return;
+ if(active||enteredWithQuery)return;
  active=true;
  window['ga-disable-'+id]=false;
  window.dataLayer=window.dataLayer||[];
@@ -41,6 +42,17 @@ function start(){
  script.src='https://www.googletagmanager.com/gtag/js?id='+id;
  document.head.append(script);
 }
+document.addEventListener('click',event=>{
+ if(!active||choice!=='yes'||read()!=='yes'||window['ga-disable-'+id])return;
+ const a=event.target.closest?.('a[rel~="sponsored"]');
+ if(!a)return;
+ const url=new URL(a.href);
+ if(url.hostname!=='www.getyourguide.com'||url.searchParams.get('partner_id')!=='GTFXDFQ')return;
+ const tour=url.pathname.match(/-t(\d+)/)?.[1];
+ if(!tour)return;
+ function send(){window.dataLayer.push(arguments)}
+ send('event','affiliate_click',{send_to:id,provider:'getyourguide',tour_id:tour,placement:location.pathname.startsWith('/places/')?'place':'directory',page_location:location.origin+location.pathname});
+},true);
 function init(){
  const host=document.createElement('div');
  const root=host.attachShadow({mode:'open'});
@@ -58,7 +70,7 @@ function init(){
  @media(max-width:810px){section{bottom:calc(65px + env(safe-area-inset-bottom))}#settings{margin-bottom:calc(65px + env(safe-area-inset-bottom))}}
  @media print{:host{display:none}}
  </style><section role="region" aria-labelledby="question" hidden><h2 id="question">Allow analytics cookies?</h2>
- <p>With your permission, Two Conts uses Google Analytics to see which pages people visit. You can use every guide without it. <a href="/privacy#analytics">Privacy details</a></p>
+ <p>With your permission, Two Conts uses Google Analytics to count page visits and clicks on booking links. You can use every guide without it. <a href="/privacy#analytics">Privacy details</a></p>
  <div><button id="no">Decline</button><button id="yes">Allow</button></div></section>
  <button id="settings">Cookie settings</button>`;
  document.body.append(host);

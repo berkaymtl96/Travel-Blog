@@ -680,6 +680,158 @@ for (const id of ["duatepe-park","visorante","the-roof","bomonti-moda","kandilli
  }
 }
 photos['fener-red-school-walk']={image:'assets/img/places/red-school.png',imageAlt:'Red brick façade of Fener Greek school',photoCredit:{label:'TwoConts submission',url:'assets/img/places/red-school.png',license:'Used with permission',changes:''}};
+Object.assign(photos,{
+ "pardon-boulangerie": {
+  "image": "assets/img/venues/pardon-boulangerie.jpg",
+  "imageAlt": "Pardon bakery sign and waterside tables",
+  "photoCredit": {
+   "label": "TwoConts submission",
+   "url": "assets/img/venues/pardon-boulangerie.jpg",
+   "license": "Used with permission",
+   "changes": "Cropped for display"
+  }
+ },
+ "loi-bosphorus": {
+  "image": "assets/img/venues/loi-bosphorus.jpg",
+  "imageAlt": "Loi dining room overlooking the Bosphorus",
+  "photoCredit": {
+   "label": "TwoConts submission",
+   "url": "assets/img/venues/loi-bosphorus.jpg",
+   "license": "Used with permission",
+   "changes": "Cropped for display"
+  }
+ },
+ "fransiz-gecidi": {
+  "image": "assets/img/venues/fransiz-gecidi.jpg",
+  "imageAlt": "Ornate green entrance to Fransız Geçidi",
+  "photoCredit": {
+   "label": "TwoConts submission",
+   "url": "assets/img/venues/fransiz-gecidi.jpg",
+   "license": "Used with permission",
+   "changes": "Cropped for display"
+  }
+ },
+ "roastory-coffee": {
+  "image": "assets/img/venues/roastory-coffee.jpg",
+  "imageAlt": "Roastory storefront and pavement seating",
+  "photoCredit": {
+   "label": "TwoConts submission",
+   "url": "assets/img/venues/roastory-coffee.jpg",
+   "license": "Used with permission",
+   "changes": "Cropped for display"
+  }
+ },
+ "sirkeci-lokantasi": {
+  "image": "assets/img/venues/sirkeci-lokantasi.jpg",
+  "imageAlt": "Sirkeci Lokantası tables along the façade",
+  "photoCredit": {
+   "label": "TwoConts submission",
+   "url": "assets/img/venues/sirkeci-lokantasi.jpg",
+   "license": "Used with permission",
+   "changes": "Cropped for display"
+  }
+ },
+ "olden-1772": {
+  "image": "assets/img/venues/olden-1772.jpg",
+  "imageAlt": "Chandelier and fountain at Olden 1772",
+  "photoCredit": {
+   "label": "TwoConts submission",
+   "url": "assets/img/venues/olden-1772.jpg",
+   "license": "Used with permission",
+   "changes": "Cropped for display"
+  }
+ },
+ "karakoy-gulluoglu": {
+  "image": "assets/img/venues/karakoy-gulluoglu.webp",
+  "imageAlt": "Karaköy Güllüoğlu shop entrance",
+  "photoCredit": {
+   "label": "TwoConts submission",
+   "url": "assets/img/venues/karakoy-gulluoglu.webp",
+   "license": "Used with permission",
+   "changes": "Cropped for display"
+  }
+ },
+ "nardis-jazz": {
+  "image": "assets/img/venues/nardis-jazz.jpg",
+  "imageAlt": "Live performance at Nardis Jazz Club",
+  "photoCredit": {
+   "label": "TwoConts submission",
+   "url": "assets/img/venues/nardis-jazz.jpg",
+   "license": "Used with permission",
+   "changes": "Cropped for display"
+  }
+ },
+ "agora-balat": {
+  "image": "assets/img/venues/agora-balat.webp",
+  "imageAlt": "Stone courtyard at Agora Meyhanesi",
+  "photoCredit": {
+   "label": "TwoConts submission",
+   "url": "assets/img/venues/agora-balat.webp",
+   "license": "Used with permission",
+   "changes": "Cropped for display"
+  }
+ },
+ "arnavutkoy-balikcisi": {
+  "image": "assets/img/venues/arnavutkoy-balikcisi.jpeg",
+  "imageAlt": "Dining table overlooking the Bosphorus",
+  "photoCredit": {
+   "label": "TwoConts submission",
+   "url": "assets/img/venues/arnavutkoy-balikcisi.jpeg",
+   "license": "Used with permission",
+   "changes": "Cropped for display"
+  }
+ },
+ "pandeli": {
+  "image": "assets/img/venues/pandeli.jpg",
+  "imageAlt": "Pandeli dining room with turquoise tiles",
+  "photoCredit": {
+   "label": "TwoConts submission",
+   "url": "assets/img/venues/pandeli.jpg",
+   "license": "Used with permission",
+   "changes": "Cropped for display"
+  }
+ },
+ "karakoy-lokantasi": {
+  "image": "assets/img/venues/karakoy-lokantasi.jpg",
+  "imageAlt": "Illuminated Karaköy restaurant storefront",
+  "photoCredit": {
+   "label": "TwoConts submission",
+   "url": "assets/img/venues/karakoy-lokantasi.jpg",
+   "license": "Used with permission",
+   "changes": "Cropped for display"
+  }
+ },
+ "mikla-pera": {
+  "image": "assets/img/venues/mikla-pera.jpg",
+  "imageAlt": "Mikla rooftop tables at night",
+  "photoCredit": {
+   "label": "TwoConts submission",
+   "url": "assets/img/venues/mikla-pera.jpg",
+   "license": "Used with permission",
+   "changes": "Cropped for display"
+  }
+ },
+ "360-istanbul": {
+  "image": "assets/img/venues/360-istanbul.jpg",
+  "imageAlt": "360 Istanbul terrace in evening light",
+  "photoCredit": {
+   "label": "TwoConts submission",
+   "url": "assets/img/venues/360-istanbul.jpg",
+   "license": "Used with permission",
+   "changes": "Cropped for display"
+  }
+ },
+ "bova-jazz": {
+  "image": "assets/img/venues/bova-jazz.jpeg",
+  "imageAlt": "Amber-lit bar at Bova Jazz Club",
+  "photoCredit": {
+   "label": "TwoConts submission",
+   "url": "assets/img/venues/bova-jazz.jpeg",
+   "license": "Used with permission",
+   "changes": "Cropped for display"
+  }
+ }
+});
 window.extraPlaces.push(...additions);
 for(const p of window.TwoContsData.places.concat(window.extraPlaces)){
  if(p.id==='sultanahmet-three-landmarks-tour')p.context='Blue Mosque · location photo';
