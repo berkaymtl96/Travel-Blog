@@ -3,7 +3,7 @@
 if(location.hostname!=='twoconts.com'||window.tcMeasurement)return;
 window.tcMeasurement=true;
 const id='G-ZR118HGHLY',key='tc-analytics-v1',duration=180*86400000;
-const fromLunchPost=location.pathname==='/karakoy-lunch'&&location.hash==='#instagram';
+const socialGuide=location.hash==='#instagram'?({'/karakoy-lunch':'karakoy_lunch','/area-uskudar':'uskudar_walk'}[location.pathname]||''):'';
 const enteredWithQuery=Boolean(location.search);
 let active=false,timer,choice='';
 function read(){
@@ -37,7 +37,7 @@ function start(){
  try{ref=new URL(document.referrer).origin+'/'}catch{}
  tag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:duration/1000,cookie_update:false,page_location:location.origin+location.pathname,page_referrer:ref,send_page_view:false});
  tag('event','page_view',{page_location:location.origin+location.pathname,page_referrer:ref,send_to:id});
- if(fromLunchPost)tag('event','instagram_landing',{send_to:id,guide:'karakoy_lunch',page_location:location.origin+location.pathname});
+ if(socialGuide)tag('event','instagram_landing',{send_to:id,guide:socialGuide,page_location:location.origin+location.pathname});
  const script=document.createElement('script');
  script.async=true;
  script.referrerPolicy='no-referrer';
@@ -53,7 +53,7 @@ document.addEventListener('click',event=>{
  const tour=url.pathname.match(/-t(\d+)/)?.[1];
  if(!tour)return;
  function send(){window.dataLayer.push(arguments)}
- send('event','affiliate_click',{send_to:id,provider:'getyourguide',tour_id:tour,placement:location.pathname.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/itineraries':'itinerary','/food':'food_guide','/':'directory'}[location.pathname]||'guide'),source_post:fromLunchPost?'instagram_lunch':'untagged',page_location:location.origin+location.pathname});
+ send('event','affiliate_click',{send_to:id,provider:'getyourguide',tour_id:tour,placement:location.pathname.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/itineraries':'itinerary','/food':'food_guide','/':'directory'}[location.pathname]||'guide'),source_post:socialGuide==='karakoy_lunch'?'instagram_lunch':socialGuide==='uskudar_walk'?'instagram_uskudar':'untagged',page_location:location.origin+location.pathname});
 },true);
 function init(){
  const host=document.createElement('div');
