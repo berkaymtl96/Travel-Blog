@@ -3,7 +3,7 @@
 if(location.hostname!=='twoconts.com'||window.tcMeasurement)return;
 window.tcMeasurement=true;
 const id='G-ZR118HGHLY',key='tc-analytics-v1',duration=180*86400000;
-const socialGuide=location.hash==='#instagram'?({'/karakoy-lunch':'karakoy_lunch','/area-uskudar':'uskudar_walk'}[location.pathname]||''):'';
+const socialGuide=location.hash==='#instagram'?({'/karakoy-lunch':'karakoy_lunch','/area-uskudar':'uskudar_walk','/area-balat':'balat_walk','/area-suleymaniye':'suleymaniye_walk','/area-kadikoy':'kadikoy_walk','/area-moda':'moda_walk','/area-kuzguncuk':'kuzguncuk_walk'}[location.pathname]||''):'';
 const enteredWithQuery=Boolean(location.search);
 let active=false,timer,choice='';
 function read(){
@@ -53,7 +53,7 @@ document.addEventListener('click',event=>{
  const tour=url.pathname.match(/-t(\d+)/)?.[1];
  if(!tour)return;
  function send(){window.dataLayer.push(arguments)}
- send('event','affiliate_click',{send_to:id,provider:'getyourguide',tour_id:tour,placement:location.pathname.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/itineraries':'itinerary','/food':'food_guide','/':'directory'}[location.pathname]||'guide'),source_post:socialGuide==='karakoy_lunch'?'instagram_lunch':socialGuide==='uskudar_walk'?'instagram_uskudar':'untagged',page_location:location.origin+location.pathname});
+ send('event','affiliate_click',{send_to:id,provider:'getyourguide',tour_id:tour,placement:location.pathname.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/itineraries':'itinerary','/food':'food_guide','/':'directory'}[location.pathname]||'guide'),source_post:socialGuide==='karakoy_lunch'?'instagram_lunch':socialGuide?'instagram_'+socialGuide.replace(/_walk$/,''):'untagged',page_location:location.origin+location.pathname});
 },true);
 function init(){
  const host=document.createElement('div');
