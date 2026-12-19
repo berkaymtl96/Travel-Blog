@@ -37,7 +37,7 @@ ${p.id==='hagia-sophia'?`<section style="max-width:68ch"><h2>Is the upper galler
 ${p.affiliateUrl?`<p class="note"><strong>Ad · Affiliate link</strong> · TwoConts may earn a commission if you book, at no extra cost to you.<br><a rel="sponsored noopener noreferrer" href="${e(p.affiliateUrl+'&cmp=tc_place_'+(p.affiliateUrl.match(/-t(\d+)/)?.[1]||p.id))}">${e(p.affiliateLabel||'View on GetYourGuide')} ↗</a></p>`:''}
 <section><small>Explore further</small><h2>More in ${e(where)}</h2><div class="links">${nearby.map(x=>link(path(x),x.name)).join('')}${link('/area-'+area,'Area guide')}</div></section>
 ${photo?`<details><summary>Photo credits</summary><p>${link(c.url,c.label)} · ${c.licenseUrl?link(c.licenseUrl,c.license):e(c.license)} · ${e(c.changes||'Cropped for display')}</p></details>`:''}</main>
-<footer>${link('/#discover','All places')}${link('/itineraries','Itineraries')}${link('/about','About')}${link('/contact','Corrections')}</footer></body></html>
+<footer>${link('/#discover','All places')}${link('/itineraries','Itineraries')}${link('/contact','Corrections')}</footer></body></html>
 `};
 })}
 const fs=require('fs'),path=require('path');

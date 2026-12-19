@@ -54,6 +54,6 @@ for (const name of pages) {
   urls.push(url);
 }
 require('./build-places.cjs').forEach(path=>urls.push(origin+'/'+path.slice(0,-5)));
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.sort().map(u=>'  <url><loc>'+esc(u)+'</loc>'+(['/','/about','/area-sultanahmet','/places/hagia-sophia'].includes(u.slice(origin.length))?'<lastmod>2026-12-19</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.sort().map(u=>'  <url><loc>'+esc(u)+'</loc>'+(['/','/area-sultanahmet','/places/hagia-sophia'].includes(u.slice(origin.length))?'<lastmod>2026-12-19</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
 write('robots.txt','User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: '+origin+'/sitemap.xml\n');
 console.log('Prepared metadata and sitemap for',urls.length,'pages.');
