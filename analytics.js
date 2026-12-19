@@ -67,7 +67,7 @@ document.addEventListener('click',event=>{
  const tour=url.pathname.match(/-t(\d+)/)?.[1];
  if(!tour)return;
  function send(){window.dataLayer.push(arguments)}
- send('event','affiliate_click',{send_to:id,provider:'getyourguide',tour_id:tour,placement:location.pathname.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/itineraries':'itinerary','/food':'food_guide','/':'directory'}[location.pathname]||'guide'),source_post:post?'instagram_'+(post==='karakoy'?'lunch':post):'untagged',campaign_label:url.searchParams.get('cmp')||'unlabelled',page_location:location.origin+location.pathname});
+ send('event','affiliate_click',{send_to:id,provider:'getyourguide',tour_id:tour,placement:location.pathname.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/itineraries':'itinerary','/food':'food_guide','/explore':'directory','/':'planner'}[location.pathname]||'guide'),source_post:post?'instagram_'+(post==='karakoy'?'lunch':post):'untagged',campaign_label:url.searchParams.get('cmp')||'unlabelled',page_location:location.origin+location.pathname});
 },true);
 function init(){
  const host=document.createElement('div');
