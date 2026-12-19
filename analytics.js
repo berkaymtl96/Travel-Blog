@@ -4,6 +4,8 @@ if(location.hostname!=='twoconts.com'||window.tcMeasurement)return;
 window.tcMeasurement=true;
 const id='G-ZR118HGHLY',key='tc-analytics-v1',duration=180*86400000;
 const socialGuide=location.hash==='#instagram'?({'/karakoy-lunch':'karakoy_lunch','/area-uskudar':'uskudar_walk','/area-balat':'balat_walk','/area-suleymaniye':'suleymaniye_walk','/area-kadikoy':'kadikoy_walk','/area-moda':'moda_walk','/area-kuzguncuk':'kuzguncuk_walk'}[location.pathname]||''):'';
+const via=location.pathname.startsWith('/places/')&&location.hash.match(/^#ig-(balat|kadikoy|uskudar|moda|suleymaniye|kuzguncuk|karakoy)$/);
+const post=via?via[1]:socialGuide.split('_')[0];
 const enteredWithQuery=Boolean(location.search);
 let active=false,timer,choice='';
 function read(){
@@ -38,6 +40,18 @@ function start(){
  tag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:duration/1000,cookie_update:false,page_location:location.origin+location.pathname,page_referrer:ref,send_page_view:false});
  tag('event','page_view',{page_location:location.origin+location.pathname,page_referrer:ref,send_to:id});
  if(socialGuide)tag('event','instagram_landing',{send_to:id,guide:socialGuide,page_location:location.origin+location.pathname});
+ if(post){
+  for(const a of document.querySelectorAll('a[href^="/places/"]')){
+   if(!a.hash&&!a.search)a.hash='ig-'+post;
+  }
+  for(const a of document.querySelectorAll('a[rel~="sponsored"]')){
+   const url=new URL(a.href),tour=url.pathname.match(/-t(\d+)/)?.[1];
+   if(tour&&url.origin==='https://www.getyourguide.com'&&url.searchParams.get('partner_id')==='GTFXDFQ'){
+    url.searchParams.set('cmp','tc_ig_'+post+'_'+tour);
+    a.href=url.href;
+   }
+  }
+ }
  const script=document.createElement('script');
  script.async=true;
  script.referrerPolicy='no-referrer';
@@ -53,7 +67,7 @@ document.addEventListener('click',event=>{
  const tour=url.pathname.match(/-t(\d+)/)?.[1];
  if(!tour)return;
  function send(){window.dataLayer.push(arguments)}
- send('event','affiliate_click',{send_to:id,provider:'getyourguide',tour_id:tour,placement:location.pathname.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/itineraries':'itinerary','/food':'food_guide','/':'directory'}[location.pathname]||'guide'),source_post:socialGuide==='karakoy_lunch'?'instagram_lunch':socialGuide?'instagram_'+socialGuide.replace(/_walk$/,''):'untagged',page_location:location.origin+location.pathname});
+ send('event','affiliate_click',{send_to:id,provider:'getyourguide',tour_id:tour,placement:location.pathname.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/itineraries':'itinerary','/food':'food_guide','/':'directory'}[location.pathname]||'guide'),source_post:post?'instagram_'+(post==='karakoy'?'lunch':post):'untagged',campaign_label:url.searchParams.get('cmp')||'unlabelled',page_location:location.origin+location.pathname});
 },true);
 function init(){
  const host=document.createElement('div');
