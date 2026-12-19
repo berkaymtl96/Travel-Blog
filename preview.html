@@ -15,7 +15,7 @@
 <details><summary>Photo credits</summary><div id="credits"></div></details></main>
 <footer><a href="/contact">Corrections</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/booking#funding">Affiliate disclosure</a></footer>
 <dialog><div class="row"><h2>Saved places</h2><button class="close" aria-label="Close">×</button></div><div class="tiles" id="list"></div></dialog>
-<script src="/assets/js/twoconts-data.js"></script><script src="/experiences.js"></script><script src="/extras.js"></script><script src="/catalogue.js"></script><script>
+<script src="/assets/js/twoconts-data.js?v=walks5"></script><script src="/experiences.js"></script><script src="/extras.js"></script><script src="/catalogue.js"></script><script>
 const q=s=>document.querySelector(s),all=TwoContsData.places.concat(extraPlaces),get=id=>all.find(p=>p.id===id),key='twoconts-saved-places-v1',dialog=q('dialog'),used=new Set();
 let savedSet=new Set(),day=0;
 function photo(id){const p=get(id);if(!p?.photoCredit||!p.image||p.imageCaption)return '<div class="shade"></div>';used.add(id);return '<img alt="" src="'+p.image+'"><div class="shade"></div>'}
@@ -23,7 +23,7 @@ const sides=[['Europe','ortakoy-mosque','Ortaköy',['Sultanahmet','Galata','Bala
 q('.hero').innerHTML=sides.map(([side,id,place,names,keys])=>'<div class="panel">'+photo(id)+'<button class="pick" aria-expanded="false"><small>Istanbul · '+place+'</small><span>'+side+'</span><em>Explore ↗</em></button><div class="chips">'+names.map((n,i)=>'<a href="/area-'+keys[i]+'">'+n+'</a>').join('')+'<a href="/?side='+side.toLowerCase()+'#discover">All →</a></div></div>').join('');
 document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>document.querySelectorAll('.pick').forEach(x=>x.setAttribute('aria-expanded',x.parentElement.classList.toggle('active',x===b&&!x.parentElement.classList.contains('active')))));
 const days=[['Sultanahmet · A morning on the square, then underground','blue-mosque','hagia-sophia','basilica-cistern'],['Galata to Karaköy · Walk downhill to the water','galata-tower','camondo-stairs','karakoy-gulluoglu'],['Kadıköy to Moda · Lunch, a book and a seaside stroll','ciya-sofrasi','moda-pier-library','moda-seaside-walk'],['Üsküdar to Kuzguncuk · Follow the Bosphorus north','uskudar-sunset-shore','kuzguncuk-tea-streets','ismet-baba']];
-function tile(id,i,title,url){const p=get(id),on=savedSet.has(id);return '<div class="tile">'+photo(id)+'<a href="'+(url||'/places/'+id)+'">'+(title?'':'<small><span class="dot '+p.side+'"></span>'+p.side+' · 0'+(i+1)+'</small>')+'<h3>'+(title||p.name)+'</h3></a>'+(title?'':'<button class="heart" data-id="'+id+'" aria-label="Save '+p.name.replaceAll('"','&quot;')+'" aria-pressed="'+on+'">'+(on?'♥':'♡')+'</button>')+'</div>'}
+function tile(id,i,title,url){const p=get(id),on=savedSet.has(id);if(!p)return '';return '<div class="tile">'+photo(id)+'<a href="'+(url||'/places/'+id)+'">'+(title?'':'<small><span class="dot '+p.side+'"></span>'+p.side+' · 0'+(i+1)+'</small>')+'<h3>'+(title||p.name)+'</h3></a>'+(title?'':'<button class="heart" data-id="'+id+'" aria-label="Save '+p.name.replaceAll('"','&quot;')+'" aria-pressed="'+on+'">'+(on?'♥':'♡')+'</button>')+'</div>'}
 q('#land').innerHTML=[['galata-bridge','Airports','/airports'],['istiklal-avenue','Istanbulkart','/transit'],['kandilli-pier','Ferries','/istanbul-europe-or-asia'],['topkapi-palace','Tickets','/museum-pass']].map(([id,t,u])=>tile(id,0,t,u)).join('');
 q('.tabs').innerHTML=days.map((d,i)=>'<button data-day="'+i+'">Day '+(i+1)+'</button>').join('');
 function render(){
