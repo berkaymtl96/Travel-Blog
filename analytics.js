@@ -83,16 +83,21 @@ function init(){
  button:focus-visible,a:focus-visible{outline:3px solid #c65a20;outline-offset:2px}
  #settings{display:block;background:none;border:0;text-decoration:underline;margin:0 auto;padding:10px 12px}
  #settings[hidden],section[hidden]{display:none}
- @media(max-width:810px){section{bottom:calc(65px + env(safe-area-inset-bottom))}#settings{margin-bottom:calc(65px + env(safe-area-inset-bottom))}}
+ @media(max-width:810px){section{position:static;width:92%;margin:12px auto;max-height:none;padding:12px;box-shadow:none}h2{font-size:16px}p{font-size:14px;margin:5px 0 9px}#settings{margin-bottom:calc(65px + env(safe-area-inset-bottom))}}
  @media print{:host{display:none}}
  </style><section role="region" aria-labelledby="question" hidden><h2 id="question">Allow analytics cookies?</h2>
- <p>With your permission, Two Conts uses Google Analytics to count page visits and clicks on booking links. You can use every guide without it. <a href="/privacy#analytics">Privacy details</a></p>
+ <p>Google Analytics counts visits and booking clicks. All guides work either way. <a href="/privacy#analytics">Privacy details</a></p>
  <div><button id="no">Decline</button><button id="yes">Allow</button></div></section>
  <button id="settings">Cookie settings</button>`;
  document.body.append(host);
  const box=root.querySelector('section'),settings=root.querySelector('#settings');
- function display(open){box.hidden=!open;settings.hidden=open}
- settings.onclick=()=>{display(true);root.querySelector('#no').focus({preventScroll:true})};
+ function display(open){
+ const main=document.querySelector('main');
+ if(open&&main&&matchMedia('(max-width:810px)').matches){main.before(host)}
+ else if(host!==document.body.lastElementChild)document.body.append(host);
+ box.hidden=!open;settings.hidden=open
+}
+ settings.onclick=()=>{display(true);if(matchMedia("(max-width:810px)").matches)host.scrollIntoView({block:"nearest"});root.querySelector('#no').focus({preventScroll:true})};
  root.addEventListener('keydown',e=>{if(e.key==='Escape'){display(false);settings.focus()}});
  for(const value of ['no','yes'])root.getElementById(value).onclick=()=>{
   try{localStorage.setItem(key,JSON.stringify({value,until:Date.now()+duration}));read()}catch{}

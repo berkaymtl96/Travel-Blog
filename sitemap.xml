@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://twoconts.com/</loc></url>
+  <url><loc>https://twoconts.com/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://twoconts.com/airports</loc></url>
   <url><loc>https://twoconts.com/area-atasehir</loc></url>
   <url><loc>https://twoconts.com/area-balat</loc></url>
@@ -26,7 +26,7 @@
   <url><loc>https://twoconts.com/area-sariyer</loc></url>
   <url><loc>https://twoconts.com/area-sirkeci</loc></url>
   <url><loc>https://twoconts.com/area-sisli</loc></url>
-  <url><loc>https://twoconts.com/area-sultanahmet</loc></url>
+  <url><loc>https://twoconts.com/area-sultanahmet</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://twoconts.com/area-sultanbeyli</loc></url>
   <url><loc>https://twoconts.com/area-uskudar</loc></url>
   <url><loc>https://twoconts.com/area-zeyrek</loc></url>
@@ -42,7 +42,7 @@
 <url><loc>https://twoconts.com/seasons</loc></url>
 <url><loc>https://twoconts.com/itineraries</loc></url>
 <url><loc>https://twoconts.com/transport-map</loc></url>
-  <url><loc>https://twoconts.com/about</loc></url>
+  <url><loc>https://twoconts.com/about</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://twoconts.com/contact</loc></url>
   <url><loc>https://twoconts.com/privacy</loc></url>
   <url><loc>https://twoconts.com/terms</loc></url>
@@ -203,4 +203,5 @@
   <url><loc>https://twoconts.com/places/kanlica-iskender</loc></url>
   <url><loc>https://twoconts.com/istanbul-europe-or-asia</loc></url>
   <url><loc>https://twoconts.com/karakoy-lunch</loc></url>
+  <url><loc>https://twoconts.com/places/hagia-sophia</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>

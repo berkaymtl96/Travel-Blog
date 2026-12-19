@@ -10,13 +10,15 @@ let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'
 let side=['europe','asia'].includes(param.get('side'))?param.get('side'):'all',area=Object.hasOwn(labels,param.get('area'))?param.get('area'):'all',cat=Object.hasOwn(categories,param.get('category'))?param.get('category'):'all',only=false,showMap=false,map,markers,visible=[];
 if(area!='all')side=sides[area];else if(!location.search&&!location.hash)side='europe';
 $('query').value=param.get('q')||'';
+const highlights=['blue-mosque','hagia-sophia','topkapi-palace','suleymaniye-mosque','galata-tower','fener-red-school-walk','ortakoy-mosque','basilica-cistern','maidens-tower','moda-seaside-walk','kuzguncuk-tea-streets','moda-pier-library','recaizade-street','muze-gazhane'];
+const priority=p=>{const rank=highlights.indexOf(p.id);return rank<0?100+Number(!hasPhoto(p)):rank};
 spots.sort((a,b)=>a.name.localeCompare(b.name,'tr'));
 function hasPhoto(p){return p.image&&p.photoCredit?.license&&!p.imageCaption&&(!p.affiliateLabel||p.context||p.id==="dolmabahce-palace")}
 const credits=document.getElementById('photoSources');
-if(credits)credits.innerHTML=spots.filter(hasPhoto).sort((a,b)=>a.name.localeCompare(b.name,'en')).map(p=>{
+if(credits)credits.closest('details').addEventListener('toggle',()=>{if(!credits.parentElement.open||credits.childElementCount)return;credits.innerHTML=spots.filter(hasPhoto).sort((a,b)=>a.name.localeCompare(b.name,'en')).map(p=>{
  const c=p.photoCredit;
  return '<p><strong>'+esc(p.name)+'</strong><br>'+(p.context?'<b>'+esc(p.context)+'</b><br>':'')+'<a href="'+esc(c.url)+'">'+esc(c.label)+'</a> '+(c.licenseUrl?'<a href="'+esc(c.licenseUrl)+'">'+esc(c.license)+'</a> ':esc(c.license))+esc(c.changes)+'</p>';
-}).join('');
+}).join('');});
 function card(p){
 const image=!compact&&hasPhoto(p), src=p.source||p.sourceUrl, keep=saved.has(p.id), maps=p.mapUrl||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((p.id==='karakoy-after-rain'?'Tophane':p.name)+', '+labels[p.area]+', İstanbul');
 return '<article id="'+p.id+'">'+(image?'<a class="photo" href="/places/'+esc(p.id)+'"><img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.imageAlt||p.name)+'"></a>':'')+'<button class="heart" data-id="'+p.id+'" aria-label="Save '+esc(p.name)+'" aria-pressed="'+keep+'">'+(keep?'♥':'♡')+'</button><div class="copy"><small>'+(p.side==='asia'?'Asia':'Europe')+' · '+esc(labels[p.area])+' · '+esc(categories[p.category])+'</small><h3><a href="/places/'+esc(p.id)+'">'+esc(p.name)+'</a></h3><details><summary>Details & directions</summary><p>'+esc(p.description)+'</p><div class="actions">'+(!p.affiliateUrl||p.sourceUrl?'<a class="btn" href="'+esc(maps)+'">Open map ↗</a>':'')+(src&&!src.includes('commons.wikimedia')?'<a href="'+esc(src)+'">Visitor info ↗</a>':'')+'</div>'+(p.affiliateUrl?'<p class="ad"><b>Ad · Affiliate link</b> — TwoConts may earn a commission if you book, at no extra cost to you.<a rel="sponsored noopener" href="'+esc(p.affiliateUrl+'&cmp=tc_directory_'+p.id.replaceAll('-','_'))+'">'+esc(p.affiliateLabel||'View on GetYourGuide')+' ↗</a></p>':'')+'</details></div></article>'}
@@ -39,7 +41,7 @@ const has=(p,k)=>p.category===k||p.secondaryCategories?.includes(k);
 const cats=Object.keys(categories).filter(k=>k==='all'||pool.some(p=>has(p,k)));
 if(!cats.includes(cat))cat='all';
 $('cats').innerHTML=cats.map(k=>'<button data-cat="'+k+'" aria-pressed="'+(cat===k)+'">'+categories[k]+'</button>').join('');
-visible=pool.filter(p=>(cat==='all'||has(p,cat))&&q.every(word=>norm([p.name,p.description,labels[p.area],categories[p.category],p.kicker].join(' ')).includes(word))).sort((a,b)=>Number(!!hasPhoto(b))-Number(!!hasPhoto(a)));
+visible=pool.filter(p=>(cat==='all'||has(p,cat))&&q.every(word=>norm([p.name,p.description,labels[p.area],categories[p.category],p.kicker].join(' ')).includes(word))).sort((a,b)=>q[0]?Number(!!hasPhoto(b))-Number(!!hasPhoto(a)):priority(a)-priority(b));
 $('title').textContent=only?'Saved places':labels[area]||({all:'Explore Istanbul',europe:'European side',asia:'Asian side'})[side];
 $('intro').textContent='';
 $('count').textContent=visible.length+' result'+(visible.length===1?'':'s')+(showMap?' · Approximate neighbourhood centres. Tap a circle to filter.':'');

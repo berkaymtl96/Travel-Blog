@@ -1427,6 +1427,26 @@ window.TwoContsData = {
       "imageCaption": ""
     },
     {
+  "id": "hagia-sophia",
+  "side": "europe",
+  "area": "sultanahmet",
+  "category": "culture",
+  "name": "Hagia Sophia",
+  "kicker": "Ayasofya · upper gallery and mosaics",
+  "description": "Visiting Hagia Sophia for the mosaics? Follow the signs for the upper gallery. The entrance for worship follows a separate route.",
+  "tip": "Start by the Fountain of Ahmed III near the palace gate. Look across from the fountain for the gallery ticket office. Follow the current signs for Ayasofya if barriers redirect you.",
+  "sourceUrl": "https://basin.ktb.gov.tr/TR-364045/ayasofya-i-kebir-camiinde-yeni-duzenleme-15-ocakta-basliyor.html",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Hagia_Sophia_-_Au%C3%9Fenansicht_im_Abendlicht.jpg/960px-Hagia_Sophia_-_Au%C3%9Fenansicht_im_Abendlicht.jpg",
+  "imageAlt": "Hagia Sophia in the evening light in Sultanahmet",
+  "photoCredit": {
+    "label": "Rabe! / Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_-_Au%C3%9Fenansicht_im_Abendlicht.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Resized and cropped for display under the same licence."
+  }
+},
+    {
       "id": "blue-mosque",
       "side": "europe",
       "area": "sultanahmet",

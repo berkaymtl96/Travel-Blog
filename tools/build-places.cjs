@@ -12,6 +12,10 @@ const map=p.mapUrl||'https://www.google.com/maps/search/?api=1&query='+encodeURI
 const nearby=all.filter(x=>x.area===area&&x.id!==p.id&&!x.affiliateUrl).slice(0,3);
 const url='https://twoconts.com'+path(p),title=p.name+' · '+where+' | TwoConts';
 const schema={'@context':'https://schema.org','@type':'WebPage',name:title,url,description:p.description,inLanguage:'en-GB',breadcrumb:{'@type':'BreadcrumbList',itemListElement:[['Istanbul','/'],[where,'/area-'+area],[p.name,path(p)]].map(([name,s],i)=>({'@type':'ListItem',position:i+1,name,item:'https://twoconts.com'+s}))}};
+if(p.id==='hagia-sophia'){
+ schema.mainEntity={'@type':'Mosque',name:'Hagia Sophia',alternateName:'Ayasofya',url};
+ schema.dateModified='2026-12-19';
+}
 return {path:'places/'+p.id+'.html',content:`<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${e(title)}</title><meta name="description" content="${e(p.description)}"><link rel="canonical" href="${url}">
@@ -29,6 +33,7 @@ ${p.verifiedOn&&src?`<p class="date">Listing checked ${e(p.verifiedOn)}</p>`:''}
 <article class="box"><small>Getting around</small><h2>${e(where)}</h2><p>${e(arrival[area])}</p>
 ${booked?'<p>Use the meeting point on your booking confirmation. The area shown here is a general guide.</p>':''}
 <div class="links">${booked?'':link(map,'Open Google Maps')}${link('/transit','Istanbulkart')}${link('/transport-map','Transport map')}</div></article></section>
+${p.id==='hagia-sophia'?`<section style="max-width:68ch"><h2>Is the upper gallery worth it?</h2><p>Go up if you want to see the mosaics and look down into the prayer hall. If you only want the classic view of the dome and minarets, walk across the square towards the <a href="/places/blue-mosque">Blue Mosque</a> and turn around. You can get that view without buying a ticket.</p><h2>Which ticket should you look for?</h2><p>Look for the words <strong>Ayasofya</strong> and <strong>gallery</strong>. The Hagia Sophia History and Experience Museum is a separate attraction. Before buying a bundle, check that it includes the gallery itself. Confirm the day’s price, last admission and any access changes at the ticket office.</p><p><a href="https://www.muze.gov.tr/muze-detay?DistId=MRK&amp;SectionId=YSM01">Check the separate museum listing →</a></p><h2>A first morning in Sultanahmet</h2><p>Start outside the Blue Mosque, cross the gardens to Hagia Sophia and decide whether to join the gallery queue. If you have time for one more stop, choose the <a href="/places/basilica-cistern">Basilica Cistern</a> for a short underground visit. Keep <a href="/places/topkapi-palace">Topkapı Palace</a> for a longer stretch of the day.</p><p class="date">Visitor route sourced from the Turkish Ministry of Culture and Tourism. Its announcement describes the 2024 arrangements. Follow posted instructions during restoration.</p></section>`:''}
 ${p.affiliateUrl?`<p class="note"><strong>Ad · Affiliate link</strong> · TwoConts may earn a commission if you book, at no extra cost to you.<br><a rel="sponsored noopener noreferrer" href="${e(p.affiliateUrl+'&cmp=tc_place_'+(p.affiliateUrl.match(/-t(\d+)/)?.[1]||p.id))}">${e(p.affiliateLabel||'View on GetYourGuide')} ↗</a></p>`:''}
 <section><small>Explore further</small><h2>More in ${e(where)}</h2><div class="links">${nearby.map(x=>link(path(x),x.name)).join('')}${link('/area-'+area,'Area guide')}</div></section>
 ${photo?`<details><summary>Photo credits</summary><p>${link(c.url,c.label)} · ${c.licenseUrl?link(c.licenseUrl,c.license):e(c.license)} · ${e(c.changes||'Cropped for display')}</p></details>`:''}</main>
