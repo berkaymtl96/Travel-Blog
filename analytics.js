@@ -3,8 +3,8 @@
 if(location.hostname!=='twoconts.com'||window.tcMeasurement)return;
 window.tcMeasurement=true;
 const id='G-ZR118HGHLY',key='tc-analytics-v1',duration=180*86400000;
-const socialGuide=location.hash==='#instagram'?({'/karakoy-lunch':'karakoy_lunch','/area-uskudar':'uskudar_walk','/area-balat':'balat_walk','/area-suleymaniye':'suleymaniye_walk','/area-kadikoy':'kadikoy_walk','/area-moda':'moda_walk','/area-kuzguncuk':'kuzguncuk_walk'}[location.pathname]||''):'';
-const via=location.pathname.startsWith('/places/')&&location.hash.match(/^#ig-(balat|kadikoy|uskudar|moda|suleymaniye|kuzguncuk|karakoy)$/);
+const socialGuide=location.hash==='#instagram'?({'/airports':'airports','/museum-pass':'pass','/transit':'transit','/travel-tools':'budget','/booking':'booking','/istanbul-europe-or-asia':'shores','/area-galata':'galata','/karakoy-lunch':'karakoy_lunch','/area-uskudar':'uskudar_walk','/area-balat':'balat_walk','/area-suleymaniye':'suleymaniye_walk','/area-kadikoy':'kadikoy_walk','/area-moda':'moda_walk','/area-kuzguncuk':'kuzguncuk_walk'}[location.pathname]||''):'';
+const via=location.pathname.startsWith('/places/')&&location.hash.match(/^#ig-(airports|pass|transit|budget|booking|shores|galata|balat|kadikoy|uskudar|moda|suleymaniye|kuzguncuk|karakoy)$/);
 const post=via?via[1]:socialGuide.split('_')[0];
 const enteredWithQuery=Boolean(location.search);
 let active=false,timer,choice='';
@@ -58,7 +58,17 @@ function start(){
  script.src='https://www.googletagmanager.com/gtag/js?id='+id;
  document.head.append(script);
 }
+window.tcAction=(name,value)=>{
+ if(!active||choice!=='yes'||read()!=='yes'||window['ga-disable-'+id])return;
+ const choices={side_select:['asia','europe'],save_place:['planner','directory'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
+ if(!Object.hasOwn(choices,name)||!choices[name].includes(value))return;
+ function emit(){window.dataLayer.push(arguments)}
+ emit('event',name,{send_to:id,action_category:value,page_location:location.origin+location.pathname});
+};
 document.addEventListener('click',event=>{
+ const side=event.target.closest?.('button[data-shore],button[data-side]');
+ if(side&&side.getAttribute('aria-expanded')!=='true'&&side.getAttribute('aria-pressed')!=='true')window.tcAction('side_select',side.dataset.shore||side.dataset.side);
+ if(event.target.closest?.('#passNext a'))window.tcAction('guide_open','pass_itinerary');
  if(!active||choice!=='yes'||read()!=='yes'||window['ga-disable-'+id])return;
  const a=event.target.closest?.('a[rel~="sponsored"]');
  if(!a)return;
@@ -86,7 +96,7 @@ function init(){
  @media(max-width:810px){section{position:static;width:92%;margin:12px auto;max-height:none;padding:12px;box-shadow:none}h2{font-size:16px}p{font-size:14px;margin:5px 0 9px}#settings{margin-bottom:calc(65px + env(safe-area-inset-bottom))}}
  @media print{:host{display:none}}
  </style><section role="region" aria-labelledby="question" hidden><h2 id="question">Allow analytics cookies?</h2>
- <p>Google Analytics counts visits and booking clicks. All guides work either way. <a href="/privacy#analytics">Privacy details</a></p>
+ <p>Google Analytics counts visits, planning actions and booking clicks. All guides work either way. <a href="/privacy#analytics">Privacy details</a></p>
  <div><button id="no">Decline</button><button id="yes">Allow</button></div></section>
  <button id="settings">Cookie settings</button>`;
  document.body.append(host);

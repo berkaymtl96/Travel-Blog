@@ -37,7 +37,10 @@
   }catch{}
  }
  pass.max=100000;
+ let pending,last='';
  function calculate(){
+  clearTimeout(pending);
+  const next=$('passNext');if(next)next.hidden=true;
   const n=group.valueAsNumber,cost=cents(pass)*n;
   const fail=msg=>{
    $('verdict').textContent=msg;
@@ -71,6 +74,10 @@
   }
   if(!used)return fail('Enter your ticket prices');
   const low=cost+extras,high=low+unknown;
+  if(next)next.hidden=false;
+  const result=unknown?'uncertain':total>high?'pass':total<low?'separate':'equal';
+  const signature=JSON.stringify([total,low,high,result]);
+  pending=setTimeout(()=>{if(signature!==last){last=signature;window.tcAction?.('pass_result',result)}},1200);
   $('separate').textContent='Separate tickets · '+money(total);
   $('combined').textContent='Pass plus extras · '+money(low)+(unknown?' to '+money(high):'');
   $('verdict').textContent=total>high?'Pass saves '+(unknown?'at least ':'')+money(total-high):
@@ -85,7 +92,7 @@
   if(focus)row.querySelector('input').focus();return row;
  }
  $('add').onclick=()=>add(true);
- $('reset').onclick=()=>{tickets.replaceChildren();pick.value="";pick.onchange();rate.value="";requested=false;$('rateText').textContent="Enter the rate you want to use.";group.value=1;pass.value=pass.defaultValue;add(false);calculate()};
+ $('reset').onclick=()=>{last='';tickets.replaceChildren();pick.value="";pick.onchange();rate.value="";requested=false;$('rateText').textContent="Enter the rate you want to use.";group.value=1;pass.value=pass.defaultValue;add(false);calculate()};
  document.addEventListener('input',calculate);document.addEventListener('change',calculate);
  add(false);calculate();
 })();

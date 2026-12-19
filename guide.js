@@ -7,6 +7,8 @@ for(const p of window.extraPlaces){labels[p.area]=p.areaLabel;sides[p.area]=p.si
 const centres={kanlica:[41.1008,29.0647],arnavutkoy:[41.0674,29.0435],suleymaniye:[41.0162,28.9638],bebek:[41.076,29.044],karakoy:[41.024,28.976],galata:[41.026,28.974],besiktas:[41.043,29.006],sariyer:[41.167,29.057],eyupsultan:[41.048,28.934],beyoglu:[41.033,28.977],sirkeci:[41.015,28.976],ortakoy:[41.048,29.027],balat:[41.032,28.948],sultanahmet:[41.006,28.977],sisli:[41.06,28.987],zeyrek:[41.02,28.957],beyazit:[41.01,28.965],laleli:[41.01,28.955],moda:[40.981,29.025],kadikoy:[40.99,29.026],uskudar:[41.026,29.016],kuzguncuk:[41.037,29.03],beylerbeyi:[41.045,29.046],kandilli:[41.075,29.058],beykoz:[41.132,29.09],camlica:[41.027,29.068],atasehir:[40.99,29.123],sultanbeyli:[40.96,29.269],cukurcuma:[41.03,28.98],eminonu:[41.017,28.971],cengelkoy:[41.051,29.052],goztepe:[40.973,29.067]};
 const param=new URLSearchParams(location.search),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i'), esc=t=>String(t||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+const shore=!location.search&&/^#(asia|europe)$/.test(location.hash)?location.hash.slice(1):'';
+if(shore)param.set('side',shore);
 let side=['europe','asia'].includes(param.get('side'))?param.get('side'):'all',area=Object.hasOwn(labels,param.get('area'))?param.get('area'):'all',cat=Object.hasOwn(categories,param.get('category'))?param.get('category'):'all',only=false,showMap=false,map,markers,visible=[];
 if(area!='all')side=sides[area];else if(!location.search&&!location.hash)side='europe';
 $('query').value=param.get('q')||'';
@@ -64,7 +66,9 @@ $('cards').innerHTML=visible.slice(0,shown).map(card).join('')||(tip||tool||trav
 for(const b of [$('saved'),$('mobileSaved')]){b.textContent=only?'Explore all':'♡ Saved '+saved.size;b.setAttribute('aria-pressed',only)}
 $('map').hidden=!showMap;$('mapToggle').setAttribute('aria-pressed',showMap);$('mapToggle').textContent=showMap?'Hide map':'⌖ Map';
 if(showMap)draw();
-const url=new URL(location.href);for(const [k,v] of Object.entries({side,area,category:cat,q:$('query').value.trim()}))if(v&&v!=='all')url.searchParams.set(k,v);else url.searchParams.delete(k);history.replaceState(null,'',url);
+const url=new URL(location.href);for(const [k,v] of Object.entries({side,area,category:cat,q:$('query').value.trim()}))if(v&&v!=='all')url.searchParams.set(k,v);else url.searchParams.delete(k);if(shore&&side!=='all'&&area==='all'&&cat==='all'&&!$('query').value.trim()){url.searchParams.delete('side');url.hash=side}
+else if(shore)url.hash='discover';
+history.replaceState(null,'',url);
 }
 function draw(){
 if(!visible.length&&map){markers.clearLayers();map.setView([41.025,29],11);return}if(!visible.length&&!map){$('map').textContent='No matching neighbourhoods.';return}if(!window.L){if($('leaf'))return;
@@ -84,12 +88,13 @@ $('query').oninput=render;
 $('cats').onclick=e=>{if(e.target.dataset.cat){cat=e.target.dataset.cat;render();$('cats').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
 $('saved').onclick=$('mobileSaved').onclick=()=>{const v=!only;clear();only=v;focusList()};
 $('reset').onclick=()=>{clear();showMap=false;render()};
-$('cards').onclick=e=>{const id=e.target.dataset.id;if(!id)return;saved.has(id)?saved.delete(id):saved.add(id);let ok=true;try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{ok=false}render(true);if(!ok)$('count').textContent+=' · Saves only last until you reload this page.';document.getElementById(id)?.querySelector('button').focus({preventScroll:true})};
+$('cards').onclick=e=>{const id=e.target.dataset.id;if(!id)return;saved.has(id)?saved.delete(id):saved.add(id);let ok=true;try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{ok=false}if(ok&&saved.has(id))window.tcAction?.("save_place","directory");render(true);if(!ok)$('count').textContent+=' · Saves only last until you reload this page.';document.getElementById(id)?.querySelector('button').focus({preventScroll:true})};
 $('compact').onclick=()=>{compact=!compact;try{localStorage.setItem('tc-compact',compact?'yes':'no')}catch{}render(true)};
 $('mapToggle').onclick=()=>{showMap=!showMap;render(true)};
 $('more').onclick=()=>{let index=shown;shown+=12;render(true);$('cards').children[index]?.querySelector('button')?.focus({preventScroll:true});$('cards').children[index]?.scrollIntoView({block:'start'})};
 
 render();
+if(shore)$('discover').scrollIntoView({block:'start'});
 })();
 
 ;(()=>{

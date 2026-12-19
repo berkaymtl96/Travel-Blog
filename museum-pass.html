@@ -3,7 +3,7 @@
 <title>Istanbul Museum Pass calculator | TwoConts</title>
 <meta name="description" content="Compare MuseumPass İstanbul with separate tickets for your own itinerary, including extras and uncertain coverage.">
 <link rel="canonical" href="https://twoconts.com/museum-pass"><link rel="icon" href="/assets/img/twoconts-favicon.svg">
-<link rel="stylesheet" href="/visitor.css"><script defer src="/museum-pass.js"></script>
+<link rel="stylesheet" href="/visitor.css"><script defer src="/museum-pass.js?v=2"></script>
 <style>
 label{display:block;border:none;padding:4px 0;font-weight:600;font-size:14px;min-width:0}
 input,select{width:100%;height:46px;padding:8px;border:1px solid #759490;font:16px system-ui;border-radius:9px;background:white;color:#142f34;min-width:0}
@@ -29,7 +29,7 @@ input,select{width:100%;height:46px;padding:8px;border:1px solid #759490;font:16
 <div id="tickets"></div>
 <template id="row"><div class="ticket"><label>Place or extra<input type="text" placeholder="e.g. Galata Tower" maxlength="80"></label><label>Price<input type="number" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="0.00"></label><label>Currency<select class="unit"><option>EUR</option><option>TRY</option></select></label><label>Pass coverage<select><option value="unknown">Unsure</option><option value="yes">Covered</option><option value="no">Pay extra</option><option value="partial">Discount</option></select></label><button>Remove</button><label class="balance" hidden>Price with pass (same currency)<input type="number" min="0" max="100000" step="0.01" inputmode="decimal"></label><div class="info"></div></div></template>
 <div class="controls"><button id="add">+ Add ticket</button><button id="reset">Reset</button></div>
-<section class="box" id="result" aria-live="polite"><small>03 / Group totals</small><h2 id="verdict">Enter your ticket prices</h2><p id="separate"></p><p id="combined"></p><p id="explain"></p></section>
+<section class="box" id="result" aria-live="polite"><small>03 / Group totals</small><h2 id="verdict">Enter your ticket prices</h2><p id="separate"></p><p id="combined"></p><p id="explain"></p><p id="passNext" hidden><a href="/itineraries">Compare these stops with a day plan →</a> Guided tours may cost extra. Check admission separately.</p></section>
 <p>Prices update as you type. Your entries clear on reload. For other currencies, use the <a href="/travel-tools#currency" target="_blank" rel="noopener">currency converter in a new tab ↗</a>.</p></section>
 <section id="sources"><h2>Check the ticket details</h2>
 <div class="grid"><article><h3>Topkapı Palace</h3><p>Check whether your quote includes the Harem and Hagia Irene. Compare the same sections on both sides of the calculation.</p><a href="https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en">Palace tickets ↗</a></article>
