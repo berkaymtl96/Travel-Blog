@@ -99,6 +99,15 @@ function init(){
  <p>Google Analytics counts visits, planning actions and booking clicks. All guides work either way. <a href="/privacy#analytics">Privacy details</a></p>
  <div><button id="no">Decline</button><button id="yes">Allow</button></div></section>
  <button id="settings">Cookie settings</button>`;
+ const lang=document.documentElement.lang;
+ if(lang==='pt'||lang==='es'){
+  const pt=lang==='pt';
+  root.querySelector('#question').textContent=pt?'Permitir cookies de análise?':'¿Permitir cookies de análisis?';
+  root.querySelector('p').innerHTML=(pt?'O Google Analytics registra visitas, ações de planejamento e cliques em reservas. Os guias funcionam mesmo se você recusar.':'Google Analytics registra visitas, acciones de planificación y clics en reservas. Las guías funcionan aunque rechaces las cookies.')+' <a href="/privacy#analytics">'+(pt?'Privacidade':'Privacidad')+' (EN)</a>';
+  root.querySelector('#no').textContent=pt?'Recusar':'Rechazar';
+  root.querySelector('#yes').textContent='Permitir';
+  root.querySelector('#settings').textContent=pt?'Preferências de cookies':'Ajustes de cookies';
+ }
  document.body.append(host);
  const box=root.querySelector('section'),settings=root.querySelector('#settings');
  function display(open){
