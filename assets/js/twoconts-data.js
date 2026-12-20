@@ -208,7 +208,7 @@ window.TwoContsData = {
       "tip": "Check current admission and visitor access before planning an interior visit. The approach from Karaköy is uphill.",
       "sourceUrl": "https://galatakulesi.gov.tr/",
       "verifiedOn": "2026-10-08",
-      "image": "assets/img/karakoy/galata-tower.webp",
+      "image": "/assets/img/karakoy/galata-tower.webp",
       "imageAlt": "Galata Tower",
       "photoCredit": {
         "label": "Vogueeatss / Wikimedia Commons",
@@ -229,7 +229,7 @@ window.TwoContsData = {
       "tip": "The crossing is over the Golden Horn, not between Europe and Asia. Keep pedestrian paths clear when stopping for photos.",
       "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Galata_Bridge",
       "verifiedOn": "2026-10-08",
-      "image": "assets/img/karakoy/galata-bridge.webp",
+      "image": "/assets/img/karakoy/galata-bridge.webp",
       "imageAlt": "Galata Bridge",
       "photoCredit": {
         "label": "Niels Elgaard Larsen / Wikimedia Commons",
@@ -250,7 +250,7 @@ window.TwoContsData = {
       "tip": "It is a working pedestrian staircase: take photos without blocking people using the steps.",
       "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Camondo_Stairs",
       "verifiedOn": "2026-10-08",
-      "image": "assets/img/karakoy/camondo-stairs.webp",
+      "image": "/assets/img/karakoy/camondo-stairs.webp",
       "imageAlt": "Camondo Stairs",
       "photoCredit": {
         "label": "Danbury / Wikimedia Commons",
@@ -270,7 +270,7 @@ window.TwoContsData = {
       "tip": "Make this part of your walk towards Galata rather than a separate cross-city trip.",
       "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Bankalar_Caddesi",
       "verifiedOn": "2026-10-08",
-      "image": "assets/img/karakoy/bankalar-caddesi.webp",
+      "image": "/assets/img/karakoy/bankalar-caddesi.webp",
       "imageAlt": "Architectural detail on Bankalar Caddesi",
       "photoCredit": {
         "label": "Dosseman / Wikimedia Commons",
@@ -291,7 +291,7 @@ window.TwoContsData = {
       "tip": "Confirm the menu, prices and availability directly; request a view-facing table when reserving.",
       "sourceUrl": "https://loibosphorus.com/",
       "verifiedOn": "2026-10-08",
-      "image": "assets/img/places/loi-bosphorus.webp",
+      "image": "/assets/img/places/loi-bosphorus.webp",
       "imageAlt": "Karaköy waterfront — neighbourhood view",
       "photoCredit": {
         "label": "A.Savin / Wikimedia Commons",
@@ -313,7 +313,7 @@ window.TwoContsData = {
       "tip": "Check the current exhibitions, admission and opening days on the museum’s website.",
       "sourceUrl": "https://www.istanbulmodern.org/en/visit/museum",
       "verifiedOn": "2026-10-08",
-      "image": "assets/img/karakoy/istanbul-modern.webp",
+      "image": "/assets/img/karakoy/istanbul-modern.webp",
       "imageAlt": "Istanbul Modern Art Museum",
       "photoCredit": {
         "label": "Dosseman / Wikimedia Commons",
@@ -334,7 +334,7 @@ window.TwoContsData = {
       "tip": "Treat it as a short neighbourhood stop; individual cafés and businesses have their own opening times.",
       "sourceUrl": "https://kulturenvanteri.com/fr/yer/fransiz-gecidi/",
       "verifiedOn": "2026-10-08",
-      "image": "assets/img/places/fransiz-gecidi.webp",
+      "image": "/assets/img/places/fransiz-gecidi.webp",
       "imageAlt": "Karaköy waterfront — neighbourhood view",
       "photoCredit": {
         "label": "A.Savin / Wikimedia Commons",
@@ -356,7 +356,7 @@ window.TwoContsData = {
       "tip": "This is an active place of worship. Dress respectfully, follow posted guidance and avoid disrupting prayers.",
       "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Yeraltı_Camii",
       "verifiedOn": "2026-10-08",
-      "image": "assets/img/karakoy/yeralti-camii.webp",
+      "image": "/assets/img/karakoy/yeralti-camii.webp",
       "imageAlt": "Underground Mosque",
       "photoCredit": {
         "label": "Nidayi / Wikimedia Commons",
@@ -377,7 +377,7 @@ window.TwoContsData = {
       "tip": "Reserve ahead and check the appropriate session times and preparation guidance with the operator.",
       "sourceUrl": "https://kilicalipasahamami.com/en/faq",
       "verifiedOn": "2026-10-08",
-      "image": "assets/img/karakoy/kilic-ali-pasa-hamami.webp",
+      "image": "/assets/img/karakoy/kilic-ali-pasa-hamami.webp",
       "imageAlt": "Kılıç Ali Pasha Hammam",
       "photoCredit": {
         "label": "Metuboy / Wikimedia Commons",
@@ -398,7 +398,7 @@ window.TwoContsData = {
       "tip": "Check individual venue opening times and current access information before making specific plans.",
       "sourceUrl": "https://galataport.com/",
       "verifiedOn": "2026-10-08",
-      "image": "assets/img/karakoy/galataport.webp",
+      "image": "/assets/img/karakoy/galataport.webp",
       "imageAlt": "Bosphorus waterfront at Galataport",
       "photoCredit": {
         "label": "Joseolgon / Wikimedia Commons",
@@ -603,7 +603,7 @@ window.TwoContsData = {
       "kicker": "Books beside the sea",
       "description": "Restored pier with a library, café and performance space.",
       "tip": "Come for the terrace, then continue along the coast on foot.",
-      "image": "assets/img/places/moda-seaside-walk.webp",
+      "image": "/assets/img/places/moda-seaside-walk.webp",
       "imageAlt": "Moda Pier on the coastal walk",
       "photoCredit": {
         "label": "Kurmanbek / Wikimedia Commons",
@@ -640,7 +640,7 @@ window.TwoContsData = {
       "kicker": "An imperial summer residence",
       "description": "Ottoman palace with gardens on the Asian shore.",
       "tip": "Treat the palace and its café as one calm half-day plan.",
-      "image": "assets/img/places/beylerbeyi-port.webp",
+      "image": "/assets/img/places/beylerbeyi-port.webp",
       "imageAlt": "Beylerbeyi",
       "photoCredit": {
         "label": "İhsan Deniz Kılıçoğlu / Wikimedia Commons",
@@ -712,7 +712,7 @@ window.TwoContsData = {
       "tip": "Confirm interior access before travelling; this is not the cistern beneath Zeyrek Çinili Hamam.",
       "sourceUrl": "https://okuldisiogrenme.eba.gov.tr/mekan-detay/zeyrek-sarnici-9870",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/zeyrek-cistern.webp",
+      "image": "/assets/img/places/zeyrek-cistern.webp",
       "imageAlt": "Zeyrek Sarnıcı",
       "photoCredit": {
         "label": "Censgrz / Wikimedia Commons",
@@ -734,7 +734,7 @@ window.TwoContsData = {
       "tip": "Check visitor rules before going; treat it as a botanical collection rather than a picnic park.",
       "sourceUrl": "https://okuldisiogrenme.eba.gov.tr/mekan-detay/ataturk-arboretumu-2712",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/ataturk-arboretum.webp",
+      "image": "/assets/img/places/ataturk-arboretum.webp",
       "imageAlt": "Atatürk Arboretumu, 2014 Sonbahar-18",
       "photoCredit": {
         "label": "Hamdigumus / Wikimedia Commons",
@@ -756,7 +756,7 @@ window.TwoContsData = {
       "tip": "The school is an active educational institution, not a walk-in attraction. Church access is not guaranteed; expect steep streets.",
       "sourceUrl": "https://fenerrumlisesi.k12.tr/",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/fener-red-school-walk.webp",
+      "image": "/assets/img/places/fener-red-school-walk.webp",
       "imageAlt": "Living in a house with a view of the golden horn (Phanar Greek Orthodox College and Bulgarian St. Stephen Church)",
       "photoCredit": {
         "label": "Nuriyasargursoy / Wikimedia Commons",
@@ -778,7 +778,7 @@ window.TwoContsData = {
       "tip": "Check workshop availability in advance and respect classes in progress.",
       "sourceUrl": "https://www.tkhv.org.tr/kurumsal/caferaga-medresesi",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/caferaga-medresesi.webp",
+      "image": "/assets/img/places/caferaga-medresesi.webp",
       "imageAlt": "Caferağa Medresesi 01",
       "photoCredit": {
         "label": "Sadrettin / Wikimedia Commons",
@@ -800,7 +800,7 @@ window.TwoContsData = {
       "tip": "Check the current admission and projection programme before choosing your visit.",
       "sourceUrl": "https://istanbulseninhaber.ibb.istanbul/haber-detay/serefiye-sarnicina-giris-1-lira",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/serefiye-cistern.webp",
+      "image": "/assets/img/places/serefiye-cistern.webp",
       "imageAlt": "Theodosius cistern 08",
       "photoCredit": {
         "label": "Izabela Miszczak / Wikimedia Commons",
@@ -822,7 +822,7 @@ window.TwoContsData = {
       "tip": "Confirm public visiting days directly with the museum before making the detour.",
       "sourceUrl": "https://www.atamanmuseum.com/tr/bize-ulasin/",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/ural-ataman-museum.webp",
+      "image": "/assets/img/places/ural-ataman-museum.webp",
       "imageAlt": "Ataman museum pictures inside",
       "photoCredit": {
         "label": "Unknown author / Wikimedia Commons",
@@ -844,7 +844,7 @@ window.TwoContsData = {
       "tip": "The approach from the shore is uphill. Check the municipal museum page for access and restoration notices before setting out.",
       "sourceUrl": "https://ataturkkitapligi.ibb.gov.tr/tr/Kitaplik/Muzelerimiz/Asiyan-Muzesi/19",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/asiyan-museum.webp",
+      "image": "/assets/img/places/asiyan-museum.webp",
       "imageAlt": "Aşiyan Müzesi",
       "photoCredit": {
         "label": "Dr.Suskun / Wikimedia Commons",
@@ -866,7 +866,7 @@ window.TwoContsData = {
       "tip": "Confirm visitor access and any event-related restrictions before going.",
       "sourceUrl": "https://istanbul.ktb.gov.tr/TR-276812/sarniclar-kemerler.html",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/binbirdirek-cistern.webp",
+      "image": "/assets/img/places/binbirdirek-cistern.webp",
       "imageAlt": "Cistern of Philoxenos",
       "photoCredit": {
         "label": "Bollweevil / Wikimedia Commons",
@@ -889,7 +889,7 @@ window.TwoContsData = {
       "sourceUrl": "https://muze.gov.tr/muze-detay?distId=MOZ&sectionId=MOZ01",
       "verifiedOn": "2026-10-04",
       "visitStatus": "closed",
-      "image": "assets/img/places/great-palace-mosaics.webp",
+      "image": "/assets/img/places/great-palace-mosaics.webp",
       "imageAlt": "Mosaic from the Great Palace collection",
       "photoCredit": {
         "label": "Unknown Details on Google Art Project / Wikimedia Commons",
@@ -910,7 +910,7 @@ window.TwoContsData = {
       "tip": "Allow for the journey and return transport. Weekend dining crowds mean quiet is not guaranteed.",
       "sourceUrl": "https://sariyer.bel.tr/haberler/sariyerin-parklari-sizleri-bekliyor",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/garipce-village.webp",
+      "image": "/assets/img/places/garipce-village.webp",
       "imageAlt": "Garipçe 2 18.07.2015",
       "photoCredit": {
         "label": "Myviki / Wikimedia Commons",
@@ -932,7 +932,7 @@ window.TwoContsData = {
       "tip": "Allow time for both collection and grounds; check the museum’s own ticket and visiting information.",
       "sourceUrl": "https://www.millisaraylar.gov.tr/Lokasyon/12/Beykoz-Cam-ve-Billur-Muzesi",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/beykoz-glass-museum.webp",
+      "image": "/assets/img/places/beykoz-glass-museum.webp",
       "imageAlt": "Beykoz Cam ve Billur Müzesi",
       "photoCredit": {
         "label": "Neda Atuğ / Wikimedia Commons",
@@ -954,7 +954,7 @@ window.TwoContsData = {
       "tip": "Check pavilion and dining access separately from the grounds; weekends can be busy.",
       "sourceUrl": "https://www.beltur.istanbul/tr/toplanti-ve-davetler/detay/hidiv-kasri",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/hidiv-pavilion.webp",
+      "image": "/assets/img/places/hidiv-pavilion.webp",
       "imageAlt": "Khedive's Palace",
       "photoCredit": {
         "label": "elif ayse / Wikimedia Commons",
@@ -976,7 +976,7 @@ window.TwoContsData = {
       "tip": "Plan a daylight visit and confirm current park access; it is a viewpoint, not a late-night destination.",
       "sourceUrl": "https://cdn.goturkiye.com/musavirlik/nl/istanbul-.pdf",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/otagtepe-fatih-grove.webp",
+      "image": "/assets/img/places/otagtepe-fatih-grove.webp",
       "imageAlt": "Historic cistern at Otağtepe",
       "photoCredit": {
         "label": "Özgür Arda BAYRAM / Wikimedia Commons",
@@ -998,7 +998,7 @@ window.TwoContsData = {
       "tip": "Check the programme and individual venue hours; an event can be a good reason to time your visit.",
       "sourceUrl": "https://muzegazhane.istanbul/ziyaret/",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/muze-gazhane.webp",
+      "image": "/assets/img/places/muze-gazhane.webp",
       "imageAlt": "Hasanpaşa Gazhanesi",
       "photoCredit": {
         "label": "Jelican9 / Wikimedia Commons",
@@ -1020,7 +1020,7 @@ window.TwoContsData = {
       "tip": "Choose the Ataşehir or Ümraniye entrance before setting off, and check the garden’s visitor rules.",
       "sourceUrl": "https://www.ngbb.org.tr/ziyaretci.html",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/nezahat-gokyigit-garden.webp",
+      "image": "/assets/img/places/nezahat-gokyigit-garden.webp",
       "imageAlt": "Nezahat Gökyiğit Botanik Bahçesi",
       "photoCredit": {
         "label": "Nevit Dilmen / Wikimedia Commons",
@@ -1042,7 +1042,7 @@ window.TwoContsData = {
       "tip": "Check pavilion and recreation-area admission separately, then pair the visit with nearby waterfront lanes.",
       "sourceUrl": "https://millisaraylar.gov.tr/Lokasyon/6/Kucuksu-Kasri",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/kucuksu-pavilion.webp",
+      "image": "/assets/img/places/kucuksu-pavilion.webp",
       "imageAlt": "Küçüksu Pavilion",
       "photoCredit": {
         "label": "Alexxx1979 / Wikimedia Commons",
@@ -1064,7 +1064,7 @@ window.TwoContsData = {
       "tip": "Walkers and diners use the same entrance at 50 Mihrabat Caddesi. Check the operator’s visitor page for parking and access details.",
       "sourceUrl": "https://mihrabatkorusu.com/tr/visit/",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/mihrabat-grove.webp",
+      "image": "/assets/img/places/mihrabat-grove.webp",
       "imageAlt": "Mihrabat Nature Park",
       "photoCredit": {
         "label": "CeeGee / Wikimedia Commons",
@@ -1086,7 +1086,7 @@ window.TwoContsData = {
       "tip": "Plan the uphill approach and travel time. Check current castle and exhibition access before going.",
       "sourceUrl": "https://www.sultanbeyli.bel.tr/haber/aydos-muzesi-acildi/",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/aydos-castle-museum.webp",
+      "image": "/assets/img/places/aydos-castle-museum.webp",
       "imageAlt": "Aydos Kalesi",
       "photoCredit": {
         "label": "hüsamettin_alpaslan / Wikimedia Commons",
@@ -1108,7 +1108,7 @@ window.TwoContsData = {
       "tip": "Stay on public paths, respect growing plots and residents, and avoid blocking doorways for photographs.",
       "sourceUrl": "https://www.uskudar.bel.tr/tr/main/parklarimiz/kuzguncuk-bostani/18",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/kuzguncuk-bostan-walk.webp",
+      "image": "/assets/img/places/kuzguncuk-bostan-walk.webp",
       "imageAlt": "Kuzguncuk",
       "photoCredit": {
         "label": "Esin Üstün from Istanbul, Turkey / Wikimedia Commons",
@@ -1130,7 +1130,7 @@ window.TwoContsData = {
       "tip": "These are separate places, not one walkable attraction. Plan connecting transport and the return journey; weekends can be lively.",
       "sourceUrl": "https://beykoz.bel.tr/beykoz/beykoz-tarihi",
       "verifiedOn": "2026-10-04",
-      "image": "assets/img/places/anadolu-kavagi-akbaba.webp",
+      "image": "/assets/img/places/anadolu-kavagi-akbaba.webp",
       "imageAlt": "Anadolukavağı",
       "photoCredit": {
         "label": "Moonik / Wikimedia Commons",
@@ -1152,7 +1152,7 @@ window.TwoContsData = {
       "tip": "Check current tickets and which palace sections are included before visiting.",
       "sourceUrl": "https://goturkiye.com/routes/one-day-route-through-besiktas-national-palaces",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/dolmabahce-palace.webp",
+      "image": "/assets/img/places/dolmabahce-palace.webp",
       "imageAlt": "Dolmabahçe Palace",
       "photoCredit": {
         "label": "flowcomm / Wikimedia Commons",
@@ -1174,7 +1174,7 @@ window.TwoContsData = {
       "tip": "Plan this as an inland detour; check pavilion and garden access separately.",
       "sourceUrl": "https://goturkiye.com/routes/one-day-route-through-besiktas-national-palaces",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/ihlamur-pavilions.webp",
+      "image": "/assets/img/places/ihlamur-pavilions.webp",
       "imageAlt": "Ihlamur Pavilion",
       "photoCredit": {
         "label": "Chapultepec / Wikimedia Commons",
@@ -1195,7 +1195,7 @@ window.TwoContsData = {
       "tip": "Wear comfortable shoes for sloping paths; seasonal flowers vary through the year.",
       "sourceUrl": "https://goturkiye.com/istanbul/emirgan-park",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/emirgan-park.webp",
+      "image": "/assets/img/places/emirgan-park.webp",
       "imageAlt": "Emirgan Park",
       "photoCredit": {
         "label": "Nevit Dilmen / Wikimedia Commons",
@@ -1217,7 +1217,7 @@ window.TwoContsData = {
       "tip": "Respect worshippers and prayer times, and dress appropriately for mosque entry.",
       "sourceUrl": "https://goturkiye.com/istanbul/eyup",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/eyup-sultan-mosque.webp",
+      "image": "/assets/img/places/eyup-sultan-mosque.webp",
       "imageAlt": "Eyüp Sultan Mosque",
       "photoCredit": {
         "label": "User:Darwinek / Wikimedia Commons",
@@ -1239,7 +1239,7 @@ window.TwoContsData = {
       "tip": "Leave time for detours and watch for the nostalgic tram.",
       "sourceUrl": "https://goturkiye.com/istanbul/beyoglu",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/istiklal-avenue.webp",
+      "image": "/assets/img/places/istiklal-avenue.webp",
       "imageAlt": "İstiklal Avenue",
       "photoCredit": {
         "label": "Mark Ahsmann / Wikimedia Commons",
@@ -1261,7 +1261,7 @@ window.TwoContsData = {
       "tip": "Check the current exhibitions and visiting information before planning your day.",
       "sourceUrl": "https://goturkiye.com/istanbul/beyoglu",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/pera-museum.webp",
+      "image": "/assets/img/places/pera-museum.webp",
       "imageAlt": "Istanbul Beyoglu Pera museum",
       "photoCredit": {
         "label": "Tatiana Matlina / Wikimedia Commons",
@@ -1283,7 +1283,7 @@ window.TwoContsData = {
       "tip": "Compare menus and prices before sitting down; the passage itself is part of the attraction.",
       "sourceUrl": "https://goturkiye.com/istanbul/beyoglu",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/flower-passage.webp",
+      "image": "/assets/img/places/flower-passage.webp",
       "imageAlt": "Çiçek Pasajı",
       "photoCredit": {
         "label": "Menbes1 / Wikimedia Commons",
@@ -1305,7 +1305,7 @@ window.TwoContsData = {
       "tip": "Combine a park walk with nearby sights rather than rushing straight through.",
       "sourceUrl": "https://goturkiye.com/istanbul/gulhane-park",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/gulhane-park.webp",
+      "image": "/assets/img/places/gulhane-park.webp",
       "imageAlt": "Gülhane Park",
       "photoCredit": {
         "label": "Maurice Flesier / Wikimedia Commons",
@@ -1327,7 +1327,7 @@ window.TwoContsData = {
       "tip": "Visit outside prayer times and follow the mosque’s dress and entry guidance.",
       "sourceUrl": "https://goturkiye.com/istanbul/ortakoy",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/ortakoy-mosque.webp",
+      "image": "/assets/img/places/ortakoy-mosque.webp",
       "imageAlt": "Büyük Mecidiye Camii",
       "photoCredit": {
         "label": "A.Savin / Wikimedia Commons",
@@ -1349,7 +1349,7 @@ window.TwoContsData = {
       "tip": "Allow room for other pedestrians when stopping for photographs.",
       "sourceUrl": "https://goturkiye.com/istanbul/ortakoy",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/ortakoy-waterfront.webp",
+      "image": "/assets/img/places/ortakoy-waterfront.webp",
       "imageAlt": "Ortaköy",
       "photoCredit": {
         "label": "flowcomm / Wikimedia Commons",
@@ -1371,7 +1371,7 @@ window.TwoContsData = {
       "tip": "Check visitor access and respect services; nearby religious sites have their own entry rules.",
       "sourceUrl": "https://goturkiye.com/istanbul/fener-and-balat-neighbourhoods",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/st-stephen-church.webp",
+      "image": "/assets/img/places/st-stephen-church.webp",
       "imageAlt": "Sveti Stefan Kilisesi",
       "photoCredit": {
         "label": "A.Savin / Wikimedia Commons",
@@ -1393,7 +1393,7 @@ window.TwoContsData = {
       "tip": "These are residential streets: keep doorways clear and avoid photographing inside homes.",
       "sourceUrl": "https://goturkiye.com/istanbul/fener-and-balat-neighbourhoods",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/balat-colourful-houses.webp",
+      "image": "/assets/img/places/balat-colourful-houses.webp",
       "imageAlt": "Balat, Fatih",
       "photoCredit": {
         "label": "Antoloji / Wikimedia Commons",
@@ -1415,7 +1415,7 @@ window.TwoContsData = {
       "tip": "Choose your stop from the menu and atmosphere; leave time for the uphill walk.",
       "sourceUrl": "https://goturkiye.com/istanbul/fener-and-balat-neighbourhoods",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/fener-cafe-streets.webp",
+      "image": "/assets/img/places/fener-cafe-streets.webp",
       "imageAlt": "Fener",
       "photoCredit": {
         "label": "User:Vmenkov / Wikimedia Commons",
@@ -1457,7 +1457,7 @@ window.TwoContsData = {
       "tip": "Plan around prayer times and follow the visitor entrance and dress requirements.",
       "sourceUrl": "https://goturkiye.com/istanbul/blue-mosque",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/blue-mosque.webp",
+      "image": "/assets/img/places/blue-mosque.webp",
       "imageAlt": "Blue Mosque, Istanbul",
       "photoCredit": {
         "label": "Pedro Szekely from Los Angeles, USA / Wikimedia Commons",
@@ -1479,7 +1479,7 @@ window.TwoContsData = {
       "tip": "Check current admission arrangements; allow time for queues and the indoor visit.",
       "sourceUrl": "https://goturkiye.com/routes/2-day-itinerary-istanbul-historic-peninsula",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/basilica-cistern.webp",
+      "image": "/assets/img/places/basilica-cistern.webp",
       "imageAlt": "Basilica Cistern",
       "photoCredit": {
         "label": "Diego Delso / Wikimedia Commons",
@@ -1501,7 +1501,7 @@ window.TwoContsData = {
       "tip": "Compare materials and prices before buying and leave space in your itinerary to browse.",
       "sourceUrl": "https://istanbuluseyret.ibb.istanbul/en/touristic-camera/sultanahmet",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/arasta-bazaar.webp",
+      "image": "/assets/img/places/arasta-bazaar.webp",
       "imageAlt": "PXL 20241209 161651842 Arasta Bazaar Istanbul Turkiye 06 Cat",
       "photoCredit": {
         "label": "Sourabh.biswas003 / Wikimedia Commons",
@@ -1523,7 +1523,7 @@ window.TwoContsData = {
       "tip": "Combine it with an unhurried walk through the surrounding lanes.",
       "sourceUrl": "https://istanbul.com/blog/shopping-streets/serdar-i-ekrem-street",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/serdar-ekrem-street.webp",
+      "image": "/assets/img/places/serdar-ekrem-street.webp",
       "imageAlt": "Galata Tower, Serdar-ı Ekrem Street",
       "photoCredit": {
         "label": "Iremnkync / Wikimedia Commons",
@@ -1545,7 +1545,7 @@ window.TwoContsData = {
       "tip": "Check museum admission separately from bathing reservations before booking.",
       "sourceUrl": "https://zeyrekcinilihamam.com/en/",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/zeyrek-tiled-hammam.webp",
+      "image": "/assets/img/places/zeyrek-tiled-hammam.webp",
       "imageAlt": "Zeyrek Çinili Hamam",
       "photoCredit": {
         "label": "Sadrettin / Wikimedia Commons",
@@ -1567,7 +1567,7 @@ window.TwoContsData = {
       "tip": "Artworks can change; enjoy the neighbourhood walk rather than expecting a fixed exhibition.",
       "sourceUrl": "https://goturkiye.com/istanbul/kadikoy",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/yeldegirmeni-murals.webp",
+      "image": "/assets/img/places/yeldegirmeni-murals.webp",
       "imageAlt": "Mural Inti Yeldegirmeni",
       "photoCredit": {
         "label": "Magurale / Wikimedia Commons",
@@ -1589,7 +1589,7 @@ window.TwoContsData = {
       "tip": "Individual shops keep their own hours, so allow flexibility.",
       "sourceUrl": "https://goturkiye.com/istanbul/kadikoy",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/recaizade-street.webp",
+      "image": "/assets/img/places/recaizade-street.webp",
       "imageAlt": "Yeldeğirmeni Greek School — neighbourhood view",
       "photoCredit": {
         "label": "Vano111ru / Wikimedia Commons",
@@ -1611,7 +1611,7 @@ window.TwoContsData = {
       "tip": "Pick a café from its current menu and leave time to explore nearby murals.",
       "sourceUrl": "https://goturkiye.com/istanbul/kadikoy",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/yeldegirmeni-cafes.webp",
+      "image": "/assets/img/places/yeldegirmeni-cafes.webp",
       "imageAlt": "Yeldeğirmeni Greek School — neighbourhood view",
       "photoCredit": {
         "label": "Vano111ru / Wikimedia Commons",
@@ -1633,7 +1633,7 @@ window.TwoContsData = {
       "tip": "Moda faces the Sea of Marmara, rather than the Bosphorus; choose a calm day for a longer stroll.",
       "sourceUrl": "https://goturkiye.com/istanbul/moda",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/moda-seaside-walk.webp",
+      "image": "/assets/img/places/moda-seaside-walk.webp",
       "imageAlt": "Moda Pier on the coastal walk",
       "photoCredit": {
         "label": "Kurmanbek / Wikimedia Commons",
@@ -1655,7 +1655,7 @@ window.TwoContsData = {
       "tip": "Check menus as you wander and choose somewhere that suits your pace.",
       "sourceUrl": "https://goturkiye.com/istanbul/moda",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/moda-cafe-streets.webp",
+      "image": "/assets/img/places/moda-cafe-streets.webp",
       "imageAlt": "Moda Pier — neighbourhood view",
       "photoCredit": {
         "label": "Kurmanbek / Wikimedia Commons",
@@ -1677,7 +1677,7 @@ window.TwoContsData = {
       "tip": "The shoreline view does not require a tower visit; check boat access separately if entering the tower.",
       "sourceUrl": "https://goturkiye.com/istanbul/uskudar",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/uskudar-sunset-shore.webp",
+      "image": "/assets/img/places/uskudar-sunset-shore.webp",
       "imageAlt": "Maiden’s Tower from the Üsküdar shore",
       "photoCredit": {
         "label": "Jorge Franganillo / Wikimedia Commons",
@@ -1699,7 +1699,7 @@ window.TwoContsData = {
       "tip": "This is the Üsküdar mosque, not the mosque of the same name in Edirnekapı.",
       "sourceUrl": "https://goturkiye.com/istanbul/uskudar",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/mihrimah-sultan-mosque.webp",
+      "image": "/assets/img/places/mihrimah-sultan-mosque.webp",
       "imageAlt": "Mihrimah Sultan Mosque, Üsküdar",
       "photoCredit": {
         "label": "R Prazeres / Wikimedia Commons",
@@ -1721,7 +1721,7 @@ window.TwoContsData = {
       "tip": "Distinguish takeaway produce from sit-down dining and ask prices before ordering.",
       "sourceUrl": "https://goturkiye.com/istanbul/uskudar",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/uskudar-fish-market.webp",
+      "image": "/assets/img/places/uskudar-fish-market.webp",
       "imageAlt": "Markets in Üsküdar (2024)",
       "photoCredit": {
         "label": "Premeditated / Wikimedia Commons",
@@ -1743,7 +1743,7 @@ window.TwoContsData = {
       "tip": "Keep residential entrances clear and treat the area as a living neighbourhood.",
       "sourceUrl": "https://goturkiye.com/istanbul/kuzguncuk",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/kuzguncuk-tea-streets.webp",
+      "image": "/assets/img/places/kuzguncuk-tea-streets.webp",
       "imageAlt": "Kuzguncuk",
       "photoCredit": {
         "label": "Esin Üstün from Istanbul, Turkey / Wikimedia Commons",
@@ -1765,7 +1765,7 @@ window.TwoContsData = {
       "tip": "Shop opening times vary; combine browsing with a café stop.",
       "sourceUrl": "https://goturkiye.com/istanbul/kuzguncuk",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/kuzguncuk-antiques.webp",
+      "image": "/assets/img/places/kuzguncuk-antiques.webp",
       "imageAlt": "Kuzguncuk",
       "photoCredit": {
         "label": "Esin Üstün from Istanbul, Turkey / Wikimedia Commons",
@@ -1787,7 +1787,7 @@ window.TwoContsData = {
       "tip": "Allow time for the neighbourhood as well as the palace; check ferry services separately.",
       "sourceUrl": "https://goturkiye.com/istanbul/beylerbeyi-palace",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/beylerbeyi-port.webp",
+      "image": "/assets/img/places/beylerbeyi-port.webp",
       "imageAlt": "Beylerbeyi",
       "photoCredit": {
         "label": "İhsan Deniz Kılıçoğlu / Wikimedia Commons",
@@ -1809,7 +1809,7 @@ window.TwoContsData = {
       "tip": "The park, mosque and tower are separate stops; plan transport between them.",
       "sourceUrl": "https://goturkiye.com/istanbul/camlica",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/camlica-hill-park.webp",
+      "image": "/assets/img/places/camlica-hill-park.webp",
       "imageAlt": "Büyük Çamlıca Tepesi",
       "photoCredit": {
         "label": "Artemco / Wikimedia Commons",
@@ -1831,7 +1831,7 @@ window.TwoContsData = {
       "tip": "Check current tickets and visibility before travelling; hazy weather can limit the view.",
       "sourceUrl": "https://goturkiye.com/istanbul/camlica",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/camlica-tower.webp",
+      "image": "/assets/img/places/camlica-tower.webp",
       "imageAlt": "Çamlıca Tower",
       "photoCredit": {
         "label": "Metuboy / Wikimedia Commons",
@@ -1853,7 +1853,7 @@ window.TwoContsData = {
       "tip": "Check access to individual facilities and respect prayer times and visitor dress guidance.",
       "sourceUrl": "https://goturkiye.com/istanbul/uskudar",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/grand-camlica-mosque.webp",
+      "image": "/assets/img/places/grand-camlica-mosque.webp",
       "imageAlt": "Çamlıca Mosque",
       "photoCredit": {
         "label": "Håkan Henriksson (Narking) / Wikimedia Commons",
@@ -1875,7 +1875,7 @@ window.TwoContsData = {
       "tip": "Check the venue’s current events and store information before travelling.",
       "sourceUrl": "https://watergarden.com.tr/en/stores",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/watergarden.webp",
+      "image": "/assets/img/places/watergarden.webp",
       "imageAlt": "Sunset at Watergarden",
       "photoCredit": {
         "label": "Amirbehrad Imanpour / Wikimedia Commons",
@@ -1897,7 +1897,7 @@ window.TwoContsData = {
       "tip": "Check the event programme, tickets and age restrictions; performances are scheduled rather than continuous.",
       "sourceUrl": "https://babylon.com.tr/en/faq",
       "verifiedOn": "2026-10-14",
-      "image": "assets/img/places/babylon-bomontiada.webp",
+      "image": "/assets/img/places/babylon-bomontiada.webp",
       "imageAlt": "BomontiAda Art",
       "photoCredit": {
         "label": "Jackmaldow / Wikimedia Commons",
