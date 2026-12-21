@@ -48,3 +48,6 @@ nav .quick a+a{border-top:1px solid var(--line)}
 nav:not(:has(.quick)){height:auto;min-height:60px;flex-wrap:wrap;gap:6px 12px}
 nav:not(:has(.quick)) a:not(.brand){display:flex;align-items:center;min-height:44px;font-size:14px}
 }
+
+/* Compact trademark marker on the shared wordmark; no URL or metadata changes. */
+.brand span:last-child::after{content:"™";font:700 .5em/1 system-ui,sans-serif;letter-spacing:0;vertical-align:super;margin-left:2px}
