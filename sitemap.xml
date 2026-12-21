@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://twoconts.com/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://twoconts.com/airports</loc></url>
+  <url><loc>https://twoconts.com/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://twoconts.com/airports</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twoconts.com/area-atasehir</loc></url>
   <url><loc>https://twoconts.com/area-balat</loc></url>
   <url><loc>https://twoconts.com/area-besiktas</loc></url>
@@ -34,15 +34,15 @@
   <url><loc>https://twoconts.com/transit</loc></url>
 
   <url><loc>https://twoconts.com/beyond</loc></url>
-  <url><loc>https://twoconts.com/booking</loc></url>
-  <url><loc>https://twoconts.com/before-you-fly</loc></url>
+  <url><loc>https://twoconts.com/booking</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://twoconts.com/before-you-fly</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twoconts.com/travel-tools</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://twoconts.com/travel-tips</loc></url>
 <url><loc>https://twoconts.com/food</loc></url>
 <url><loc>https://twoconts.com/seasons</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://twoconts.com/pt/seasons</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://twoconts.com/es/seasons</loc><lastmod>2026-12-20</lastmod></url>
-<url><loc>https://twoconts.com/itineraries</loc></url>
+<url><loc>https://twoconts.com/itineraries</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://twoconts.com/transport-map</loc></url>
   <url><loc>https://twoconts.com/contact</loc></url>
   <url><loc>https://twoconts.com/privacy</loc></url>
@@ -226,7 +226,7 @@
   <url><loc>https://twoconts.com/pt/places/karakoy-lokantasi</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://twoconts.com/pt/places/flower-passage</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://twoconts.com/pt/places/beylerbeyi-port</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://twoconts.com/pt/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://twoconts.com/pt/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twoconts.com/es/places/blue-mosque</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://twoconts.com/es/places/hagia-sophia</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://twoconts.com/es/places/basilica-cistern</loc><lastmod>2026-12-20</lastmod></url>
@@ -247,10 +247,13 @@
   <url><loc>https://twoconts.com/es/places/karakoy-lokantasi</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://twoconts.com/es/places/flower-passage</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://twoconts.com/es/places/beylerbeyi-port</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://twoconts.com/es/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://twoconts.com/es/</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://twoconts.com/pt/explore</loc></url>
 <url><loc>https://twoconts.com/es/explore</loc></url>
 <url><loc>https://twoconts.com/play</loc></url>
 <url><loc>https://twoconts.com/pt/play</loc></url>
 <url><loc>https://twoconts.com/es/play</loc></url>
+  <url><loc>https://twoconts.com/mobile-internet</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://twoconts.com/pt/mobile-internet</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://twoconts.com/es/mobile-internet</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
