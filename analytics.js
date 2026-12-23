@@ -5,7 +5,8 @@ window.tcMeasurement=true;
 const id='G-ZR118HGHLY',key='tc-analytics-v1',duration=180*86400000;
 const placementPath=location.pathname.replace(/^\/(pt|es)(?=\/|$)/,'')||'/';
 const socialGuide=location.hash==='#instagram'?({'/airports':'airports','/museum-pass':'pass','/transit':'transit','/travel-tools':'budget','/booking':'booking','/istanbul-europe-or-asia':'shores','/area-galata':'galata','/karakoy-lunch':'karakoy_lunch','/area-uskudar':'uskudar_walk','/area-balat':'balat_walk','/area-suleymaniye':'suleymaniye_walk','/area-kadikoy':'kadikoy_walk','/area-moda':'moda_walk','/area-kuzguncuk':'kuzguncuk_walk','/area-bebek':'bebek_walk','/itineraries':'firstday'}[location.pathname]||''):'';
-const via=(location.pathname.startsWith('/places/')&&location.hash.match(/^#ig-(airports|pass|transit|budget|booking|shores|galata|balat|kadikoy|uskudar|moda|suleymaniye|kuzguncuk|karakoy|bebek|firstday)$/))||(['/food','/istanbul-europe-or-asia'].includes(location.pathname)&&location.hash.match(/^#ig-(bebek)$/));
+const tripVia=['/airports','/itineraries'].includes(location.pathname)&&location.hash.match(/^#ig-(airports|firstday)$/);
+const via=tripVia||(location.pathname.startsWith('/places/')&&location.hash.match(/^#ig-(airports|pass|transit|budget|booking|shores|galata|balat|kadikoy|uskudar|moda|suleymaniye|kuzguncuk|karakoy|bebek|firstday)$/))||(['/food','/istanbul-europe-or-asia'].includes(location.pathname)&&location.hash.match(/^#ig-(bebek)$/));
 const post=via?via[1]:socialGuide.split('_')[0];
 const enteredWithQuery=Boolean(location.search);
 let active=false,timer,choice='';
@@ -45,6 +46,7 @@ function start(){
   for(const a of document.querySelectorAll('a[href^="/places/"]')){
    if(!a.hash&&!a.search)a.hash='ig-'+post;
   }
+  if(['airports','firstday'].includes(post))for(const a of document.querySelectorAll('a[data-trip-next]')){if(!a.hash&&!a.search&&['/airports','/itineraries'].includes(a.pathname)&&a.origin===location.origin)a.hash='ig-'+post;}
   if(post==='bebek')for(const a of document.querySelectorAll('a[href="/food"],a[href="/istanbul-europe-or-asia"]')){if(!a.hash&&!a.search)a.hash='ig-bebek';}
   for(const a of document.querySelectorAll('a[rel~="sponsored"]')){
    const url=new URL(a.href),tour=url.pathname.match(/-t(\d+)/)?.[1];
