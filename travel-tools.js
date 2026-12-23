@@ -63,9 +63,23 @@ $('apply').onclick=()=>{
 $('refresh').onclick=refresh;
 $('currency').oninput=convert;$('budget').oninput=budget;
 function fill(costs){$('roomCode').value='TRY';$('flightCode').value='EUR';fields.forEach((f,i)=>$(f).value=costs[i]??'');budget()}
-$('sample').onclick=()=>fill([2,4,3,3000,900,150,300,500,220]);
-$('clear').onclick=()=>fill([2,4,3]);
-budget();refresh();
+$('sample').onclick=()=>{if($('linkedBudget'))$('linkedBudget').hidden=true;fill([2,4,3,3000,900,150,300,500,220])};
+$('clear').onclick=()=>{if($('linkedBudget'))$('linkedBudget').hidden=true;fill([2,4,3])};
+const presets={simple:[1200,200,100],balanced:[1800,300,1000],experience:[3000,500,2000]};
+function applyLinkedBudget(){
+ const match=location.hash.match(/^#budget-(simple|balanced|experience)$/);
+ if(!match)return false;
+ const [meals,rides,visits]=presets[match[1]];
+ fill([2,4,3,null,meals,rides,visits]);
+ const label={simple:'Simple local days',balanced:'Balanced city break',experience:'More paid experiences'}[match[1]];
+ const notice=$('linkedBudget');
+ if(notice){notice.hidden=false;notice.textContent=label+' · example daily allowances loaded for 2 travellers and 4 days. Add your flight, room and one-off costs before comparing the trip total.'}
+ requestAnimationFrame(()=>$('budget').scrollIntoView({block:'start'}));
+ return true
+}
+if(!applyLinkedBudget())budget();
+window.addEventListener('hashchange',applyLinkedBudget);
+refresh();
 const synth=window.speechSynthesis;
 function voices(){
  const voice=synth?.getVoices().find(v=>/^tr([-_]|$)/i.test(v.lang));
