@@ -837,5 +837,7 @@ for(const p of window.TwoContsData.places.concat(window.extraPlaces)){
  if(p.id==='sultanahmet-three-landmarks-tour')p.context='Blue Mosque · location photo';
  if(p.id==='fener-balat-walking-tour')p.context='Balat · neighbourhood photo';
  if(Object.hasOwn(photos,p.id))Object.assign(p,photos[p.id],{imageCaption:''});
+ if(typeof p.image==='string'&&p.image.startsWith('assets/'))p.image='/'+p.image;
+ if(typeof p.photoCredit?.url==='string'&&p.photoCredit.url.startsWith('assets/'))p.photoCredit={...p.photoCredit,url:'/'+p.photoCredit.url};
 }
 })();
