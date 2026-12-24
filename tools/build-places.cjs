@@ -27,11 +27,11 @@ return {path:'places/'+p.id+'.html',content:`<!doctype html>
 <title>${e(title)}</title><meta name="description" content="${e(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:url" content="${url}"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}">
 ${photo?`<meta property="og:image" content="${e(new URL(image,'https://twoconts.com').href)}"><meta property="og:image:alt" content="${e(p.imageAlt||p.name)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${e(new URL(image,'https://twoconts.com').href)}">`:``}
-<link rel="icon" href="/assets/img/twoconts-favicon.svg"><link rel="stylesheet" href="/visitor.css"><link rel="stylesheet" href="/place.css?v=visit-plans1"><script defer src="/place.js"></script>
+<link rel="icon" href="/assets/img/twoconts-favicon.svg"><link rel="stylesheet" href="/visitor.css"><link rel="stylesheet" href="/place.css?v=visit-plans1"><script defer src="/place.js?v=trip3"></script>
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script></head>
 <body data-place="${p.id}"><nav><a class="brand" href="/">Two<span>Conts</span></a>${link('/area-'+area,where)}</nav>
 <header><div class="wrap ${photo?'visual':''}"><div><small>${side} · ${e(where)} · ${booked?'Experience':e(cat)}</small><h1>${e(p.name)}</h1><p>${e(p.description)}</p>
-<div class="controls"><button id="save">♡ Save</button><button id="share">Share</button></div><div role="status" id="notice"></div></div>
+<div class="controls"><button id="save">♡ Save</button><button id="share">Share</button></div><a id="plan-day" href="/trip#days=1&amp;must=${p.id}" style="display:inline-block;padding:12px 0;font-weight:700;text-underline-offset:4px">Plan a day here →</a><div role="status" id="notice"></div></div>
 ${photo?`<figure><img src="${e(image)}" alt="${e(p.imageAlt||p.name)}">${renderPhotoCredit(p,'en',p.context||'')}</figure>`:''}</div></header>
 <main><section class="grid"><article><small>Before you go</small><h2>${booked?'Booking details':'Plan your visit'}</h2>
 ${fact?`<p>${e(fact.text)}</p>`:''}<p>${e(p.tip)}</p>

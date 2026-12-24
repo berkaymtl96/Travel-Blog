@@ -6,10 +6,9 @@
  savedLink.href='/#saved';savedLink.textContent='View saved places →';savedLink.hidden=true;
  savedLink.style.cssText='padding:10px 0;text-underline-offset:4px';
  notice.after(savedLink);
- const plan=document.createElement('a');
- plan.textContent='Plan a day here →';
- plan.style.cssText='display:inline-block;padding:12px 0;font-weight:700;text-underline-offset:4px';
+ const plan=document.querySelector('#plan-day');
  function updatePlan(){
+   if(!plan)return;
    let settings=new URLSearchParams();
    try{const previous=new URLSearchParams(localStorage.getItem('tc-trip-v1')||'');
      for(const key of ['days','base','interest','budget','pace'])if(previous.has(key))settings.set(key,previous.get(key));
@@ -17,7 +16,7 @@
    if(!settings.has('days'))settings.set('days','1');
    settings.set('must',id);plan.href='/trip#'+settings.toString();
  }
- notice.before(plan);
+
  function paint(){
   updatePlan();
   try{const items=read(),on=items.has(id);savedLink.hidden=!items.size;save.textContent=on?'♥ Saved':'♡ Save';save.setAttribute('aria-pressed',String(on))}
