@@ -64,7 +64,7 @@ function start(){
 }
 window.tcAction=(name,value)=>{
  if(!active||choice!=='yes'||read()!=='yes'||window['ga-disable-'+id])return;
- const choices={side_select:['asia','europe'],save_place:['planner','directory','place'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
+ const choices={side_select:['asia','europe'],save_place:['planner','directory','place','trip'],trip_build:['planner'],trip_share:['planner'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
  if(!Object.hasOwn(choices,name)||!choices[name].includes(value))return;
  function emit(){window.dataLayer.push(arguments)}
  emit('event',name,{send_to:id,action_category:value,page_location:location.origin+location.pathname});
@@ -81,7 +81,7 @@ document.addEventListener('click',event=>{
  const tour=url.pathname.match(/-t(\d+)/)?.[1];
  if(!tour)return;
  function send(){window.dataLayer.push(arguments)}
- send('event','affiliate_click',{send_to:id,provider:'getyourguide',tour_id:tour,placement:placementPath.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/itineraries':'itinerary','/food':'food_guide','/explore':'directory','/':'planner'}[placementPath]||'guide'),source_post:post?'instagram_'+(post==='karakoy'?'lunch':post):'untagged',campaign_label:url.searchParams.get('cmp')||'unlabelled',page_location:location.origin+location.pathname});
+ send('event','affiliate_click',{send_to:id,provider:'getyourguide',tour_id:tour,placement:placementPath.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/trip':'trip_planner','/itineraries':'itinerary','/food':'food_guide','/explore':'directory','/':'planner'}[placementPath]||'guide'),source_post:post?'instagram_'+(post==='karakoy'?'lunch':post):'untagged',campaign_label:url.searchParams.get('cmp')||'unlabelled',page_location:location.origin+location.pathname});
 },true);
 function init(){
  const host=document.createElement('div');

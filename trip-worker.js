@@ -1,0 +1,5 @@
+const cacheName='twoconts-trip-v1',files=['/trip','/trip.js','/visitor.css','/trip.webmanifest','/tc-192.png','/tc-512.png','/assets/img/twoconts-favicon.svg'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',event=>{const url=new URL(event.request.url);if(event.request.method!=='GET'||url.origin!==self.location.origin||!files.includes(url.pathname)||url.search)return;
+event.respondWith(fetch(event.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(cacheName).then(cache=>cache.put(event.request,copy)).catch(()=>{})}return response}).catch(()=>caches.match(event.request)))})
