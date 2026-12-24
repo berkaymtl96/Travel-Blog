@@ -1,0 +1,1636 @@
+{
+  "galata-tower": {
+    "duration": "45–90 minutes, plus queues",
+    "focus": "Make the viewpoint the centrepiece of your Galata visit; compare the skyline from the streets below before deciding whether to pay for admission.",
+    "practical": "Choose a clear-weather day if the view matters most, check the exact ticket inclusions and keep some time spare for the queue.",
+    "pair": [
+      "serdar-ekrem-street",
+      "bankalar-caddesi"
+    ],
+    "pt": {
+      "duration": "45–90 minutos, mais as filas",
+      "focus": "Faça do miradouro o ponto principal da visita a Galata. Compare as vistas da cidade a partir das ruas mais abaixo antes de decidir se quer pagar a entrada.",
+      "practical": "Se a vista for a prioridade, escolha um dia de céu limpo. Confirme o que o bilhete inclui e reserve alguma margem para a fila."
+    },
+    "es": {
+      "duration": "45–90 minutos, más las colas",
+      "focus": "Haz del mirador el punto principal de tu visita a Gálata. Compara las panorámicas desde las calles de abajo antes de decidir si quieres pagar la entrada.",
+      "practical": "Si las vistas son lo más importante, elige un día despejado. Comprueba qué incluye la entrada y deja algo de tiempo para la cola."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "bankalar-caddesi": {
+    "duration": "20–40 minutes",
+    "focus": "Look for changes in stonework, the entrance details and the façades of former banks; the contrast between the buildings is the attraction.",
+    "practical": "Use the pavements and stop clear of business entrances; keep extra time for the uphill route to Galata.",
+    "pair": [
+      "camondo-stairs",
+      "salt-galata"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "istanbul-modern": {
+    "duration": "1.5–3 hours",
+    "focus": "Make this a dedicated art stop and pick a handful of exhibitions to explore properly instead of treating it as a quick waterfront photo opportunity.",
+    "practical": "Check which exhibitions are included in the ticket and what bag or photography rules apply before entering.",
+    "pair": [
+      "galataport",
+      "kilic-ali-pasa-hamami"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "kilic-ali-pasa-hamami": {
+    "duration": "Depends on treatment and booking",
+    "focus": "Use the hammam as a break from a sightseeing-heavy day; keep the hours immediately before and afterwards flexible.",
+    "practical": "Check whether towels, a locker and any additional treatments are provided in your selected package, and share relevant accessibility needs with the venue.",
+    "pair": [
+      "fransiz-gecidi",
+      "istanbul-modern"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "yildiz-palace": {
+    "duration": "2–3 hours",
+    "focus": "Focus on the contrast between the palace buildings and grounds; a leisurely visit rewards more time than a photo stop.",
+    "practical": "Check which sections are currently open and whether they require additional tickets; leave outdoor time for a comfortable pace.",
+    "pair": [
+      "yildiz-park",
+      "ihlamur-pavilions"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "pierre-loti-hill": {
+    "duration": "45–90 minutes, plus any cable-car wait",
+    "focus": "Pause to enjoy the Golden Horn panorama and choose a café break or a short look around rather than rushing to more viewpoints.",
+    "practical": "Check the cable-car service before relying on it; if walking, assess the route and gradients first.",
+    "pair": [
+      "eyup-sultan-mosque"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "moda-pier-library": {
+    "duration": "30–90 minutes",
+    "focus": "Choose a quiet reading break or terrace pause according to which areas are open; continue along the Marmara coast afterwards.",
+    "practical": "Check whether library membership, reservation or entry restrictions apply; have an outdoor fallback if the building is busy.",
+    "pair": [
+      "moda-seaside-walk",
+      "moda-cafe-streets"
+    ],
+    "pt": {
+      "duration": "30–90 minutos",
+      "focus": "Escolha uma pausa para ler ou para apreciar o terraço, consoante os espaços abertos. Depois, continue pela costa do mar de Mármara.",
+      "practical": "Confirme se é necessária inscrição na biblioteca, reserva ou se existem restrições de entrada. Tenha uma alternativa ao ar livre caso o edifício esteja cheio."
+    },
+    "es": {
+      "duration": "30–90 minutos",
+      "focus": "Haz una pausa para leer o disfrutar de la terraza, según las zonas abiertas. Después, continúa por la costa del mar de Mármara.",
+      "practical": "Comprueba si es necesario estar inscrito en la biblioteca, reservar o cumplir algún requisito de acceso. Ten preparada una alternativa al aire libre por si el edificio está lleno."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "beylerbeyi-palace": {
+    "duration": "1.5–3 hours",
+    "focus": "Explore the palace at a relaxed pace, paying attention to the contrast between the waterfront architecture and gardens where accessible.",
+    "practical": "Check whether your ticket covers the grounds and whether bags or photography are restricted; budget separately for refreshments.",
+    "pair": [
+      "beylerbeyi-port"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "sukunet-library": {
+    "duration": "Depends on reserved reading session",
+    "focus": "Choose this for uninterrupted reading or research, not a sightseeing checklist; bring the material you want to work through.",
+    "practical": "Confirm the reservation conditions, check-in procedure and whether any personal items or food are restricted.",
+    "pair": [
+      "kuzguncuk-bostan-walk",
+      "kuzguncuk-tea-streets"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "zeyrek-cistern": {
+    "duration": "20–40 minutes if access is confirmed",
+    "focus": "Make this an architecture stop in historic Zeyrek; if the interior is unavailable, enjoy the public streets rather than looking for another entrance.",
+    "practical": "Check the destination name against the precise address and verify admission independently before setting out.",
+    "pair": [
+      "zeyrek-tiled-hammam"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "caferaga-medresesi": {
+    "duration": "30–60 minutes; longer for a booked class",
+    "focus": "Take time to appreciate the courtyard and, where invited, learn about an available craft rather than simply walking through.",
+    "practical": "If you want to participate, ask whether materials, instruction language and the finished object are included in the workshop fee.",
+    "pair": [
+      "hagia-sophia",
+      "blue-mosque"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "serefiye-cistern": {
+    "duration": "45–75 minutes",
+    "focus": "Choose the underground architecture or a projection-based visit according to the current programme, and allow time to absorb the setting.",
+    "practical": "Confirm whether a timed projection requires a separate booking; check the venue’s lighting and access information if sensitive to darkness.",
+    "pair": [
+      "basilica-cistern",
+      "binbirdirek-cistern"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "ural-ataman-museum": {
+    "duration": "1–2 hours",
+    "focus": "If you enjoy motoring history, compare the vehicles and event memorabilia rather than trying to fit the visit into a hurried city-centre day.",
+    "practical": "Plan both the outward and return journey before travelling to Ferahevler; ask the venue about photography and accessibility before arrival.",
+    "pair": [
+      "emirgan-park",
+      "pardon-boulangerie"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "asiyan-museum": {
+    "duration": "Interior visit only after reopening is confirmed",
+    "focus": "For now, use the museum's history as context for a Bebek or Aşiyan shoreline outing instead of planning on seeing its rooms.",
+    "practical": "Do not set out uphill for admission while restoration restrictions apply; choose a confirmed open alternative on the waterfront.",
+    "pair": [
+      "bebek-park",
+      "bebek-pier"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "binbirdirek-cistern": {
+    "duration": "30–60 minutes if open",
+    "focus": "When visitor access is available, make the repeated columns and underground scale the focus of the visit.",
+    "practical": "Check for a public visiting session instead of assuming that an advertised venue event indicates general admission.",
+    "pair": [
+      "serefiye-cistern",
+      "basilica-cistern"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "great-palace-mosaics": {
+    "duration": "Interior visit only after reopening is confirmed",
+    "focus": "Treat this as a future museum stop; while access remains unconfirmed, spend the allotted time exploring nearby Old City landmarks.",
+    "practical": "Do not purchase a bundle on the assumption the museum is included and operating; confirm the official reopening notice first.",
+    "pair": [
+      "arasta-bazaar",
+      "blue-mosque"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "beykoz-glass-museum": {
+    "duration": "1.5–3 hours",
+    "focus": "Compare the different objects in the glass and crystal collection, then leave time for the former stables and outdoor surroundings where accessible.",
+    "practical": "Check whether grounds admission and exhibitions are covered by the same ticket, and plan the return transport before arriving.",
+    "pair": [
+      "kucuksu-pavilion",
+      "anadolu-hisari"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "muze-gazhane": {
+    "duration": "1–3 hours depending on programme",
+    "focus": "Combine an appreciation of the old industrial site with one current exhibition, performance or public activity that interests you.",
+    "practical": "Check the specific building and entry conditions of your chosen event; keep your schedule flexible around the programme.",
+    "pair": [
+      "yeldegirmeni-murals",
+      "recaizade-street"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "kucuksu-pavilion": {
+    "duration": "45–90 minutes",
+    "focus": "Focus on the pavilion's waterfront setting and architectural details; if an interior visit is unavailable, consider a public shoreline outing instead.",
+    "practical": "Check that the name and entrance on your ticket match Küçüksu Pavilion rather than a nearby recreational area.",
+    "pair": [
+      "anadolu-hisari",
+      "beykoz-glass-museum"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "aydos-castle-museum": {
+    "duration": "2–3 hours, plus travel if open",
+    "focus": "Plan a dedicated hilltop outing, allowing time to understand the fortress and exhibition rather than attempting another distant landmark the same afternoon.",
+    "practical": "Check the precise visitor entrance and authorised paths, bring water and suitable shoes, and make the return journey in daylight.",
+    "pair": [],
+    "updatedOn": "2026-12-24"
+  },
+  "dolmabahce-palace": {
+    "duration": "2–4 hours, plus queues",
+    "focus": "Choose the palace sections you most want to see and leave space to appreciate the waterfront and grounds wherever access is allowed.",
+    "practical": "Compare the official ticket and any guided package for exactly which sections, language support and queue arrangements are included.",
+    "pair": [
+      "besiktas-books",
+      "ihlamur-pavilions"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "ihlamur-pavilions": {
+    "duration": "45–90 minutes",
+    "focus": "Use the gardens and pavilions as a calm alternative to the main waterfront palace visit in Beşiktaş.",
+    "practical": "Before making the inland journey, check whether you can visit the gardens independently and whether the interiors are included.",
+    "pair": [
+      "yildiz-park",
+      "seker-ahmet-pasa"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "eyup-sultan-mosque": {
+    "duration": "30–60 minutes, longer for the surrounding quarter",
+    "focus": "Step back to appreciate the approach and the mosque complex; leave room for a peaceful walk through the surrounding area.",
+    "practical": "At busy services allow worshippers priority, avoid photographing people without consent and change the order of your day if visitor access is paused.",
+    "pair": [
+      "pierre-loti-hill"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "pera-museum": {
+    "duration": "1.5–2.5 hours",
+    "focus": "Choose at least one collection or exhibition for a slower visit, before returning to the busier streets of Beyoğlu.",
+    "practical": "Use the current exhibition listings to decide whether to aim for a short visit or a full afternoon; check photography rules at the galleries.",
+    "pair": [
+      "istiklal-avenue",
+      "kubbeli-pera"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "ortakoy-mosque": {
+    "duration": "20–40 minutes",
+    "focus": "Enjoy the distinctive relationship between the mosque, the open square and the Bosphorus waterfront from different public vantage points.",
+    "practical": "If worship or crowding limits access, keep the interior optional and avoid blocking the mosque entrance while taking photographs.",
+    "pair": [
+      "ortakoy-waterfront"
+    ],
+    "pt": {
+      "duration": "20–40 minutos",
+      "focus": "Aprecie a relação singular entre a mesquita, a praça aberta e o Bósforo a partir de diferentes pontos de observação públicos.",
+      "practical": "Se as orações ou a afluência de pessoas limitarem o acesso, deixe o interior como opção e evite bloquear a entrada ao fotografar."
+    },
+    "es": {
+      "duration": "20–40 minutos",
+      "focus": "Disfruta de la singular relación entre la mezquita, la plaza abierta y el Bósforo desde distintos puntos de observación públicos.",
+      "practical": "Si el culto o la afluencia de personas limita el acceso, deja la visita interior como algo opcional y evita bloquear la entrada al hacer fotos."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "st-stephen-church": {
+    "duration": "20–45 minutes",
+    "focus": "Spend a few moments looking carefully at the church’s exterior before deciding whether to enter; compare its details with the waterfront setting.",
+    "practical": "Ask before photographing indoors and keep voices low if a service is underway; an exterior visit can be worthwhile even if the church is closed.",
+    "pair": [
+      "fener-red-school-walk",
+      "fener-cafe-streets"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "hagia-sophia": {
+    "duration": "1–2 hours, plus queues",
+    "focus": "For an interior visit, prioritise the designated visitor route and the mosaics; otherwise spend time looking at the exterior from the historic square.",
+    "practical": "Confirm the exact gallery ticket and visitor route before paying; distinguish a gallery visit from worship access and the separate experience museum.",
+    "pair": [
+      "blue-mosque",
+      "basilica-cistern"
+    ],
+    "pt": {
+      "duration": "1–2 horas, mais as filas",
+      "focus": "Se visitar o interior, dê prioridade ao percurso destinado a visitantes e aos mosaicos. Caso contrário, aprecie o exterior a partir da praça histórica.",
+      "practical": "Confirme o bilhete específico para a galeria e o percurso de visita antes de pagar. Distinga a visita à galeria do acesso para oração e do museu de experiência, que é separado."
+    },
+    "es": {
+      "duration": "1–2 horas, más las colas",
+      "focus": "Si entras, da prioridad al recorrido para visitantes y a los mosaicos. Si no, disfruta de la arquitectura exterior desde la plaza histórica.",
+      "practical": "Confirma la entrada específica de la galería y el recorrido antes de pagar. Distingue la visita a la galería del acceso para el culto y del museo experiencial, que es independiente."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "blue-mosque": {
+    "duration": "30–60 minutes, depending on access",
+    "focus": "Allow time to appreciate the skyline and courtyard where available as well as the interior tilework if visiting conditions permit.",
+    "practical": "If worship is underway, adjust your itinerary instead of waiting at the entrance; follow posted photography guidance and keep pathways clear.",
+    "pair": [
+      "hagia-sophia",
+      "arasta-bazaar"
+    ],
+    "pt": {
+      "duration": "30–60 minutos, dependendo do acesso",
+      "focus": "Reserve tempo para apreciar a silhueta da mesquita e o pátio, quando acessível, e os azulejos do interior, se as condições de visita o permitirem.",
+      "practical": "Se estiver a decorrer uma oração, adapte o itinerário em vez de esperar à entrada. Respeite as indicações sobre fotografia e mantenha as passagens livres."
+    },
+    "es": {
+      "duration": "30–60 minutos, según el acceso",
+      "focus": "Dedica tiempo a apreciar la silueta de la mezquita y el patio, cuando sea accesible, así como los azulejos del interior si las condiciones de visita lo permiten.",
+      "practical": "Si hay una oración en curso, adapta tu itinerario en lugar de esperar en la entrada. Respeta las normas de fotografía y deja libres las zonas de paso."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "basilica-cistern": {
+    "duration": "45–75 minutes, plus queues",
+    "focus": "Take a slower walk through the underground space, paying attention to the columns and reflections rather than focusing only on photos.",
+    "practical": "Check current lighting, step and access arrangements if you have mobility or sensory requirements; compare official admission before buying a tour.",
+    "pair": [
+      "serefiye-cistern",
+      "hagia-sophia"
+    ],
+    "pt": {
+      "duration": "45–75 minutos, mais a fila",
+      "focus": "Percorra com calma o espaço subterrâneo, observando as colunas e os reflexos em vez de se concentrar apenas nas fotografias.",
+      "practical": "Se tiver necessidades de mobilidade ou sensoriais, confirme as condições de iluminação, os degraus e os acessos. Compare a entrada oficial antes de reservar uma visita guiada."
+    },
+    "es": {
+      "duration": "45–75 minutos, más la cola",
+      "focus": "Recorre con calma el espacio subterráneo, prestando atención a las columnas y los reflejos en lugar de centrarte solo en las fotos.",
+      "practical": "Si tienes necesidades de movilidad o sensoriales, consulta las condiciones de iluminación, los escalones y los accesos. Compara la entrada oficial antes de contratar una visita guiada."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "zeyrek-tiled-hammam": {
+    "duration": "1–2 hours for a museum visit; treatments vary",
+    "focus": "Choose your experience deliberately: explore the restored building and museum, or set aside a separate block of time for a bath treatment.",
+    "practical": "Ask what a museum ticket covers and confirm the arrival time and included amenities of any bathing package; never assume one grants entry to the other.",
+    "pair": [
+      "zeyrek-cistern"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "mihrimah-sultan-mosque": {
+    "duration": "20–40 minutes",
+    "focus": "Let this be a relaxed heritage stop around the ferry piers before heading inland for food or down the shore for the skyline.",
+    "practical": "Use the worship entrance only when visitor guidance permits; if access is restricted, appreciate the building from public space and continue the walk.",
+    "pair": [
+      "uskudar-fish-market",
+      "uskudar-sunset-shore"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "camlica-tower": {
+    "duration": "1–2 hours, plus any wait",
+    "focus": "Choose the tower for the elevated city panorama; save enough time to look in different directions and identify areas you have explored.",
+    "practical": "Check whether your chosen ticket includes the observation level you want; compare outdoor alternatives if visibility is poor.",
+    "pair": [
+      "camlica-hill-park",
+      "grand-camlica-mosque"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "grand-camlica-mosque": {
+    "duration": "45–90 minutes",
+    "focus": "Consider the scale of the mosque complex and the wider hilltop setting; visit additional cultural spaces only if you have confirmed access.",
+    "practical": "Check the approach and walking distances from transport and respect restricted areas or worship arrangements when moving around the complex.",
+    "pair": [
+      "camlica-hill-park",
+      "camlica-tower"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "sultanahmet-three-landmarks-tour": {
+    "duration": "Depends on the selected booking option",
+    "focus": "Choose this if you want a structured introduction to Sultanahmet's main landmarks; decide whether guided explanation or independent time is more important.",
+    "practical": "Compare the exact admission inclusions with each venue's official ticket, including the Hagia Sophia visitor gallery; do not assume \"skip the line\" removes security checks.",
+    "pair": [
+      "arasta-bazaar",
+      "sultanahmet-koftesi"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "fener-balat-walking-tour": {
+    "duration": "Depends on the selected itinerary",
+    "focus": "Use the guide's route to understand the neighbourhood architecture, history and religious sites; keep your own photo or café time separate from the tour.",
+    "practical": "Check whether stops are exterior-only, whether refreshments or transport are included, and what happens if a religious site is unavailable.",
+    "pair": [
+      "fener-cafe-streets",
+      "balat-colourful-houses"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "laleli-private-turkish-bath": {
+    "duration": "Depends on the booked treatment package",
+    "focus": "Plan the spa experience as a stand-alone relaxation stop after sightseeing, with enough space afterwards to recover and travel onwards.",
+    "practical": "Check the exact booking address and privacy arrangements; confirm any extras, change or cancellation conditions and required arrival time.",
+    "pair": [
+      "laleli-mosque",
+      "mustafa-iii-tomb"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "salt-galata": {
+    "duration": "1–2 hours",
+    "focus": "Compare the former bank building and the exhibition or reading areas available on your visit; take time to see how the old setting is used today.",
+    "practical": "Confirm public reading-room availability separately from exhibition entry; bring a flexible alternative if your chosen programme is not running.",
+    "pair": [
+      "bankalar-caddesi",
+      "camondo-stairs"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "museum-of-innocence": {
+    "duration": "1–2 hours",
+    "focus": "Look at the objects as a narrative rather than a collection of trophies; familiarity with the novel may add context but is not a requirement for enjoying the displays.",
+    "practical": "Confirm whether the current museum offers interpretation in your preferred language and check any photo or bag rules before entering.",
+    "pair": [
+      "cukurcuma-hamami",
+      "istiklal-avenue"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "topkapi-palace": {
+    "duration": "3–5 hours, plus queues",
+    "focus": "Choose a few palace sections you especially care about and allow time to pause between courtyards rather than racing through everything.",
+    "practical": "Check the ticket for the particular Harem and other sections you want; verify last admission times so optional stops are not left too late.",
+    "pair": [
+      "hagia-sophia",
+      "arasta-bazaar"
+    ],
+    "pt": {
+      "duration": "3–5 horas, mais as filas",
+      "focus": "Escolha algumas das secções do palácio que mais lhe interessam e reserve tempo para fazer pausas entre os pátios, sem tentar ver tudo à pressa.",
+      "practical": "Confirme se o bilhete inclui o harém e as outras secções que pretende visitar. Veja também as últimas horas de entrada para não deixar as paragens opcionais demasiado tarde."
+    },
+    "es": {
+      "duration": "3–5 horas, más las colas",
+      "focus": "Elige algunas de las secciones del palacio que más te interesen y deja tiempo para hacer pausas entre los patios, en lugar de intentar verlo todo deprisa.",
+      "practical": "Comprueba si la entrada incluye el harén y las demás secciones que te interesan. Consulta también las últimas horas de acceso para no dejar las paradas opcionales demasiado tarde."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "baris-manco": {
+    "duration": "45–90 minutes",
+    "focus": "Use the house visit to learn about Barış Manço's life and creative work, then take a slower walk through the neighbourhood that surrounds it.",
+    "practical": "Check current museum access and whether entry is timed; leave time to locate the correct entrance on Moda's smaller streets.",
+    "pair": [
+      "moda-seaside-walk",
+      "moda-cafe-streets"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "istanbul-toy-museum": {
+    "duration": "1.5–2.5 hours",
+    "focus": "Explore the toys as glimpses of different periods and cultures; let children or adults choose a few favourite displays to discuss.",
+    "practical": "Check how to navigate the mansion with a buggy or mobility aid and confirm whether there are any special event or group arrangements.",
+    "pair": [
+      "goztepe-60-yil",
+      "goztepe-ozgurluk"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "adile-sultan-palace": {
+    "duration": "Only with confirmed access or an event booking",
+    "focus": "Consider it an event venue rather than an ordinary drop-in museum; if no public visit is confirmed, make the Kandilli waterfront your destination instead.",
+    "practical": "Clarify where guests are permitted, whether photographs are allowed and how to reach your event entrance before leaving the pier.",
+    "pair": [
+      "kandilli-pier",
+      "kandilli-pastanesi"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "laleli-mosque": {
+    "duration": "20–40 minutes",
+    "focus": "Notice the natural light, symmetry and architecture from the permitted visitor areas; use this as a calm heritage stop in Laleli.",
+    "practical": "Bring suitable clothing and allow worshippers priority; if entrance is paused, spend time in the surrounding public streets instead.",
+    "pair": [
+      "mustafa-iii-tomb",
+      "beyazit-mosque"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "mustafa-iii-tomb": {
+    "duration": "15–30 minutes if accessible",
+    "focus": "See this royal memorial as a distinct part of the wider Laleli mosque complex, observing the exterior even if the interior is closed.",
+    "practical": "Check the exact visitor entrance and follow posted conduct guidance; keep the plan flexible if only exterior viewing is possible.",
+    "pair": [
+      "laleli-mosque",
+      "beyazit-mosque"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "beyazit-mosque": {
+    "duration": "20–45 minutes",
+    "focus": "Look at the courtyard arches and historic entrance from the permitted public areas, then continue exploring the square.",
+    "practical": "When approaching from a busy shopping street, pause away from pedestrian flow; keep interior access optional around worship times.",
+    "pair": [
+      "sahaflar-carsisi",
+      "laleli-mosque"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "cukurcuma-hamami": {
+    "duration": "Depends on the selected treatment",
+    "focus": "Make the bath a dedicated pause among the antique streets rather than a quick sightseeing stop; leave the schedule afterwards unhurried.",
+    "practical": "Confirm the exact facilities and treatments in your reservation, what amenities are supplied and the arrival window.",
+    "pair": [
+      "museum-of-innocence",
+      "istiklal-avenue"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "bebek-mosque": {
+    "duration": "15–30 minutes",
+    "focus": "Enjoy the connection between the mosque, trees and the Bosphorus from the park; include the interior only if visiting arrangements permit.",
+    "practical": "Keep photographs from the public paths and leave the entrance clear; do not interrupt worshippers on the way inside.",
+    "pair": [
+      "bebek-park",
+      "bebek-pier"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "suleymaniye-mosque": {
+    "duration": "45–90 minutes",
+    "focus": "Make time for both the architecture and the view across the Golden Horn, then explore the surrounding hillside gently.",
+    "practical": "Compare the approach from Beyazıt with the steeper climb from the waterfront; follow signs and rearrange your timing around prayers.",
+    "pair": [
+      "hurrem-sultan-tomb",
+      "beyazit-mosque"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "hurrem-sultan-tomb": {
+    "duration": "15–30 minutes if accessible",
+    "focus": "Consider the mausoleum in the context of the wider mosque complex; take time to appreciate the tilework where viewing is permitted.",
+    "practical": "Confirm the tomb is open independently before making a special trip and keep a mosque-grounds walk as a backup.",
+    "pair": [
+      "suleymaniye-mosque",
+      "beyazit-mosque"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "kanlica-iskender": {
+    "duration": "15–30 minutes",
+    "focus": "Pair the mosque with the public streets near Kanlıca's landing; take a quiet moment to appreciate the neighbourhood heritage.",
+    "practical": "Check whether visitor access is appropriate at the time you arrive and avoid photographing worshippers; enjoy the exterior if entry is paused.",
+    "pair": [
+      "kanlica-pier",
+      "kanlica-yoghurt"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "karabatak": {
+    "duration": "25–45 minutes",
+    "focus": "Take a coffee break during a small-street walk through Karaköy; make room to explore the buildings and passages rather than hurrying back to the main road.",
+    "practical": "If you plan to use the café as a longer work stop, ask about seating and power before ordering; otherwise keep it a short sightseeing break.",
+    "pair": [
+      "fransiz-gecidi",
+      "bankalar-caddesi"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "loi-bosphorus": {
+    "duration": "1–2 hours",
+    "focus": "Choose a waterside meal as the centrepiece of a Karaköy afternoon or evening, with time outside before the reservation.",
+    "practical": "Check whether the table is indoors or outdoors and whether the restaurant has a weather-dependent terrace policy before committing to a booking.",
+    "pair": [
+      "galataport",
+      "galata-bridge"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "seker-ahmet-pasa": {
+    "duration": "30–60 minutes for tea, excluding the museum",
+    "focus": "Make it an interlude during a visit to the National Palaces Painting Museum rather than a separate café journey.",
+    "practical": "Ask whether access to the tea room requires museum admission and whether it is available during the visiting period you have chosen.",
+    "pair": [
+      "besiktas-books"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "pardon-boulangerie": {
+    "duration": "20–40 minutes",
+    "focus": "Pick up bread or a pastry for a slow Bosphorus outing; consider ordering a small selection to share instead of a full breakfast.",
+    "practical": "Ask which bakes are available when you arrive. If you are carrying pastries onwards, take a bag and keep water handy for the hillside portion of the outing.",
+    "pair": [
+      "duatepe-park"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "roastory-coffee": {
+    "duration": "30–60 minutes",
+    "focus": "Use the coffeehouse as a pause on İstiklal, with time for the smaller streets rather than treating the entire avenue as a shopping checklist.",
+    "practical": "Ask which floor or seating area is open if you have luggage or limited mobility; avoid assuming the whole multi-storey space is accessible.",
+    "pair": [
+      "istiklal-avenue",
+      "pera-museum"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "sirkeci-lokantasi": {
+    "duration": "45–90 minutes",
+    "focus": "Make a sit-down meal the dividing point between Sirkeci's historic streets and a park visit; choose a lighter lunch if you have a full sightseeing afternoon.",
+    "practical": "If you have a museum slot or train to catch, leave a meal buffer and ask how long the dishes you choose will take.",
+    "pair": [
+      "gulhane-park",
+      "hafiz-sirkeci"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "olden-1772": {
+    "duration": "1.5–2 hours, or longer for a celebration",
+    "focus": "Plan an unhurried dinner rather than fitting this restaurant between timed attractions; the dining setting is part of the experience.",
+    "practical": "Ask whether your party's reservation is for a shared dining area or a private room, and whether the latter has additional conditions.",
+    "pair": [
+      "gulhane-park"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "visorante": {
+    "duration": "1.5–2 hours",
+    "focus": "Set aside a separate evening for Italian dining and the Bosphorus view, with a waterfront stroll beforehand if the weather is kind.",
+    "practical": "If seeing the view is essential, confirm where your actual table will be and ask whether weather could change the seating arrangement.",
+    "pair": [
+      "ortakoy-waterfront",
+      "ortakoy-mosque"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "the-roof": {
+    "duration": "1–2 hours, longer for an event",
+    "focus": "Decide whether you want a rooftop drink, dinner or a booked event; these can be very different ways to enjoy the venue.",
+    "practical": "Check whether an outdoor table or a specific event requires a separate booking, and keep an indoor alternative in mind if it is windy.",
+    "pair": [
+      "moc-nisantasi",
+      "crr-harbiye"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "bomonti-moda": {
+    "duration": "30–60 minutes",
+    "focus": "Break up a waterside walk with a café pause, leaving enough time for the open shore afterwards.",
+    "practical": "Check the weather and ask about sheltered seating if the wind picks up; keep your return walk in mind when choosing how long to linger.",
+    "pair": [
+      "moda-seaside-walk",
+      "moda-pier-library"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "kandilli-pastanesi": {
+    "duration": "25–45 minutes",
+    "focus": "Choose a tea and pastry break before exploring the quieter waterfront, rather than trying to fit several villages into the same short visit.",
+    "practical": "Ask which pastries are freshly available; check whether takeaway suits your timing if your next ferry departure is close.",
+    "pair": [
+      "kandilli-pier"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "flower-passage": {
+    "duration": "45–90 minutes",
+    "focus": "Walk through the dining arcade first to appreciate the setting; decide on a meal only if a restaurant fits your tastes and budget.",
+    "practical": "Before ordering, clarify whether bread, starters, drinks or service are charged separately. You can enjoy the passage without booking a full dinner.",
+    "pair": [
+      "istiklal-avenue",
+      "mandabatmaz"
+    ],
+    "pt": {
+      "duration": "45–90 minutos",
+      "focus": "Percorra primeiro a passagem para apreciar a arquitetura; escolha um restaurante apenas se combinar com seu gosto e orçamento.",
+      "practical": "Antes de pedir, esclareça se pão, entradas, bebidas ou serviço são cobrados separadamente. Você pode aproveitar a passagem sem reservar um jantar completo."
+    },
+    "es": {
+      "duration": "45–90 minutos",
+      "focus": "Recorre primero el pasaje para apreciar la arquitectura y elige un restaurante solo si se adapta a tus gustos y presupuesto.",
+      "practical": "Antes de pedir, aclara si el pan, los entrantes, las bebidas o el servicio se cobran por separado. Puedes disfrutar del pasaje sin reservar una cena completa."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "fener-cafe-streets": {
+    "duration": "30–60 minutes",
+    "focus": "Choose one pause in the café streets after exploring the historic waterfront; enjoy people-watching without rushing between shops.",
+    "practical": "Ask about outdoor seating if you prefer a street view, but leave shop entrances and narrow pavement clear when taking photos.",
+    "pair": [
+      "fener-red-school-walk",
+      "balat-colourful-houses"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "yeldegirmeni-cafes": {
+    "duration": "30–60 minutes",
+    "focus": "Use a café as a base for a street-art and independent-shop morning; pick breakfast or coffee according to the rest of your plan.",
+    "practical": "Allow extra time if you choose a cooked breakfast, and avoid locking yourself into a timed ferry immediately afterwards.",
+    "pair": [
+      "yeldegirmeni-murals",
+      "recaizade-street"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "moda-cafe-streets": {
+    "duration": "30–60 minutes",
+    "focus": "Pick a café on your route between the market side and the shore so your break is part of the walk rather than a separate detour.",
+    "practical": "If you are looking for a quieter stop, compare indoor and outdoor seating before sitting down; street conditions and crowd levels vary.",
+    "pair": [
+      "moda-pier-library",
+      "moda-seaside-walk"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "uskudar-fish-market": {
+    "duration": "20–45 minutes",
+    "focus": "Explore the everyday food shopping atmosphere and decide whether to browse produce or eat elsewhere in the area.",
+    "practical": "Ask whether an item is priced per piece, portion or kilogram, and whether any prepared food is intended for takeaway; don't assume stalls offer tables.",
+    "pair": [
+      "uncular-gastronomi-sokagi",
+      "mihrimah-sultan-mosque"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "kuzguncuk-tea-streets": {
+    "duration": "30–60 minutes",
+    "focus": "Choose a tea room after looking at the neighbourhood houses and garden streets; leave time for a slower visit rather than collecting photo stops.",
+    "practical": "For a street-side table, check that it is part of the café seating and keep doorways and footpaths clear of bags.",
+    "pair": [
+      "kuzguncuk-bostan-walk",
+      "kuzguncuk-antiques"
+    ],
+    "pt": {
+      "duration": "30–60 minutos",
+      "focus": "Escolha uma casa de chá depois de explorar as casas históricas e as ruas próximas ao jardim; reserve tempo para uma visita tranquila em vez de colecionar fotos.",
+      "practical": "Se quiser uma mesa na rua, confirme que ela faz parte da área do café e mantenha portas e calçadas livres de bolsas e mochilas."
+    },
+    "es": {
+      "duration": "30–60 minutos",
+      "focus": "Elige una casa de té tras explorar las casas históricas y las calles cercanas al jardín; deja tiempo para una visita tranquila en lugar de acumular fotos.",
+      "practical": "Si quieres una mesa en la calle, comprueba que forma parte de la terraza del café y no bloquees puertas ni aceras con bolsos o mochilas."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "babylon-bomontiada": {
+    "duration": "Depends on the scheduled event",
+    "focus": "Plan the outing around a particular concert or performance and leave some time for the surrounding venue complex.",
+    "practical": "Check whether the ticket is seated or standing, and look at the venue's entry and late-admission instructions before arriving.",
+    "pair": [
+      "moc-nisantasi"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "sultanahmet-sand-coffee-workshop": {
+    "duration": "Depends on your booking",
+    "focus": "Choose this as a hands-on coffee-making experience rather than expecting an ordinary café visit; follow the instructor's steps when handling hot equipment.",
+    "practical": "Check the booking for duration, language, materials and what is included. Leave enough time between the confirmed workshop and a timed museum ticket.",
+    "pair": [
+      "caferaga-medresesi",
+      "arasta-bazaar"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "two-continents-food": {
+    "duration": "Depends on your booking",
+    "focus": "Use the guided outing to sample different food neighbourhoods and the journey between continents; treat the route and food stops as dependent on the operator.",
+    "practical": "Check the tour's finish location, whether ferry fares or tastings are included, and discuss dietary needs with the operator before confirming.",
+    "pair": [
+      "karakoy-gulluoglu",
+      "ciya-sofrasi"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "karakoy-gulluoglu": {
+    "duration": "20–40 minutes",
+    "focus": "Choose a small selection of baklava to compare pistachio and walnut fillings, or take some away for later.",
+    "practical": "Ask for the price of your intended portion or takeaway weight before the order is packed; check ingredients if avoiding particular nuts.",
+    "pair": [
+      "karakoy-lokantasi",
+      "fransiz-gecidi"
+    ],
+    "pt": {
+      "duration": "20–40 minutos",
+      "focus": "Escolha uma pequena seleção de baklava para comparar os recheios de pistache e de nozes, ou leve alguns doces para depois.",
+      "practical": "Pergunte o preço da porção ou do peso que pretende levar antes de embalar o pedido; confirme os ingredientes se precisar evitar determinadas oleaginosas."
+    },
+    "es": {
+      "duration": "20–40 minutos",
+      "focus": "Elige una pequeña selección de baklava para comparar los rellenos de pistacho y nuez, o llévate algunos dulces para después.",
+      "practical": "Pregunta el precio de la ración o del peso que quieres llevar antes de que preparen el pedido; comprueba los ingredientes si necesitas evitar ciertos frutos secos."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "nardis-jazz": {
+    "duration": "Depends on the scheduled performance",
+    "focus": "Make the concert the centre of your Galata evening and take a short walk through the surrounding lanes before doors open.",
+    "practical": "Confirm whether your reservation covers a particular set or seat, and check the venue's late-arrival guidance before arranging dinner.",
+    "pair": [
+      "serdar-ekrem-street",
+      "old-java-galata"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "agora-balat": {
+    "duration": "1–2 hours",
+    "focus": "Choose a relaxed meyhane meal after exploring the Fener and Balat streets; sharing a few meze lets a group try several flavours.",
+    "practical": "Ask which meze are priced individually and how portions work for sharing; reserve a later arrival if your daytime walking route includes several stops.",
+    "pair": [
+      "balat-colourful-houses",
+      "st-stephen-church"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "crr-harbiye": {
+    "duration": "Depends on the scheduled concert",
+    "focus": "Use the hall's performance schedule to choose an evening of music rather than turning up for a generic sightseeing visit.",
+    "practical": "Check the performance duration, interval and seating information if available, then plan your route home around the expected end time.",
+    "pair": [
+      "moc-nisantasi"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "ciya-sofrasi": {
+    "duration": "45–90 minutes",
+    "focus": "Browse the regional Anatolian dishes and consider sharing a few different choices to explore more of the menu.",
+    "practical": "Ask what is available that day and whether dishes contain meat, dairy or nuts if that changes your choice; similar-looking dishes can use different ingredients.",
+    "pair": [
+      "baylan-kadikoy",
+      "fazil-bey"
+    ],
+    "pt": {
+      "duration": "45–90 minutos",
+      "focus": "Explore os pratos regionais da Anatólia e considere dividir algumas opções para experimentar mais do cardápio.",
+      "practical": "Pergunte o que está disponível no dia e se os pratos contêm carne, laticínios ou nozes, caso isso influencie sua escolha; pratos parecidos podem levar ingredientes diferentes."
+    },
+    "es": {
+      "duration": "45–90 minutos",
+      "focus": "Explora los platos regionales de Anatolia y considera compartir varias opciones para probar más del menú.",
+      "practical": "Pregunta qué platos están disponibles ese día y si contienen carne, lácteos o frutos secos, si eso influye en tu elección; platos de aspecto parecido pueden llevar ingredientes diferentes."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "karga-kadikoy": {
+    "duration": "1–2 hours, or longer for a scheduled event",
+    "focus": "Use Kadife Street as an evening destination rather than squeezing it in after a long Asian-side sightseeing loop.",
+    "practical": "Ask whether the event or seating you want is on a particular floor, especially if stairs or late arrival are a concern.",
+    "pair": [
+      "ciya-sofrasi",
+      "baylan-kadikoy"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "ismet-baba": {
+    "duration": "1–2 hours",
+    "focus": "Plan a fish and meze meal at the waterfront as a separate break from the residential streets and garden walks.",
+    "practical": "If ordering several shared plates, confirm portion sizes and any extras before finalising the order; request the itemised total if unsure.",
+    "pair": [
+      "kuzguncuk-bostan-walk",
+      "kuzguncuk-tea-streets"
+    ],
+    "pt": {
+      "duration": "1–2 horas",
+      "focus": "Planeje uma refeição de peixe e meze à beira-mar, separada do passeio pelas ruas residenciais e pelos jardins.",
+      "practical": "Se pedir vários pratos para dividir, confirme o tamanho das porções e os extras antes de concluir o pedido; peça o total discriminado se tiver dúvidas."
+    },
+    "es": {
+      "duration": "1–2 horas",
+      "focus": "Reserva tiempo para una comida de pescado y meze junto al agua, como pausa independiente del paseo por las calles residenciales y los jardines.",
+      "practical": "Si pides varios platos para compartir, confirma el tamaño de las raciones y los extras antes de cerrar el pedido; solicita el total desglosado si tienes dudas."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "cengelkoy-cinaralti": {
+    "duration": "30–60 minutes",
+    "focus": "Settle into a Bosphorus tea break beneath the plane tree; the changing boat and shoreline views can make this a slow stop.",
+    "practical": "Ask about the tea garden's current food and outside-food rules before bringing snacks, and keep a little time to reach the pier for your return.",
+    "pair": [
+      "cengelkoy-pier"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "arnavutkoy-balikcisi": {
+    "duration": "1–2 hours",
+    "focus": "Combine a fish and meze meal with a walk past Arnavutköy's wooden waterfront houses, without rushing the meal.",
+    "practical": "Ask what the quoted fish price includes, whether sides are separate, and whether your preferred table is indoors or by the water.",
+    "pair": [
+      "arnavutkoy-houses",
+      "arnavutkoy-pier"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "kanlica-yoghurt": {
+    "duration": "15–30 minutes",
+    "focus": "Try a small portion of the local yoghurt near the pier; you can choose a second serving rather than ordering more than you need.",
+    "practical": "Ask whether toppings or additions are included before ordering; confirm the dairy ingredients if you have an intolerance or allergy.",
+    "pair": [
+      "kanlica-pier",
+      "kanlica-iskender"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "uncular-gastronomi-sokagi": {
+    "duration": "45–90 minutes",
+    "focus": "Walk along the food street before choosing a sit-down meal or a series of smaller bites; compare the options rather than choosing the first sign.",
+    "practical": "If visiting with a group, agree whether you want a whole meal or separate snacks so everyone can choose a place with suitable seating and menus.",
+    "pair": [
+      "uskudar-fish-market",
+      "kanaat-uskudar"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "pandeli": {
+    "duration": "45–90 minutes",
+    "focus": "Make the tiled dining room a lunch stop in a Spice Bazaar visit, leaving market browsing for afterwards if time allows.",
+    "practical": "The dining room is above street level; ask about step-free access if stairs are an issue, and allow time to find the entrance before any reservation.",
+    "pair": [
+      "spice-bazaar"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "karakoy-lokantasi": {
+    "duration": "45–90 minutes",
+    "focus": "Choose home-style dishes for a lunch break or a longer meze meal, according to the service you plan to attend.",
+    "practical": "If there are several dishes you want to try, ask about the available portion options and whether sharing is practical at that service.",
+    "pair": [
+      "fransiz-gecidi",
+      "karakoy-gulluoglu"
+    ],
+    "pt": {
+      "duration": "45–90 minutos",
+      "focus": "Escolha pratos caseiros para o almoço ou uma refeição mais longa de meze, de acordo com o horário em que pretende visitar o restaurante.",
+      "practical": "Se quiser experimentar vários pratos, pergunte quais tamanhos de porção estão disponíveis e se é possível dividir os pratos nesse serviço."
+    },
+    "es": {
+      "duration": "45–90 minutos",
+      "focus": "Elige platos caseros para el almuerzo o una comida más larga de meze, según el servicio al que quieras acudir.",
+      "practical": "Si quieres probar varios platos, pregunta por los tamaños de las raciones y si es posible compartirlos en ese servicio."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "sultanahmet-koftesi": {
+    "duration": "30–60 minutes",
+    "focus": "Use grilled meatballs and piyaz as a planned lunch break between the nearby historic sights rather than eating on the move.",
+    "practical": "Ask what accompanies the meatballs and whether bread, salad or other sides are charged separately; leave room for queues at the next attraction.",
+    "pair": [
+      "blue-mosque",
+      "arasta-bazaar"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "hafiz-sirkeci": {
+    "duration": "20–40 minutes",
+    "focus": "Pick a milk pudding or baklava for a sweet stop after wandering Sirkeci, with the option to take sweets away for later.",
+    "practical": "If choosing a box to travel with, ask which sweets need refrigeration and how they should be stored; confirm ingredients if allergies matter.",
+    "pair": [
+      "gulhane-park",
+      "sirkeci-lokantasi"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "mikla-pera": {
+    "duration": "1.5–2.5 hours",
+    "focus": "Make contemporary Anatolian dining a dedicated occasion, with a separate Pera walk earlier in the day rather than hurrying between bookings.",
+    "practical": "Check whether a reservation requires a specific menu or deposit, and confirm any dietary requests with the restaurant beforehand.",
+    "pair": [
+      "pera-museum",
+      "kubbeli-pera"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "360-istanbul": {
+    "duration": "1–2 hours for dining; event time varies",
+    "focus": "Decide whether your priority is a rooftop meal, drinks or a club evening before selecting a booking.",
+    "practical": "Check what a restaurant booking entitles you to after dinner; events may have separate entry or seating conditions. Ask specifically if rooftop access is important.",
+    "pair": [
+      "istiklal-avenue",
+      "flower-passage"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "bova-jazz": {
+    "duration": "Depends on the scheduled performance",
+    "focus": "Choose an evening focused on the live jazz programme, with an earlier food stop around İstiklal rather than relying on time between sets.",
+    "practical": "Ask whether reservations are needed, whether a set has a fixed start, and if seating is guaranteed before building the rest of your evening around it.",
+    "pair": [
+      "istiklal-avenue",
+      "flower-passage"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "kubbeli-pera": {
+    "duration": "45–90 minutes",
+    "focus": "Make a deliberate pause for tea inside Pera Palace during a Pera art-and-architecture day.",
+    "practical": "Confirm whether the service is a full afternoon tea menu or a drinks-and-snacks visit for your chosen date, especially if you are booking for a group.",
+    "pair": [
+      "pera-museum",
+      "mikla-pera"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "mandabatmaz": {
+    "duration": "15–30 minutes",
+    "focus": "Make Turkish coffee a short ritual during an İstiklal walk: choose your sweetness, sip slowly and let the grounds settle.",
+    "practical": "Ask for water with your coffee if you prefer; avoid stirring the grounds back into the drink after it has settled.",
+    "pair": [
+      "flower-passage",
+      "istiklal-avenue"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "zorlu-psm": {
+    "duration": "Depends on the scheduled performance",
+    "focus": "Choose a concert, theatre show or other performance as its own evening plan rather than treating Zorlu Center as a quick add-on to a shoreline walk.",
+    "practical": "Check whether the performance has late-entry restrictions and leave time for the separate journey from the Beşiktaş waterfront or your earlier destination.",
+    "pair": [
+      "ihlamur-pavilions"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "moc-nisantasi": {
+    "duration": "25–45 minutes",
+    "focus": "Choose a speciality coffee break in Teşvikiye between the district's shopping streets or before a scheduled concert in Harbiye.",
+    "practical": "Ask about the available brews and preparation time if you are going to an event afterwards; don't leave your transfer until the last minute.",
+    "pair": [
+      "crr-harbiye"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "baylan-kadikoy": {
+    "duration": "30–60 minutes",
+    "focus": "Make Kup Griye a planned dessert stop or choose another patisserie item if you prefer a lighter visit.",
+    "practical": "Ask about dessert ingredients and portion size if you plan to share or have dietary restrictions; allow enough time for a relaxed table service.",
+    "pair": [
+      "ciya-sofrasi",
+      "fazil-bey"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "fazil-bey": {
+    "duration": "15–30 minutes",
+    "focus": "Pause for Turkish coffee between market browsing and a dessert or street-art outing; try the local serving style at a leisurely pace.",
+    "practical": "Choose the sweetness while ordering: sade for no sugar, orta for medium sweetness, or şekerli for sweet. The sugar is mixed in during preparation.",
+    "pair": [
+      "baylan-kadikoy",
+      "ciya-sofrasi"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "basta-kadikoy": {
+    "duration": "30–45 minutes",
+    "focus": "Choose a dürüm wrap for a casual meal before exploring market lanes; keep this stop simple if you plan a dessert break later.",
+    "practical": "Ask about the available sauces, fillings and spice level before ordering, as the best choice depends on taste and dietary needs.",
+    "pair": [
+      "baylan-kadikoy",
+      "fazil-bey"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "viktor-levi": {
+    "duration": "1–2 hours",
+    "focus": "Plan a relaxed food-and-drink stop on the Moda side rather than a brief detour from the shoreline; it can work as a longer evening meal.",
+    "practical": "If you want to sit outside, ask whether garden seating is available for your time and whether your table can move under cover if the weather turns.",
+    "pair": [
+      "moda-cafe-streets",
+      "moda-seaside-walk"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "kanaat-uskudar": {
+    "duration": "30–60 minutes",
+    "focus": "Browse the traditional lokanta dishes and pick a stew or vegetable dish with a side, leaving desserts optional if you have more stops planned.",
+    "practical": "Ask whether a vegetable dish contains meat stock or animal fat if that matters to your diet, rather than assuming it is vegetarian from its appearance.",
+    "pair": [
+      "uncular-gastronomi-sokagi",
+      "uskudar-sunset-shore"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "old-java-galata": {
+    "duration": "25–45 minutes",
+    "focus": "Use the café as a brief rest between Galata's sloping streets, taking time to appreciate the surrounding architecture afterwards.",
+    "practical": "If you are tired after climbing the area, ask about available seating before ordering takeaway; save extra time for the downhill walk back.",
+    "pair": [
+      "serdar-ekrem-street",
+      "nardis-jazz"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "karakoy-after-rain": {
+    "duration": "30–60 minutes",
+    "focus": "Make the changing street textures the attraction: look for reflections on the paving, workshop façades and shop windows between coffee stops. This is a neighbourhood walk, not a single venue.",
+    "practical": "Wait until the heaviest rain has passed. Use shoes with good grip, and take a café break instead of climbing a steep wet lane if conditions are slippery.",
+    "pair": [
+      "karabatak",
+      "camondo-stairs"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "galata-bridge": {
+    "duration": "20–40 minutes",
+    "focus": "Cross the Golden Horn on foot from Karaköy to Eminönü; turn towards the shore at either end for a different perspective of the city rather than stopping only mid-bridge.",
+    "practical": "Choose the side of the bridge that suits your onward route, and allow time for the road crossings at each end. Wind can make a long pause less comfortable.",
+    "pair": [
+      "bankalar-caddesi",
+      "spice-bazaar"
+    ],
+    "pt": {
+      "duration": "20–40 minutos",
+      "focus": "Atravesse o Corno de Ouro a pé, de Karaköy a Eminönü; em vez de parar só a meio da ponte, aproxime-se da margem em cada extremo para ver a cidade de outra perspetiva.",
+      "practical": "Escolha o lado da ponte que mais convém ao seu próximo destino e reserve tempo para atravessar as ruas nas duas extremidades. Com vento, uma pausa longa pode ser menos agradável."
+    },
+    "es": {
+      "duration": "20–40 minutos",
+      "focus": "Cruza el Cuerno de Oro a pie desde Karaköy hasta Eminönü; en lugar de detenerte solo en el centro del puente, acércate a la orilla en ambos extremos para contemplar la ciudad desde otra perspectiva.",
+      "practical": "Elige el lado del puente que más te convenga según tu siguiente destino y deja tiempo para cruzar las calles en ambos extremos. Con viento, una pausa larga puede resultar menos agradable."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "camondo-stairs": {
+    "duration": "10–20 minutes",
+    "focus": "Look at the curved stair flights from street level, then continue along Bankalar Caddesi to compare the staircase with the façades of the old banking district.",
+    "practical": "Treat the stairs as optional if carrying luggage or travelling with someone who finds steps difficult; the street-level view is still worth seeing.",
+    "pair": [
+      "bankalar-caddesi",
+      "salt-galata"
+    ],
+    "pt": {
+      "duration": "10–20 minutos",
+      "focus": "Observe os lanços curvos das escadas a partir da rua e continue pela Bankalar Caddesi para comparar a escadaria com as fachadas do antigo bairro bancário.",
+      "practical": "Se levar bagagem ou viajar com alguém que tenha dificuldade em subir degraus, a subida é opcional: a vista a partir da rua continua a valer a pena."
+    },
+    "es": {
+      "duration": "10–20 minutos",
+      "focus": "Observa los tramos curvos de las escaleras desde la calle y continúa por Bankalar Caddesi para comparar la escalinata con las fachadas del antiguo distrito bancario.",
+      "practical": "Si llevas equipaje o viajas con alguien a quien le cuesta subir escalones, la subida es opcional: merece la pena contemplarlas desde la calle."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "fransiz-gecidi": {
+    "duration": "10–30 minutes",
+    "focus": "Use the passage as a small architectural detail on a Karaköy walk. Take a moment to notice the entrance and the change from the surrounding streets.",
+    "practical": "Save the passage itself rather than a nearby café as your map pin, and keep a second stop in mind if individual businesses are closed.",
+    "pair": [
+      "karabatak",
+      "karakoy-gulluoglu"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "yeralti-camii": {
+    "duration": "15–30 minutes if visitor access is permitted",
+    "focus": "Look for the understated entrance and, when visitors are welcome, experience the contrast between the busy streets above and the quieter mosque below.",
+    "practical": "Plan a flexible visit between other stops in Karaköy's lanes; if a service is underway or access is restricted, continue your walk instead.",
+    "pair": [
+      "fransiz-gecidi",
+      "galata-bridge"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "galataport": {
+    "duration": "1–2 hours, longer for a museum or meal",
+    "focus": "Separate your visit into waterfront time and a specific indoor stop. If shopping is not your priority, leave more time for the cultural venues and views across the water.",
+    "practical": "Save the entrance of the museum or store you intend to visit, rather than only the Galataport pin; waterfront access and individual venue tickets are different things.",
+    "pair": [
+      "istanbul-modern",
+      "karakoy-lokantasi"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "belgrad-forest": {
+    "duration": "Half a day including the journey",
+    "focus": "Choose a woodland route that suits your walking pace; a quieter walk through the trees or towards a waterwork is more useful than trying to cover the whole forest.",
+    "practical": "Save your return route and the entrance you use. Check daylight length and current trail conditions and avoid planning a late return after a long, unfamiliar walk.",
+    "pair": [
+      "ataturk-arboretum"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "duatepe-park": {
+    "duration": "20–45 minutes",
+    "focus": "Use the elevated park as a contrast to the shoreline: pause to appreciate the Bosphorus from above before heading back to the coast.",
+    "practical": "Check the walking gradient from your arrival point before setting off; a short distance on the map need not mean a comfortable uphill walk.",
+    "pair": [
+      "emirgan-park"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "anadolu-hisari": {
+    "duration": "30–60 minutes",
+    "focus": "Make the fortress's surroundings the focus, then choose a pause by the water. The neighbourhood streets can still be worthwhile if the historic structure itself cannot be entered.",
+    "practical": "Do not build the itinerary around interior access unless you have checked it. Confirm the next destination and keep enough time for your onward transport.",
+    "pair": [
+      "kucuksu-pavilion"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "ataturk-arboretum": {
+    "duration": "1–2 hours, excluding travel",
+    "focus": "Pick a gentle route between the tree collections and ponds, leaving time to look at the labels rather than just stopping for photographs.",
+    "practical": "Check current restrictions on photography, bringing food and other activities before packing. Plan lunch separately if the visitor rules do not allow it.",
+    "pair": [
+      "belgrad-forest"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "fener-red-school-walk": {
+    "duration": "30–60 minutes",
+    "focus": "Use the red-brick school as an architectural landmark on a public-street walk, then continue towards other historic streets in Fener and Balat.",
+    "practical": "Choose a turnaround point before the steepest climb if mobility is limited. Do not follow visitors or students through an entrance or assume a visible gate leads to a public attraction.",
+    "pair": [
+      "balat-colourful-houses",
+      "st-stephen-church"
+    ],
+    "pt": {
+      "duration": "30–60 minutos",
+      "focus": "Use a escola de tijolo vermelho como referência arquitetónica num passeio pelas ruas públicas e continue por outras ruas históricas de Fener e Balat.",
+      "practical": "Se tiver mobilidade reduzida, escolha um ponto de retorno antes da subida mais íngreme. Não siga visitantes ou alunos através das entradas nem presuma que um portão visível dá acesso a uma atração pública."
+    },
+    "es": {
+      "duration": "30–60 minutos",
+      "focus": "Utiliza la escuela de ladrillo rojo como referencia arquitectónica durante un paseo por las calles públicas y continúa por otras calles históricas de Fener y Balat.",
+      "practical": "Si tienes movilidad reducida, elige un punto para dar la vuelta antes de la pendiente más pronunciada. No sigas a visitantes ni alumnos por las entradas ni des por hecho que una puerta visible da acceso a un lugar abierto al público."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "garipce-village": {
+    "duration": "Half a day including travel",
+    "focus": "Set aside a separate northern-shore outing for the village's coastal setting, a short walk and a meal if you find somewhere suitable.",
+    "practical": "Look at the journey back before committing to a long lunch. If your return options are limited, keep enough time to reach your departure stop.",
+    "pair": [
+      "emirgan-park"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "hidiv-pavilion": {
+    "duration": "1–2 hours, excluding transport",
+    "focus": "Take your time in the grove and appreciate the pavilion in its wooded setting; seeing its exterior can make the outing worthwhile even without an indoor visit.",
+    "practical": "Check which areas are accessible to visitors on your date, especially if a private event is taking place. Plan the final walk to the grove rather than relying on a shoreline pin.",
+    "pair": [
+      "beykoz-glass-museum"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "otagtepe-fatih-grove": {
+    "duration": "30–60 minutes",
+    "focus": "Make this a dedicated Bosphorus viewpoint stop, not part of a presumed continuous shoreline walk. Choose a clear day for the view.",
+    "practical": "Compare the uphill route with an onward bus or taxi option before departing. If planning photographs, keep a fallback for haze or poor weather.",
+    "pair": [
+      "anadolu-hisari"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "nezahat-gokyigit-garden": {
+    "duration": "1–2 hours",
+    "focus": "Treat the garden as a plant-conservation visit. Choose a small group of paths and set aside time to read the displays where present.",
+    "practical": "Save the arrival entrance and a return route before starting your walk; the distances between entrances and paths may make retracing your steps preferable.",
+    "pair": [
+      "watergarden"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "mihrabat-grove": {
+    "duration": "1–2 hours",
+    "focus": "Choose whether you want a woodland walk, a meal or both before heading up from Kanlıca. The elevated location is the point of the outing.",
+    "practical": "Compare the walking gradient and onward transport option before leaving the pier. If dining is important, confirm table availability separately from park access.",
+    "pair": [
+      "kanlica-yoghurt",
+      "kanlica-pier"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "kuzguncuk-bostan-walk": {
+    "duration": "30–60 minutes",
+    "focus": "Use the community garden as a small pause within a residential walk, then follow the side streets back towards İcadiye Caddesi.",
+    "practical": "If part of the garden is closed or in active use, enjoy the view from the street instead. It is not a guaranteed picnic or play area.",
+    "pair": [
+      "kuzguncuk-tea-streets",
+      "kuzguncuk-antiques"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "anadolu-kavagi-akbaba": {
+    "duration": "Half a day or longer for a single village",
+    "focus": "Choose Anadolu Kavağı for the fishing-village waterfront, or make Akbaba a separate inland outing. Do not try to cover both just because they share this listing.",
+    "practical": "Confirm the last useful connection back from the place you choose, and leave the other destination for a different day if the journey is too long.",
+    "pair": [
+      "beykoz-glass-museum"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "emirgan-park": {
+    "duration": "1–2 hours",
+    "focus": "Build a short loop around the paths, pond and pavilion exteriors, adjusting the pace to the season instead of assuming a particular flower display.",
+    "practical": "If you are visiting during a popular flower season, keep your arrival and return flexible and allow extra time for the journey.",
+    "pair": [
+      "duatepe-park"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "istiklal-avenue": {
+    "duration": "1–2 hours, longer for shopping",
+    "focus": "Choose two or three purposeful detours between Tünel and Taksim rather than walking the whole avenue without stopping. Look for passages and architecture as well as shopfronts.",
+    "practical": "Agree on a fixed meeting point if travelling with others. Leave space on the pavement and move away from crowds before consulting your map.",
+    "pair": [
+      "flower-passage",
+      "pera-museum"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "gulhane-park": {
+    "duration": "30–60 minutes",
+    "focus": "Make the park a quiet buffer between Old City visits. Enjoy the tree-lined garden at an easy pace rather than treating it only as a shortcut.",
+    "practical": "If you have a timed museum visit or a train to catch, work back from that commitment and choose a turnaround point accordingly.",
+    "pair": [
+      "hafiz-sirkeci",
+      "sirkeci-lokantasi"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "ortakoy-waterfront": {
+    "duration": "30–60 minutes",
+    "focus": "Pause by the water to watch the Bosphorus traffic, then choose a different view of the square and mosque as you continue around the shore.",
+    "practical": "Keep your arrival time flexible if visiting around a busy meal period. In wet or windy weather, shorten the shore visit and choose an indoor stop.",
+    "pair": [
+      "ortakoy-mosque",
+      "visorante"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "balat-colourful-houses": {
+    "duration": "20–40 minutes",
+    "focus": "Look beyond the familiar row of painted houses on Merdivenli Yokuş: take in the street's slope, timber details and surrounding lanes on a respectful walk.",
+    "practical": "Pick one or two public viewpoints and move on if a narrow street is congested. Consider looking from the lower streets if the incline is unsuitable.",
+    "pair": [
+      "fener-red-school-walk",
+      "fener-cafe-streets"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "arasta-bazaar": {
+    "duration": "30–60 minutes",
+    "focus": "Make this your slower shopping stop around Sultanahmet. Take a first lap to see what interests you, then return to the stalls you actually want to browse.",
+    "practical": "Before purchasing something fragile or bulky, confirm packaging and whether you can carry it comfortably for the remainder of your sightseeing.",
+    "pair": [
+      "blue-mosque",
+      "sultanahmet-koftesi"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "serdar-ekrem-street": {
+    "duration": "30–60 minutes",
+    "focus": "Look for the mix of old façades and small contemporary shops. A short design-and-coffee walk makes this a rewarding detour from the more crowded streets around Galata.",
+    "practical": "Check the gradients by your onward destination before taking a downhill route. If a particular shop matters, confirm its hours first.",
+    "pair": [
+      "old-java-galata",
+      "nardis-jazz"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "yeldegirmeni-murals": {
+    "duration": "45–90 minutes",
+    "focus": "Follow a small loop around the streets named in the guide, looking upwards as well as at street level. Allow the artworks you actually encounter to shape the walk.",
+    "practical": "Save a meeting point if exploring with friends, and avoid stepping into the road or private entrances to get a wider photograph.",
+    "pair": [
+      "recaizade-street",
+      "yeldegirmeni-cafes"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "recaizade-street": {
+    "duration": "30–60 minutes",
+    "focus": "Browse clothing and collectables as part of a Yeldeğirmeni walk. Look at the projecting-window houses between stops rather than treating it as a purely retail destination.",
+    "practical": "For second-hand items, inspect condition and ask about returns before paying. Set aside time for browsing without assuming any one shop will have a specific item.",
+    "pair": [
+      "yeldegirmeni-murals",
+      "yeldegirmeni-cafes"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "moda-seaside-walk": {
+    "duration": "45–90 minutes",
+    "focus": "Build the route around an easy stretch of shore near Moda Pier and the Sea of Marmara. Keep the water on your left if continuing along the coast towards Kadıköy.",
+    "practical": "In strong wind or rain, shorten the route and choose a café in Moda instead of committing to a long exposed walk.",
+    "pair": [
+      "moda-pier-library",
+      "moda-cafe-streets"
+    ],
+    "pt": {
+      "duration": "45–90 minutos",
+      "focus": "Planeie um percurso tranquilo junto ao cais de Moda e ao mar de Mármara. Se continuar pela costa em direção a Kadıköy, mantenha o mar à sua esquerda.",
+      "practical": "Se houver vento forte ou chuva, encurte o trajeto e escolha um café em Moda em vez de se comprometer com um longo passeio exposto ao tempo."
+    },
+    "es": {
+      "duration": "45–90 minutos",
+      "focus": "Organiza un recorrido tranquilo cerca del muelle de Moda y del mar de Mármara. Si continúas por la costa hacia Kadıköy, mantén el mar a tu izquierda.",
+      "practical": "Si hay viento fuerte o lluvia, acorta el recorrido y elige una cafetería en Moda en vez de emprender un largo paseo a la intemperie."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "uskudar-sunset-shore": {
+    "duration": "45–90 minutes",
+    "focus": "Start towards the piers and make your way towards Salacak, stopping at different angles towards Maiden's Tower so you can enjoy the shoreline even if the sky is cloudy.",
+    "practical": "Arrive before sunset and plan how to return afterwards. If you have limited daylight, prioritise the shore instead of fitting in an additional attraction.",
+    "pair": [
+      "maidens-tower",
+      "mihrimah-sultan-mosque"
+    ],
+    "pt": {
+      "duration": "45–90 minutos",
+      "focus": "Comece perto dos cais e siga em direção a Salacak, fazendo pausas para observar a Torre da Donzela de diferentes ângulos. O passeio à beira-mar vale a pena mesmo que o céu esteja nublado.",
+      "practical": "Chegue antes do pôr do sol e planeie o regresso. Se tiver poucas horas de luz, dê prioridade ao passeio à beira-mar em vez de acrescentar outra atração."
+    },
+    "es": {
+      "duration": "45–90 minutos",
+      "focus": "Empieza cerca de los muelles y camina hacia Salacak, deteniéndote para contemplar la Torre de la Doncella desde distintos ángulos. Disfrutarás del paseo marítimo aunque esté nublado.",
+      "practical": "Llega antes del atardecer y organiza la vuelta. Si quedan pocas horas de luz, prioriza el paseo junto al mar en lugar de intentar visitar otra atracción."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "kuzguncuk-antiques": {
+    "duration": "30–60 minutes",
+    "focus": "Browse the antique and second-hand shops as a low-pressure part of the village-street walk. Take time to look at objects that interest you instead of expecting a particular stock.",
+    "practical": "Ask about authenticity, condition, packaging and documentation before paying for anything valuable. Decide whether an item is practical to carry home.",
+    "pair": [
+      "kuzguncuk-tea-streets",
+      "kuzguncuk-bostan-walk"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "beylerbeyi-port": {
+    "duration": "30–60 minutes",
+    "focus": "After visiting the palace or exploring the village, make a distinct harbour stop for the historic buildings and boats, with a meal or drink if time allows.",
+    "practical": "Check the exact route to the palace or your return stop and leave enough time to travel between them; the harbour is a separate stop.",
+    "pair": [
+      "beylerbeyi-palace"
+    ],
+    "pt": {
+      "duration": "30–60 minutos",
+      "focus": "Depois de visitar o palácio ou explorar a zona, faça uma paragem no porto para apreciar os edifícios históricos e os barcos. Se houver tempo, aproveite para comer ou beber algo.",
+      "practical": "Confirme o percurso exato até ao palácio ou à paragem de regresso e reserve tempo suficiente para se deslocar entre estes locais; o porto é uma paragem distinta."
+    },
+    "es": {
+      "duration": "30–60 minutos",
+      "focus": "Después de visitar el palacio o explorar el barrio, haz una parada en el puerto para disfrutar de los edificios históricos y los barcos. Si tienes tiempo, aprovecha para comer o tomar algo.",
+      "practical": "Comprueba el recorrido exacto hasta el palacio o la parada de regreso y reserva tiempo para desplazarte entre los lugares; el puerto es una parada diferente."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "camlica-hill-park": {
+    "duration": "45–90 minutes, excluding travel",
+    "focus": "Choose the hill park when you want an outdoor viewpoint rather than a ticketed tower visit. Give yourself time to pause if the views are clear.",
+    "practical": "Check the pin for the park, not the similarly named mosque or tower. Consider haze and wind when deciding whether to make the journey.",
+    "pair": [
+      "grand-camlica-mosque",
+      "camlica-tower"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "watergarden": {
+    "duration": "1–2 hours",
+    "focus": "Choose one reason to visit the complex—shopping, a meal or a particular entertainment option—rather than relying on the centre as a single attraction.",
+    "practical": "Before leaving, check the exact location of the venue you want and whether its events need a separate booking. Treat the nearby district's botanic garden as another journey.",
+    "pair": [
+      "nezahat-gokyigit-garden"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "grand-bazaar-rooftops-tour": {
+    "duration": "Depends on your booked tour option",
+    "focus": "Use the guided experience if you want to understand the Bazaar's trading streets and passages instead of only browsing the shops.",
+    "practical": "Do not assume the advertised rooftop views are guaranteed. Confirm which route and access are included in the exact option, and ask about stairs or alternative routes before booking.",
+    "pair": [
+      "sahaflar-carsisi",
+      "beyazit-mosque"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "uskudar-bosphorus-zipline": {
+    "duration": "Depends on your booking and waiting time",
+    "focus": "Choose this as a dedicated activity in Nakkaştepe Park rather than an incidental stop during a Salacak waterfront walk.",
+    "practical": "Allow time to reach the venue from your arrival point. Confirm any restrictions and weather-related changes with the operator; follow staff instructions and do not assume everyone in your group can participate.",
+    "pair": [
+      "uskudar-sunset-shore"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "spice-bazaar": {
+    "duration": "30–60 minutes",
+    "focus": "Make a first pass to compare products that interest you, then choose which spices, tea or food gifts you actually want to take home.",
+    "practical": "Ask for the total price before paying, and confirm ingredients, packaging and any import restrictions for food products travelling home with you.",
+    "pair": [
+      "pandeli",
+      "galata-bridge"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "besiktas-books": {
+    "duration": "15–30 minutes",
+    "focus": "Browse books about Istanbul while waiting for a suitable ferry or as a small stop in your Beşiktaş waterfront itinerary.",
+    "practical": "Ask which titles are available in your reading language, and leave time to find the correct ferry queue after the bookshop visit.",
+    "pair": [
+      "yildiz-park"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "yildiz-park": {
+    "duration": "1–2 hours",
+    "focus": "Choose a manageable set of wooded paths and pause to appreciate the setting of the historic pavilions, rather than trying to visit every corner.",
+    "practical": "Check the entrance you intend to use against your onward route and allow time for slopes and tired legs. Do not assume pavilion interiors are included in park access.",
+    "pair": [
+      "yildiz-palace",
+      "ihlamur-pavilions"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "maidens-tower": {
+    "duration": "30–60 minutes for the shore view; longer for a booked visit",
+    "focus": "Decide whether you want the iconic silhouette from Salacak or an actual visit to the island. They are two separate experiences with different time requirements.",
+    "practical": "If entering, confirm whether your ticket covers the necessary boat connection, and have a shore-only alternative if sailings or access change.",
+    "pair": [
+      "uskudar-sunset-shore",
+      "mihrimah-sultan-mosque"
+    ],
+    "pt": {
+      "duration": "30–60 minutos para a vista da margem; mais tempo para uma visita reservada",
+      "focus": "Decida se quer apreciar a silhueta da torre a partir de Salacak ou visitar mesmo a ilha. São experiências distintas que exigem tempos diferentes.",
+      "practical": "Se visitar o interior, confirme se o bilhete inclui o transporte de barco necessário e tenha como alternativa o passeio pela margem, caso os horários ou o acesso se alterem."
+    },
+    "es": {
+      "duration": "30–60 minutos para la vista desde la orilla; más tiempo si has reservado una visita",
+      "focus": "Decide si quieres contemplar la silueta de la torre desde Salacak o visitar la isla. Son experiencias distintas que requieren tiempos diferentes.",
+      "practical": "Si quieres entrar, comprueba si tu entrada incluye el trayecto necesario en barco y ten como alternativa el paseo por la orilla por si cambian los servicios o el acceso."
+    },
+    "updatedOn": "2026-12-24"
+  },
+  "kandilli-pier": {
+    "duration": "15–30 minutes, plus ferry waiting time",
+    "focus": "Enjoy a short shoreline pause around the distinctive roof and small landing whether or not you take a boat onward.",
+    "practical": "Check your direction and terminal on the timetable before boarding. If no suitable boat fits your plans, use the pier as a viewpoint and plan another return option.",
+    "pair": [
+      "kandilli-pastanesi"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "cengelkoy-pier": {
+    "duration": "15–30 minutes, plus ferry waiting time",
+    "focus": "Use the pier as your arrival or departure point for Çengelköy's streets and a waterfront tea break, rather than expecting the landing itself to be a major attraction.",
+    "practical": "If returning across the Bosphorus, check whether you need the exact same crossing or a different service and keep time aside to reach the boarding point.",
+    "pair": [
+      "cengelkoy-cinaralti"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "goztepe-60-yil": {
+    "duration": "30–60 minutes",
+    "focus": "Take a relaxed loop around the park's gardens and paths, noticing what is in season even outside the expected spring tulip display.",
+    "practical": "Save your chosen entrance and keep your route flexible if a particular planting area is being maintained or is crowded.",
+    "pair": [
+      "goztepe-ozgurluk",
+      "istanbul-toy-museum"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "goztepe-ozgurluk": {
+    "duration": "30–60 minutes",
+    "focus": "Use this green space as an everyday walking or resting stop in Göztepe, separate from a planned visit to the municipal sports facilities.",
+    "practical": "If you plan to use the sports centre rather than just the paths, check its own visitor arrangements and session availability.",
+    "pair": [
+      "goztepe-60-yil",
+      "istanbul-toy-museum"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "sahaflar-carsisi": {
+    "duration": "30–60 minutes",
+    "focus": "Browse the old and second-hand editions slowly. If you are unfamiliar with Turkish-language books, focus on illustrations, editions and subjects you enjoy or ask for help.",
+    "practical": "Check the condition and completeness of a used book before buying it. Ask about the language and price and consider how you will carry it for the rest of the day.",
+    "pair": [
+      "beyazit-mosque"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "bebek-park": {
+    "duration": "20–45 minutes",
+    "focus": "Make the waterfront benches and views across the bay the start of a slower morning; stop here before deciding whether to continue north or south along the shore.",
+    "practical": "If a long coastal walk is unsuitable, keep the outing around the park, mosque and pier rather than treating the next neighbourhood as compulsory.",
+    "pair": [
+      "bebek-mosque",
+      "bebek-pier"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "bebek-pier": {
+    "duration": "15–30 minutes, plus ferry waiting time",
+    "focus": "Use the landing as a landmark between the park and the village streets; if a useful ferry is running, the boat journey can become part of the visit.",
+    "practical": "Compare your next ferry with a coastal bus or walking alternative before settling into a long break, and avoid rushing a departure.",
+    "pair": [
+      "bebek-park",
+      "bebek-mosque"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "arnavutkoy-houses": {
+    "duration": "20–40 minutes",
+    "focus": "Pause to notice variations in the wooden façades, projecting windows and reflections along the waterfront. These homes are best appreciated as part of the streetscape.",
+    "practical": "Use designated crossings when changing sides of the waterfront road and find a safe place to stop for photographs; do not step into traffic for the perfect angle.",
+    "pair": [
+      "arnavutkoy-pier",
+      "arnavutkoy-balikcisi"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "arnavutkoy-pier": {
+    "duration": "15–30 minutes, plus ferry waiting time",
+    "focus": "Use the landing as the starting point for the wooden-house waterfront walk or pause here to watch the boats on the Bosphorus.",
+    "practical": "If your preferred sailing is not available, decide before leaving whether to take a coastal bus or continue along the shore on foot.",
+    "pair": [
+      "arnavutkoy-houses",
+      "bebek-park"
+    ],
+    "updatedOn": "2026-12-24"
+  },
+  "kanlica-pier": {
+    "duration": "15–30 minutes, plus ferry waiting time",
+    "focus": "Enjoy a pause by the water before finding the neighbourhood's yoghurt shops or deciding whether to make the separate uphill trip towards Mihrabat.",
+    "practical": "Check a return sailing before ordering food and watch the departure time. If you plan the grove, leave additional time for the journey back downhill.",
+    "pair": [
+      "kanlica-yoghurt",
+      "mihrabat-grove"
+    ],
+    "updatedOn": "2026-12-24"
+  }
+}

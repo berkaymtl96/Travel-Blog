@@ -2,8 +2,12 @@
  const id=document.body.dataset.place,key='twoconts-saved-places-v1';
  const save=document.querySelector('#save'),notice=document.querySelector('#notice');
  const read=()=>new Set(JSON.parse(localStorage.getItem(key)||'[]'));
+ const savedLink=document.createElement('a');
+ savedLink.href='/pt/#saved';savedLink.textContent='Ver lugares salvos →';savedLink.hidden=true;
+ savedLink.style.cssText='padding:10px 0;text-underline-offset:4px';
+ notice.after(savedLink);
  function paint(){
-  try{const on=read().has(id);save.textContent=on?'♥ Salvo':'♡ Salvar';save.setAttribute('aria-pressed',String(on))}
+  try{const items=read(),on=items.has(id);savedLink.hidden=!items.size;save.textContent=on?'♥ Salvo':'♡ Salvar';save.setAttribute('aria-pressed',String(on))}
   catch{notice.textContent='Ative o armazenamento do navegador.'}
  }
  paint();
@@ -12,7 +16,8 @@
  save.onclick=()=>{
   try{const items=read();if(items.has(id))items.delete(id);else items.add(id);
    localStorage.setItem(key,JSON.stringify([...items]));paint();
-   notice.textContent=items.has(id)?'Veja seus lugares salvos na página inicial.':'Removido dos salvos.'
+   if(items.has(id))window.tcAction?.('save_place','place');
+   notice.textContent=items.has(id)?'Salvo neste dispositivo.':'Removido dos salvos.'
   }catch{notice.textContent='Não foi possível salvar.'}
  };
  document.querySelector('#share').onclick=async()=>{

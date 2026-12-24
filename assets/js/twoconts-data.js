@@ -434,13 +434,15 @@ window.TwoContsData = {
       "kicker": "Tea after the paintings",
       "description": "Tea room inside the National Palaces Painting Museum.",
       "tip": "Visit it as part of a museum day, then continue towards Beşiktaş or the waterfront.",
-      "image": "https://images.unsplash.com/photo-1766826236680-dc2f5529bac5?auto=format&fit=crop&w=1200&q=82",
-      "imageAlt": "Istanbul waterside city view",
+      "image": "/assets/img/venues/seker-ahmet-pasa.webp",
+      "imageAlt": "Tables and tall windows inside Şeker Ahmet Paşa Tea Room",
       "photoCredit": {
-        "label": "Julien Goettelmann / Unsplash",
-        "url": "https://unsplash.com/photos/istanbuls-bosphorus-strait-with-maidens-tower-and-city-skyline-oX244DoPdb4"
+        "label": "TwoConts submission",
+        "url": "/assets/img/venues/seker-ahmet-pasa.webp",
+        "license": "Used with permission",
+        "changes": "Displayed cropped where required"
       },
-      "imageCaption": "Istanbul atmosphere: Istanbul waterside city view"
+      "imageCaption": ""
     },
     {
       "id": "belgrad-forest",

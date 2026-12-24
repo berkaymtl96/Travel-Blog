@@ -64,7 +64,7 @@ function start(){
 }
 window.tcAction=(name,value)=>{
  if(!active||choice!=='yes'||read()!=='yes'||window['ga-disable-'+id])return;
- const choices={side_select:['asia','europe'],save_place:['planner','directory'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
+ const choices={side_select:['asia','europe'],save_place:['planner','directory','place'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
  if(!Object.hasOwn(choices,name)||!choices[name].includes(value))return;
  function emit(){window.dataLayer.push(arguments)}
  emit('event',name,{send_to:id,action_category:value,page_location:location.origin+location.pathname});

@@ -1,1 +1,15 @@
 body{overflow-wrap:anywhere}h1{font-size:clamp(36px,5vw,58px)}h2{font-size:clamp(27px,4vw,36px)}figure{margin:0}figure img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:20px}figcaption,.date{font-size:14px}.visual{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:center}header button[aria-pressed=true]{background:#ffe0ba;color:#083f49}.links a{min-width:0}details{margin:20px 0}article.box{background:#e7f0ec}@media(max-width:680px){.visual{grid-template-columns:100%;gap:12px}figure img{aspect-ratio:16/9}}
+
+/* Practical visit plans and visible photo credits */
+.place-photo-credit{margin-top:9px;line-height:1.55;font-size:12px;color:#e6eeed;overflow-wrap:anywhere}
+.place-photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.place-photo-context{display:block;color:white;font-size:13px;font-weight:600;margin-bottom:3px}
+.place-visit-plan{padding:clamp(20px,4vw,36px);background:#f2eee3;border:1px solid #e1dacb;border-radius:20px;margin:26px 0}
+.place-visit-plan h2{margin:0 0 12px}
+.place-visit-duration{color:#943b23;margin:0 0 18px;font-size:15px}
+.place-visit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.place-visit-plan h3{font-size:clamp(21px,2.4vw,25px);margin:0 0 8px;letter-spacing:-.02em}
+.place-visit-plan p{margin:0 0 8px}
+.place-visit-pair{border-top:1px solid #d5cbb7;margin-top:18px;padding-top:16px}
+.place-visit-pair .links{align-items:flex-start}
+@media(max-width:680px){.place-visit-grid{grid-template-columns:1fr;gap:14px}.place-visit-plan{margin:20px 0}.place-photo-credit{font-size:12px}}
