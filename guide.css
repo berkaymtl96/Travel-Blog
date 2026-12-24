@@ -51,3 +51,6 @@ nav:not(:has(.quick)) a:not(.brand){display:flex;align-items:center;min-height:4
 
 /* Compact trademark marker on the shared wordmark; no URL or metadata changes. */
 .brand span:last-child::after{content:"™";font:700 .5em/1 system-ui,sans-serif;letter-spacing:0;vertical-align:super;margin-left:2px}
+
+/* Neighbourhood route feature */
+.neighbourhood-hero{margin:22px 0 34px}.neighbourhood-hero img{display:block;width:100%;height:auto;max-height:430px;aspect-ratio:16/9;object-fit:cover;border-radius:20px}.neighbourhood-hero figcaption{font-size:12px;color:#4b6061;margin:8px 0;overflow-wrap:anywhere}.neighbourhood-visit{width:100%;padding:clamp(18px,3vw,30px);margin:0 0 32px;background:#f2eee3;border:1px solid #e1dace;border-radius:20px}.neighbourhood-visit h2{margin:0 0 8px;font-size:clamp(26px,4vw,36px)}.neighbourhood-visit .visit-time{font-weight:650;color:#87472e;margin-top:8px}.visit-steps{padding-left:26px;display:grid;gap:12px;margin:22px 0}.visit-steps li::marker{font-weight:700;color:#87472e}.visit-steps h3{margin:0 0 4px;font-size:18px}.visit-steps p{margin:0}.visit-practical{border-top:1px solid #d5ccc0;padding-top:16px}.visit-practical h3{margin:0 0 6px}.visit-note{padding:14px 16px;margin-top:14px;border-left:3px solid #a43f24;background:#fff9ed;border-radius:0 10px 10px 0}.reading .visit-list-title{margin-top:24px}

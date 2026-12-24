@@ -677,6 +677,8 @@ window.TwoContsData = {
       "kicker": "A reserved quiet hour",
       "description": "Research library beside the pond in Abdülmecid Efendi Grove.",
       "tip": "This is reservation-only and designed for reading or research, not a casual café visit.",
+      "sourceUrl": "https://www.ktsk.com.tr/rezervasyon-alanlar/sukunet-kutuphanesi",
+      "verifiedOn": "2026-12-24",
       "image": "https://images.unsplash.com/photo-1784594095028-a84d590582e6?auto=format&fit=crop&w=1200&q=82",
       "imageAlt": "Kuzguncuk street with a café and mosque",
       "photoCredit": {
@@ -840,10 +842,10 @@ window.TwoContsData = {
       "category": "culture",
       "name": "Aşiyan Museum",
       "kicker": "A poet’s home above the Bosphorus",
-      "description": "Former home of poet Tevfik Fikret in Bebek.",
-      "tip": "The approach from the shore is uphill. Check the municipal museum page for access and restoration notices before setting out.",
-      "sourceUrl": "https://ataturkkitapligi.ibb.gov.tr/tr/Kitaplik/Muzelerimiz/Asiyan-Muzesi/19",
-      "verifiedOn": "2026-10-04",
+      "description": "Former home of poet Tevfik Fikret in Bebek. Temporarily closed for restoration; check the official notice.",
+      "tip": "The municipality lists Aşiyan Museum as temporarily closed for restoration. Check the official museum notice before planning a visit; the approach from the shore is uphill.",
+      "sourceUrl": "https://ataturkkitapligi.ibb.gov.tr/en/Kitaplik/Muzelerimiz/Asiyan-Museum/1",
+      "verifiedOn": "2026-12-24",
       "image": "/assets/img/places/asiyan-museum.webp",
       "imageAlt": "Aşiyan Müzesi",
       "photoCredit": {
