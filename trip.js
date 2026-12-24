@@ -43,7 +43,69 @@ function minutes(id,paid){
  const range=places[id].time.match(/^([\d.]+)–([\d.]+) (minutes|hours)/);if(!range)return null;const [,a,b,unit]=range;return [a,b].map(n=>Number(n)*(unit==='hours'?60:1))
 }
 function format(n){return n<60?n+' min':Math.floor(n/60)+'h'+(n%60?' '+n%60+'m':'')}
+
+// Editable examples from /istanbul-trip-cost. All amounts are whole TRY per person.
+const allowances={simple:[1200,200,100],balanced:[1800,300,1000],more:[3000,500,2000]};
+const costKey='tc-spending-v1', fields=['meals','rides','visits'];
+const valid=(n,min=0,max=10000000)=>Number.isInteger(n)&&n>=min&&n<=max;
+const money=n=>'₺'+n.toLocaleString('en-GB');
+let overrides={},outings=[],routeStyle='simple';
+try{
+ const prefs=JSON.parse(localStorage.getItem(costKey));
+ if(prefs&&valid(prefs.party,1,99)&&['auto','simple','balanced','more','custom'].includes(prefs.style)&&Array.isArray(prefs.amounts)&&prefs.amounts.length===3&&prefs.amounts.every(n=>valid(n))){
+  el('party').value=prefs.party;el('styleCost').value=prefs.style;
+  fields.forEach((f,i)=>el(f).value=prefs.amounts[i]);
+  overrides=Object.fromEntries(Object.entries(prefs.overrides||{}).filter(([id,n])=>/^[a-z0-9,-]+$/.test(id)&&valid(n)));
+ }
+}catch{}
+function loadAmounts(){
+ const style=el('styleCost').value;
+ if(style==='custom')return;
+ const values=allowances[style==='auto'?routeStyle:style];
+ fields.forEach((f,i)=>el(f).value=values[i]);
+}
+function updateCosts(save=false){
+ const party=el('party').valueAsNumber,amounts=fields.map(f=>el(f).valueAsNumber);
+ const [food,transport,sights]=amounts;
+ const changes=outings.map((day,i)=>el('amount'+i));
+ if(!valid(party,1,99)||!amounts.every(n=>valid(n))||changes.some(e=>e.validity.badInput||(e.value!==''&&!valid(e.valueAsNumber)))){
+  el('estimate').textContent='Use 1–99 travellers and whole lira amounts from 0 to 10,000,000.';
+  el('breakdown').textContent='';el('costStatus').textContent='Correct the amounts to save.';
+  outings.forEach((d,i)=>el('cost'+i).textContent='');return;
+ }
+ let total=0;
+ outings.forEach(({id},i)=>{
+  const input=changes[i];input.placeholder=String(sights);
+  if(input.value==='')delete overrides[id];else overrides[id]=input.valueAsNumber;
+  const entry=overrides[id]??sights,day=food+transport+entry;
+  total+=day;
+  el('cost'+i).textContent=money(day*party)+' for '+(party===1?'one person':party+' people')+' today · '+money(entry)+' per person for sightseeing included';
+ });
+ const days=outings.length;
+ el('estimate').innerHTML='<strong>'+money(total*party)+' for '+(party===1?'one person':party+' people')+'</strong>'+days+(days===1?' day':' days')+' · '+money(total)+' per person for the trip';
+ el('breakdown').textContent='Per person per day · '+money(food)+' food and drinks · '+money(transport)+' city transport · '+(changes.some(e=>e.value!=='')?'sightseeing varies by day':money(sights)+' sightseeing');
+ el('costStatus').textContent='';
+ if(save)try{
+  localStorage.setItem(costKey,JSON.stringify({party,style:el('styleCost').value,amounts,overrides}));
+  el('costStatus').textContent='Saved on this device.';
+ }catch{el('costStatus').textContent='Browser storage unavailable. Print to keep a copy.'}
+}
+function showCosts(paid){
+ routeStyle=paid?'balanced':'simple';loadAmounts();
+ el('dailyCosts').innerHTML=outings.map(({id,title},i)=>'<label>Day '+(i+1)+' · '+esc(title)+'<input type="number" inputmode="numeric" min="0" max="10000000" id="amount'+i+'" value="'+(overrides[id]??'')+'"></label>').join('');
+ el('costs').hidden=false;updateCosts();
+}
+el('costs').oninput=e=>{
+ if(e.target.id==='styleCost')loadAmounts();
+ else if(fields.includes(e.target.id))el('styleCost').value='custom';
+ updateCosts(true);
+};
+el('resetCosts').onclick=()=>{
+ el('party').value=1;el('styleCost').value='auto';overrides={};showCosts(routeStyle==='balanced');updateCosts(true);
+};
+
 function render(){
+ outings=[];
  const {days,base,interest,budget,pace,must}=Object.fromEntries(new FormData(form)),picked=choose(+days,base,interest,must),paid=budget==='flex';
  el('summary').textContent=days+'-day itinerary · '+(paid?'Paid options included':'Lower-cost route');
  el('days').innerHTML=picked.map(([title,zone,topic,area,note,list,extra,ad,label,custom],i)=>{
@@ -56,15 +118,16 @@ function render(){
  const box='<div class="timebox"><strong>'+(flexible?'Keep this day flexible':format(total[0])+' – '+format(total[1])+' at '+main.length+(main.length===1?' stop':' stops'))+'</strong><p>'+(flexible?'Confirm access and timing first. Other suggestions are alternatives.':'Allow extra time for travel, queues and breaks.')+(custom&&!paid?' Check prices for your chosen stop before you go.':'')+(main.includes('maidens-tower')?' Tower view included in the shore walk.':'')+(!paid&&extra&&must===extra?' Your chosen stop may require a ticket.':'')+'</p></div>';
  const rows=(items,optional)=>items.map((id,j)=>{const p=places[id],outside=id==='maidens-tower'||(!paid&&['galata-tower','hagia-sophia'].includes(id));
  return '<div class="stop"><div><a href="/places/'+id+'">'+esc(p.name)+'</a>'+(id===must?' · Must-see':'')+'<time>'+(outside?'Exterior view only':esc(p.time))+'</time><p>'+esc(outside?(id==='maidens-tower'?'See the tower from Salacak without taking a boat.':'Enjoy the view from the public streets or square.'):p.tip)+'</p>'+(optional?'':leg(items[j-1],id))+'</div><button data-save="'+id+'" aria-label="Save '+esc(p.name)+'"></button></div>'}).join('');
- const stops=box+rows(main,false)+(spare.length?'<details class="extra"><summary>Other options ('+spare.length+')</summary>'+rows(spare,true)+'</details>':'');
+ outings.push({title,id:main.join(',')});
+ const stops=box+'<span class="day-amount" id="cost'+i+'"></span>'+rows(main,false)+(spare.length?'<details class="extra"><summary>Other options ('+spare.length+')</summary>'+rows(spare,true)+'</details>':'');
  let offer='';
  if(paid&&ad&&!(i>0&&must===ad)&&(!ids.includes(ad)||main.includes(ad))){const url=new URL(places[ad].ad);url.searchParams.set('cmp','tc_trip_'+ad.replaceAll('-','_'));offer='<p class="note"><strong>Optional · Ad</strong> · TwoConts may earn a commission at no extra cost to you.<br><a rel="sponsored noopener noreferrer" target="_blank" href="'+esc(url.href)+'">'+esc(label)+' on GetYourGuide ↗</a><br>Check dates, inclusions and cancellation terms before booking.</p>'}
  return '<article><small>Day '+(i+1)+' · '+(zone==='asia'?'Asia':'Europe')+'</small><h2>'+esc(title)+'</h2><p>'+esc(note)+'</p>'+stops+offer+'<div class="links"><a href="/area-'+area+'">Neighbourhood guide →</a></div></article>'
- }).join('');paint();
+ }).join('');paint();showCosts(paid);
 }
 function restore(){let str=location.hash.slice(1);if(!str)try{str=localStorage.getItem(key)||''}catch{}
  form.reset();const params=new URLSearchParams(str);for(const field of form.querySelectorAll('select')){const val=params.get(field.name)??[...field.options].find(o=>o.defaultSelected)?.value??field.options[0].value;if([...field.options].some(o=>o.value===val))field.value=val}render()}
-function build(track=false){const hash=new URLSearchParams(new FormData(form)).toString();history.replaceState(null,'','#'+hash);render();try{localStorage.setItem(key,hash);msg.textContent='Itinerary saved on this device. Food and transport cost extra.'}catch{msg.textContent='Use Share to keep a copy. Browser storage is unavailable.'}if(track)window.tcAction?.('trip_build','planner')}
+function build(track=false){const hash=new URLSearchParams(new FormData(form)).toString();history.replaceState(null,'','#'+hash);render();try{localStorage.setItem(key,hash);msg.textContent='Itinerary saved on this device. Review your spending plan below.'}catch{msg.textContent='Use Share to keep a copy. Browser storage is unavailable.'}if(track)window.tcAction?.('trip_build','planner')}
 form.onsubmit=e=>{e.preventDefault();build(true);el('summary').scrollIntoView({block:'start'})};
 form.onchange=()=>{msg.textContent='Build your itinerary to apply these changes.'};
 el('days').onclick=e=>{const b=e.target.closest('[data-save]');if(!b)return;const set=read(),id=b.dataset.save;if(set.has(id))set.delete(id);else set.add(id);try{localStorage.setItem(saved,JSON.stringify([...set]));paint();menu();if(set.has(id))window.tcAction?.('save_place','trip')}catch{b.textContent='Storage unavailable'}};
