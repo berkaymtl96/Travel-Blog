@@ -109,6 +109,80 @@ el('resetCosts').onclick=()=>{
  el('party').value=1;el('styleCost').value='auto';overrides={};showCosts(routeStyle==='balanced');updateCosts(true);
 };
 
+
+// Local dates stay separate from the shared itinerary and the budget.
+const alternatives={"karakoy":[["istanbul-modern","salt-galata"],["galataport","galata-bridge"]],"galata":[["old-java-galata","salt-galata"],["serdar-ekrem-street","camondo-stairs"]],"besiktas":[["seker-ahmet-pasa","dolmabahce-palace"],["yildiz-park","ortakoy-waterfront"]],"sariyer":[["ural-ataman-museum","pardon-boulangerie"],["emirgan-park","duatepe-park"]],"eyupsultan":[[],["pierre-loti-hill"]],"beyoglu":[["pera-museum","mandabatmaz"],["istiklal-avenue","flower-passage"]],"sirkeci":[["hafiz-sirkeci","sirkeci-lokantasi"],["gulhane-park","galata-bridge"]],"ortakoy":[["visorante"],["ortakoy-waterfront"]],"sisli":[["moc-nisantasi"],[]],"moda":[["baris-manco","moda-pier-library"],["moda-seaside-walk"]],"beylerbeyi":[["beylerbeyi-palace"],["beylerbeyi-port"]],"kandilli":[["kandilli-pastanesi"],["kandilli-pier"]],"kuzguncuk":[["kuzguncuk-antiques","ismet-baba"],["kuzguncuk-bostan-walk"]],"beykoz":[["beykoz-glass-museum","kucuksu-pavilion"],["anadolu-hisari","hidiv-pavilion"]],"zeyrek":[["zeyrek-cistern","zeyrek-tiled-hammam"],[]],"balat":[["fener-cafe-streets"],["balat-colourful-houses","fener-red-school-walk"]],"sultanahmet":[["basilica-cistern","serefiye-cistern","sultanahmet-koftesi"],["arasta-bazaar","gulhane-park"]],"bebek":[[],["bebek-park","bebek-pier"]],"kadikoy":[["baylan-kadikoy","muze-gazhane","fazil-bey"],["moda-seaside-walk","yeldegirmeni-murals"]],"atasehir":[["watergarden"],["nezahat-gokyigit-garden"]],"kanlica":[[],["kanlica-pier","mihrabat-grove"]],"sultanbeyli":[[],["aydos-castle-museum"]],"uskudar":[["kanaat-uskudar"],["uskudar-sunset-shore"]],"camlica":[["camlica-tower"],["camlica-hill-park"]],"beyazit":[["spice-bazaar"],["sahaflar-carsisi"]],"laleli":[[],[]],"cukurcuma":[["museum-of-innocence","cukurcuma-hamami"],["istiklal-avenue"]],"eminonu":[["spice-bazaar","pandeli"],["galata-bridge"]],"cengelkoy":[[],["cengelkoy-pier"]],"goztepe":[["istanbul-toy-museum"],["goztepe-60-yil","goztepe-ozgurluk"]],"suleymaniye":[["spice-bazaar","pandeli"],[]],"arnavutkoy":[["arnavutkoy-balikcisi"],["arnavutkoy-houses","arnavutkoy-pier"]]};
+const hourMs=3600000;
+const cityDate=ms=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(ms);
+const dateLabel=iso=>new Date(iso+'T12:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'Europe/Istanbul'});
+function dayForecast(iso,periods,now){
+ const start=Date.parse(iso+'T09:00:00+03:00'),end=start+9*hourMs;
+ const from=Math.max(start,Math.floor(now/hourMs)*hourMs);
+ if(from>=end)return {label:'Daytime window has ended'};
+ let until=from,temps=[],wind=0,codes=[];
+ for(const p of periods){
+  const at=Date.parse(p.time),to=at+p.span*hourMs;
+  if(![1,6].includes(p.span)||!Number.isFinite(at)||at>=end||to<=until||at>until||!Number.isFinite(p.temp)||!Number.isFinite(p.wind)||typeof p.code!=='string')continue;
+  until=to;temps.push(p.temp);wind=Math.max(wind,p.wind);codes.push(p.code);
+ }
+ if(until<end)return {label:'No complete daytime forecast yet'};
+ const low=Math.round(Math.min(...temps)),high=Math.round(Math.max(...temps)),symbols=codes.join(' ');
+ const label=/thunder/.test(symbols)?'Thunderstorms possible':/sleet|snow/.test(symbols)?'Snow or sleet possible':/rain/.test(symbols)?'Rain possible':/fog/.test(symbols)?'Fog possible':wind>=30?'Windy':high>=31?'Hot':low<=4?'Cold':codes.every(c=>/^(clearsky|fair|partlycloudy|cloudy)(_|$)/.test(c))?'Dry outlook':'Mixed outlook';
+ return {label:label+' · '+low+(low===high?'':' to '+high)+'°C · wind up to '+wind+' km/h',mode:label==='Dry outlook'?'outside':'inside'};
+}
+function suggestion(area,ids,mode){
+ const indoor=mode==='inside',list=alternatives[area][indoor?0:1];
+ const id=list.find(k=>!ids.includes(k))||list[0];
+ if(!id)return indoor?'Keep the outdoor visit flexible. Choose a nearby indoor café or postpone the walk if conditions worsen.':'Keep the outdoor stretches of your route for the driest part of the day.';
+ const p=places[id],district=p.area!==area?' in '+esc(areas[p.area][0]):'';
+ const link='<a href="/places/'+id+'">'+esc(p.name)+'</a>'+district;
+ const verb=ids.includes(id)?(indoor?'Spend more of your visit at ':'Allow extra time for '):(indoor?'Consider an indoor stop at ':'Consider an outdoor stop at ');
+ return verb+link+'. '+(indoor?'Check opening hours, admission and travel time.':'Check local conditions before setting out.');
+}
+
+const weatherPanel=document.createElement('section');
+weatherPanel.id='tripWeather';
+weatherPanel.innerHTML='<small>Weather along your route</small><div class="wxControls"><label>First day in Istanbul<input type="date" id="tripDate"></label><label>Suggestions<select id="wxMode"><option value="auto">Use forecast</option><option value="inside">Indoor ideas</option><option value="outside">Outdoor ideas</option></select></label><button type="button" id="wxToday">Start today</button></div><div role="status" id="wxStatus"></div><div class="wxFine">Central Istanbul · daytime from 09:00 to 18:00 local time, using remaining hours today. Later forecasts use six-hour intervals. Check local warnings and ferry services. Your date stays on this device.</div><div class="wxFine">Forecast from <a href="https://www.met.no/en">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · summarised by TwoConts</div>';
+el('days').before(weatherPanel);
+const wxDate=el('tripDate'),wxMode=el('wxMode'),wxKey='tc-trip-date-v1';
+let forecast=null,loading=false,failed=false,checked=0;
+wxDate.min=cityDate(Date.now());wxDate.max='9998-12-31';
+try{const d=localStorage.getItem(wxKey);if(d&&d>=wxDate.min)wxDate.value=d}catch{}
+function paintWeather(){
+ const now=Date.now(),first=wxDate.value,mode=wxMode.value;
+ wxDate.min=cityDate(now);
+ const validDate=first&&wxDate.validity.valid;
+ const fresh=forecast&&Math.abs(now-Date.parse(forecast.updated))<12*hourMs;
+ const msg=el('wxStatus');
+ msg.textContent=mode!=='auto'?'Manual ideas only. Your stops and spending plan stay the same.':!validDate?'Choose today or a future date for a forecast, or browse indoor and outdoor ideas.':loading?'Checking the forecast…':!fresh?'Forecast unavailable. Try indoor or outdoor ideas instead.':'Forecast issued '+new Date(forecast.updated).toLocaleString('en-GB',{timeZone:'Europe/Istanbul',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' Istanbul time. Suggestions leave your route and budget unchanged.';
+ outings.forEach(({area,id},i)=>{
+  const box=el('wxDay'+i);if(!box)return;
+  const iso=validDate?new Date(Date.parse(first+'T12:00:00Z')+i*24*hourMs).toISOString().slice(0,10):'';
+  const outlook=mode==='auto'&&iso&&fresh?dayForecast(iso,forecast.periods,now):null;
+  const idea=mode==='auto'?outlook?.mode:mode;
+  box.hidden=!outlook&&!idea;
+  box.innerHTML=box.hidden?'':'<strong>'+(iso?dateLabel(iso)+' · ':'')+(outlook?outlook.label:idea==='inside'?'Indoor idea':'Outdoor idea')+'</strong><div>'+(idea?suggestion(area,id.split(','),idea):'Try indoor or outdoor ideas while you plan.')+'</div>';
+ });
+}
+async function refreshWeather(){
+ paintWeather();
+ if(!wxDate.value||!wxDate.validity.valid||wxMode.value!=='auto'||loading||Date.now()-checked<(failed?60000:1800000))return;
+ loading=true;checked=Date.now();paintWeather();
+ try{
+  const r=await fetch('/api/weather',{signal:AbortSignal.timeout(9000)});
+  if(!r.ok)throw Error();
+  const data=await r.json();
+  if(!Array.isArray(data.periods)||!data.periods.length||!(Math.abs(Date.now()-Date.parse(data.updated))<12*hourMs))throw Error();
+  forecast=data;failed=false;
+ }catch{failed=true}
+ finally{loading=false;paintWeather()}
+}
+wxDate.onchange=()=>{try{if(wxDate.value&&wxDate.validity.valid)localStorage.setItem(wxKey,wxDate.value);else localStorage.removeItem(wxKey)}catch{}refreshWeather()};
+wxMode.onchange=refreshWeather;
+el('wxToday').onclick=()=>{wxDate.value=cityDate(Date.now());wxMode.value='auto';wxDate.onchange()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshWeather()});
+setInterval(()=>{if(!document.hidden)refreshWeather()},300000);
+
 function render(){
  outings=[];
  const {days,base,interest,budget,pace,must}=Object.fromEntries(new FormData(form)),picked=choose(+days,base,interest,must),paid=budget==='flex';
@@ -123,12 +197,12 @@ function render(){
  const box='<div class="timebox"><strong>'+(flexible?'Keep this day flexible':format(total[0])+' – '+format(total[1])+' at '+main.length+(main.length===1?' stop':' stops'))+'</strong><p>'+(flexible?'Confirm access and timing first. Other suggestions are alternatives.':'Allow extra time for travel, queues and breaks.')+(custom&&!paid?' Check prices for your chosen stop before you go.':'')+(main.includes('maidens-tower')?' Tower view included in the shore walk.':'')+(!paid&&extra&&must===extra?' Your chosen stop may require a ticket.':'')+'</p></div>';
  const rows=(items,optional)=>items.map((id,j)=>{const p=places[id],outside=id==='maidens-tower'||(!paid&&['galata-tower','hagia-sophia'].includes(id));
  return '<div class="stop"><div><a href="/places/'+id+'">'+esc(p.name)+'</a>'+(id===must?' · Must-see':'')+'<time>'+(outside?'Exterior view only':esc(p.time))+'</time><p>'+esc(outside?(id==='maidens-tower'?'See the tower from Salacak without taking a boat.':'Enjoy the view from the public streets or square.'):p.tip)+'</p>'+(optional?'':leg(items[j-1],id))+'</div><button data-save="'+id+'" aria-label="Save '+esc(p.name)+'"></button></div>'}).join('');
- outings.push({title,id:main.join(',')});
- const stops=box+'<span class="day-amount" id="cost'+i+'"></span>'+rows(main,false)+(spare.length?'<details class="extra"><summary>Other options ('+spare.length+')</summary>'+rows(spare,true)+'</details>':'');
+ outings.push({title,area,id:main.join(',')});
+ const stops='<aside hidden class="wxDay" id="wxDay'+i+'"></aside>'+box+'<span class="day-amount" id="cost'+i+'"></span>'+rows(main,false)+(spare.length?'<details class="extra"><summary>Other options ('+spare.length+')</summary>'+rows(spare,true)+'</details>':'');
  let offer='';
  if(paid&&ad&&!(i>0&&must===ad)&&(!ids.includes(ad)||main.includes(ad))){const url=new URL(places[ad].ad);url.searchParams.set('cmp','tc_trip_'+ad.replaceAll('-','_'));offer='<p class="note"><strong>Optional · Ad</strong> · TwoConts may earn a commission at no extra cost to you.<br><a rel="sponsored noopener noreferrer" target="_blank" href="'+esc(url.href)+'">'+esc(label)+' on GetYourGuide ↗</a><br>Check dates, inclusions and cancellation terms before booking.</p>'}
  return '<article><small>Day '+(i+1)+' · '+(zone==='asia'?'Asia':'Europe')+'</small><h2>'+esc(title)+'</h2><p>'+esc(note)+'</p>'+stops+offer+'<div class="links"><a href="/area-'+area+'">Neighbourhood guide →</a></div></article>'
- }).join('');paint();showCosts(paid);
+ }).join('');paint();showCosts(paid);refreshWeather();
 }
 function restore(){let str=location.hash.slice(1);if(!str)try{str=localStorage.getItem(key)||''}catch{}
  form.reset();const params=new URLSearchParams(str);for(const field of form.querySelectorAll('select')){const val=params.get(field.name)??[...field.options].find(o=>o.defaultSelected)?.value??field.options[0].value;if([...field.options].some(o=>o.value===val))field.value=val}render()}
