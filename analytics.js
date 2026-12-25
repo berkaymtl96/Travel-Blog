@@ -138,7 +138,7 @@ function start(){
 }
 window.tcAction=(name,value)=>{
  if(!active||choice!=='yes'||read()!=='yes'||window['ga-disable-'+id])return;
- const choices={today_plan:['planner'],side_select:['asia','europe'],save_place:['planner','directory','place','trip'],trip_map_open:['planner'],trip_install:['planner'],trip_build:['planner'],trip_share:['planner'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
+ const choices={match_start:['planner'],match_complete:['planner'],today_plan:['planner'],side_select:['asia','europe'],save_place:['planner','directory','place','trip'],trip_map_open:['planner'],trip_install:['planner'],trip_build:['planner'],trip_share:['planner'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
  if(!Object.hasOwn(choices,name)||!choices[name].includes(value))return;
  function emit(){window.dataLayer.push(arguments)}
  emit('event',name,{send_to:id,action_category:value,...planFields(),page_location:location.origin+location.pathname});

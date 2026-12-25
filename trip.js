@@ -64,7 +64,7 @@ try{
   overrides=Object.fromEntries(Object.entries(prefs.overrides||{}).filter(([id,n])=>/^[a-z0-9,-]+$/.test(id)&&valid(n)));
  }
 }catch{}
-const budgetPair=location.hash==='#ig-budget';
+let budgetPair=location.hash==='#ig-budget';
 if(budgetPair){el('party').value=2;el('styleCost').value='simple';overrides={}}
 function loadAmounts(){
  const style=el('styleCost').value;
@@ -291,15 +291,20 @@ mapPanel.onclick=e=>{
  if(b.dataset.stop!==undefined)selectStop(+b.dataset.stop,true);
 };
 
+function stopsFor(list,extra,custom,paid,must,pace){
+ const ids=list.split(' ');if((paid||must===extra)&&extra){if(extra==='dolmabahce-palace')ids.unshift(extra);else ids.splice(extra==='pandeli'?ids.length:ids.length-1,0,extra)}
+ const flexible=custom&&(!minutes(must,paid)||['ataturk-arboretum','aydos-castle-museum'].includes(must));
+ const main=custom?[must,...(flexible?[]:ids.slice(1).filter(id=>minutes(id,paid)&&(paid||['park','pier','mosque','street','walk','waterfront','bridge','houses','galataport','lanes','caddesi','sahaflar','passage','arasta-bazaar','anadolu-hisari'].some(term=>id.includes(term)))).slice(0,pace==='easy'?1:2))]:pace==='easy'?[ids[0],ids.includes(must)&&must!==ids[0]?must:ids[1]]:ids;
+ 
+return {ids,main,flexible};
+}
+const mealIdeas={"sultanahmet":["arasta-bazaar","Look for a lunch menu by the bazaar before crossing the square."],"galata":["karakoy-gulluoglu","Finish downhill with tea and baklava."],"kadikoy":["ciya-sofrasi","Check the day’s dishes around the market."],"balat":["fener-cafe-streets","Pause for coffee on the café streets."],"uskudar":["uncular-gastronomi-sokagi","Compare the posted menus on Uncular."],"besiktas":["ortakoy-waterfront","Try a shared kumpir by the waterfront."],"beyoglu":["mandabatmaz","Pause for Turkish coffee near İstiklal."],"kuzguncuk":["kuzguncuk-tea-streets","Leave time for tea along the side streets."],"suleymaniye":["spice-bazaar","Look for a local lunch on the downhill walk to the market."],"bebek":["bebek-park","Pick up a snack before the park."],"sirkeci":["hafiz-sirkeci","Stop for a sweet break in Sirkeci."]};
 function render(){
  outings=[];
  const {days,base,interest,budget,pace,must}=Object.fromEntries(new FormData(form)),picked=choose(+days,base,interest,must),paid=budget==='flex';
  el('summary').textContent=days+'-day itinerary · '+(paid?'Paid options included':'Lower-cost route');
  el('days').innerHTML=picked.map(([title,zone,topic,area,note,list,extra,ad,label,custom],i)=>{
- const ids=list.split(' ');if((paid||must===extra)&&extra){if(extra==='dolmabahce-palace')ids.unshift(extra);else ids.splice(extra==='pandeli'?ids.length:ids.length-1,0,extra)}
- const flexible=custom&&(!minutes(must,paid)||['ataturk-arboretum','aydos-castle-museum'].includes(must));
- const main=custom?[must,...(flexible?[]:ids.slice(1).filter(id=>minutes(id,paid)&&(paid||['park','pier','mosque','street','walk','waterfront','bridge','houses','galataport','lanes','caddesi','sahaflar','passage','arasta-bazaar','anadolu-hisari'].some(term=>id.includes(term)))).slice(0,pace==='easy'?1:2))]:pace==='easy'?[ids[0],ids.includes(must)&&must!==ids[0]?must:ids[1]]:ids;
- 
+ const {ids,main,flexible}=stopsFor(list,extra,custom,paid,must,pace);
  const spare=ids.filter(id=>!main.includes(id));
  const total=flexible?null:main.reduce(([lo,hi],id)=>{const [a,b]=minutes(id==='maidens-tower'&&!main.includes('uskudar-sunset-shore')?'uskudar-sunset-shore':id,paid);return [lo+a,hi+b]},[0,0]);
  const box='<div class="timebox"><strong>'+(flexible?'Keep this day flexible':format(total[0])+' – '+format(total[1])+' at '+main.length+(main.length===1?' stop':' stops'))+'</strong><p>'+(flexible?'Confirm access and timing first. Other suggestions are alternatives.':'Allow extra time for travel, queues and breaks.')+(custom&&!paid?' Check prices for your chosen stop before you go.':'')+(main.includes('maidens-tower')?' Tower view included in the shore walk.':'')+(!paid&&extra&&must===extra?' Your chosen stop may require a ticket.':'')+'</p></div>';
@@ -307,21 +312,24 @@ function render(){
  return '<div class="stop"><div><a href="/places/'+id+'">'+esc(p.name)+'</a>'+(id===must?' · Must-see':'')+'<time>'+(outside?'Exterior view only':esc(p.time))+'</time><p>'+esc(outside?(id==='maidens-tower'?'See the tower from Salacak without taking a boat.':'Enjoy the view from the public streets or square.'):p.tip)+'</p>'+(optional?'':leg(items[j-1],id))+'</div><button data-save="'+id+'" aria-label="Save '+esc(p.name)+'"></button></div>'}).join('');
  outings.push({title,area,id:main.join(',')});
  const stops='<aside hidden class="wxDay" id="wxDay'+i+'"></aside>'+box+'<span class="day-amount" id="cost'+i+'"></span>'+rows(main,false)+(spare.length?'<details class="extra"><summary>Other options ('+spare.length+')</summary>'+rows(spare,true)+'</details>':'');
+ const meal=mealIdeas[area];
+ const breakIdea=meal&&!custom&&!main.includes(meal[0])?'<p class="mealIdea"><strong>Food break</strong> · '+esc(meal[1])+' <a href="/places/'+meal[0]+'">'+esc(places[meal[0]].name)+' →</a></p>':'';
  let offer='';
+ if(!custom&&area==='kadikoy'&&topic==='food'&&must!=='two-continents-food'){ad='two-continents-food';label='Instead of the self-guided walk, compare a food tour across both sides'} 
  if(paid&&ad&&!(i>0&&must===ad)&&(!ids.includes(ad)||main.includes(ad))){const url=new URL(places[ad].ad);url.searchParams.set('cmp',(budgetPair?'tc_ig_pair_':'tc_trip_')+ad.replaceAll('-','_'));offer='<p class="note"><strong>Optional · Ad</strong> · TwoConts may earn a commission at no extra cost to you.<br><a rel="sponsored noopener noreferrer" target="_blank" href="'+esc(url.href)+'">'+esc(label)+' on GetYourGuide ↗</a><br>Check dates, inclusions and cancellation terms before booking.</p>'}
- return '<article><small>Day '+(i+1)+' · '+(zone==='asia'?'Asia':'Europe')+'</small><h2>'+esc(title)+'</h2><button class="mapJump" type="button" data-jump="'+i+'">Map day '+(i+1)+' →</button><p>'+esc(note)+'</p>'+stops+offer+'<div class="links"><a href="/area-'+area+'">Neighbourhood guide →</a></div></article>'
+ return '<article><small>Day '+(i+1)+' · '+(zone==='asia'?'Asia':'Europe')+'</small><h2>'+esc(title)+'</h2><button class="mapJump" type="button" data-jump="'+i+'">Map day '+(i+1)+' →</button><p>'+esc(note)+'</p>'+stops+breakIdea+offer+'<div class="links"><a href="/area-'+area+'">Neighbourhood guide →</a></div></article>'
  }).join('');paint();showCosts(paid);refreshWeather();syncTripMap();
  Object.assign(el('days').dataset,{trip_days:days,trip_interest:interest,trip_pace:pace,trip_budget:budget,first:outings[0].id.split(',')[0]});
  document.dispatchEvent(new Event('tc-plan-ready'));
 }
-function restore(){let str=location.hash.slice(1);if(/^near(?:-|$)/.test(str))str='';if(!str)try{str=localStorage.getItem(key)||''}catch{}
+function restore(){let str=location.hash.slice(1);if(/^(near|match)(?:-|$)/.test(str))str='';if(!str)try{str=localStorage.getItem(key)||''}catch{}
  form.reset();const params=new URLSearchParams(str);for(const field of form.querySelectorAll('select')){const val=params.get(field.name)??[...field.options].find(o=>o.defaultSelected)?.value??field.options[0].value;if([...field.options].some(o=>o.value===val))field.value=val}render()}
 function build(track=false){const hash=new URLSearchParams(new FormData(form)).toString();history.replaceState(null,'','#'+hash);render();try{localStorage.setItem(key,hash);msg.textContent='Itinerary saved on this device. Review your spending plan below.'}catch{msg.textContent='Use Share to keep a copy. Browser storage is unavailable.'}if(track)window.tcAction?.('trip_build','planner')}
 form.onsubmit=e=>{e.preventDefault();build(true);el('summary').scrollIntoView({block:'start'})};
 form.onchange=()=>{msg.textContent='Build your itinerary to apply these changes.'};
 el('days').onclick=e=>{const jump=e.target.closest('[data-jump]');if(jump){shownDay=+jump.dataset.jump;if(mapPanel.open)openDay(shownDay);else mapPanel.open=true;mapPanel.scrollIntoView({block:'start'});mapPanel.querySelector('summary').focus({preventScroll:true});return}const b=e.target.closest('[data-save]');if(!b)return;const set=read(),id=b.dataset.save;if(set.has(id))set.delete(id);else set.add(id);try{localStorage.setItem(saved,JSON.stringify([...set]));paint();menu();if(set.has(id))window.tcAction?.('save_place','trip')}catch{b.textContent='Storage unavailable'}};
 el('share').onclick=async()=>{build();const url=location.origin+'/trip'+location.hash;try{if(navigator.share)await navigator.share({title:'My Istanbul itinerary',url});else{await navigator.clipboard.writeText(url);msg.textContent='Itinerary link copied.'}window.tcAction?.('trip_share','planner')}catch(e){if(e.name!=='AbortError')msg.textContent=url}};
-el('print').onclick=()=>{build();window.print()};window.addEventListener('storage',()=>{paint();menu()});window.addEventListener('pageshow',()=>{paint();menu()});menu();window.addEventListener('hashchange',restore);restore();
+el('print').onclick=()=>{build();window.print()};window.addEventListener('storage',()=>{paint();menu()});window.addEventListener('pageshow',()=>{paint();menu()});menu();window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#match'))restore()});restore();
 
 // A one-shot location fix stays in memory. Only store explicitly saved place IDs.
 if(el('near')){
@@ -422,5 +430,77 @@ if(el('near')){
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();el('install').hidden=false;el('install').onclick=async()=>{el('install').hidden=true;await e.prompt();el('install').onclick=null}});
 window.addEventListener('appinstalled',()=>{el('install').hidden=true;window.tcAction?.('trip_install','planner')});
+
+// Trip Match previews the same stops as the full planner before committing changes.
+if(el('matchBox')){
+ const box=el('matchBox'),stage=el('matchStage');
+ let lang=0,step=0,ans={},party=2;
+ const tr=s=>s.split('|')[lang]||s.split('|')[0];
+ const questions=[
+ ['days','How many full days do you have?|Quantos dias inteiros você tem?|¿Cuántos días completos tienes?',Object.fromEntries(Array.from({length:7},(_,i)=>[String(i+1),(i+1)+(i?' days|'+(i+1)+' dias|'+(i+1)+' días':' day|1 dia|1 día')]))],
+ ['who','Who’s coming along?|Com quem você vai viajar?|¿Con quién viajas?',{solo:'Just me|Só eu|Solo yo',couple:'As a couple|Em casal|En pareja',family:'Family|Família|Familia',friends:'Friends|Amigos|Amigos'}],
+ ['budget','How much for each person per day?|Quanto por pessoa por dia?|¿Cuánto por persona al día?',{light:'₺1,500 · Mostly free walks|₺1.500 · Passeios gratuitos|₺1.500 · Paseos gratuitos',flex:'₺3,100 · Include paid options|₺3.100 · Incluir atrações pagas|₺3.100 · Incluir visitas de pago'}],
+ ['interest','What do you want more of?|O que mais interessa a você?|¿Qué te interesa más?',{history:'History and art|História e arte|Historia y arte',food:'Food and cafés|Comida e cafés|Comida y cafés',coast:'Waterfront views|Vistas à beira-mar|Vistas al mar',streets:'Local streets|Ruas de bairro|Calles de barrio',mix:'A bit of everything|Um pouco de tudo|Un poco de todo'}],
+ ['base','Where are you staying?|Onde você vai ficar?|¿Dónde te alojas?',{old:'Old City · Sultanahmet|Cidade antiga · Sultanahmet|Ciudad antigua · Sultanahmet',centre:'Galata / Taksim',asia:'Asian side|Lado asiático|Lado asiático',any:'Still deciding|Ainda não decidi|Aún no lo sé'}]
+ ];
+ const tips={solo:'On your own, pick a place to pause before the return journey.|Reserve uma pausa antes da volta.|Reserva una pausa antes de volver.',couple:'Take turns choosing a café and a view to end each day.|Alternem a escolha de um café e de uma vista no fim do dia.|Alternad la elección de un café y una vista al final del día.',family:'Two main stops a day leave room for breaks. Check child ticket prices separately.|Duas paradas por dia deixam tempo para descansar. Confira os preços infantis.|Dos paradas al día dejan tiempo para descansar. Consulta los precios infantiles.',friends:'Pick a meeting point at the first stop and share the route with the group.|Combinem um ponto de encontro na primeira parada e compartilhem o roteiro.|Acordad un punto de encuentro en la primera parada y compartid la ruta.'};
+ const notice='Examples for meals, city transport and sights. Excludes flights, accommodation and airport journeys. Check ticket prices separately.|Exemplos para refeições, transporte urbano e visitas. Voos, hospedagem e traslados não incluídos. Confira os ingressos.|Ejemplos para comidas, transporte urbano y visitas. No incluyen vuelos, alojamiento ni traslados. Comprueba las entradas.';
+ const action=(id,label)=>'<button type="button" id="'+id+'">'+tr(label)+'</button>';
+ function focusTitle(){stage.querySelector('h2').focus({preventScroll:true});box.scrollTop=0}
+ function paintQuiz(){
+   box.lang=['en','pt','es'][lang];el('matchClose').textContent=tr('Close|Fechar|Cerrar')+' ×';
+   const [key,title,opts]=questions[step],pick=ans[key];
+   el('matchProgress').textContent=(step+1)+' / 5';el('matchBar').value=step+1;
+   stage.innerHTML='<h2 tabindex="-1">'+tr(title)+'</h2><div class="answers">'+Object.entries(opts).map(([v,label])=>'<button type="button" data-choice="'+v+'" aria-pressed="'+(v===pick)+'">'+tr(label)+'</button>').join('')+'</div>'+
+    (step===1&&['family','friends'].includes(pick)?'<label>'+tr('Total travellers|Total de viajantes|Total de viajeros')+'<input type="number" id="matchParty" min="2" max="99" required inputmode="numeric" value="'+party+'"></label>':'')+
+    (step===2?'<p>'+tr(notice)+'</p>':'')+
+    '<div class="matchActions">'+(step?action('matchBack','← Back|← Voltar|← Atrás'):'')+action('matchNext',step===4?'Preview trip →|Ver roteiro →|Ver itinerario →':'Next →|Avançar →|Siguiente →')+'</div>';
+   el('matchNext').disabled=!pick;
+   if(step)el('matchBack').onclick=()=>{step--;paintQuiz()};
+   stage.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
+     const v=b.dataset.choice;
+     if(step===1&&pick!==v)party={solo:1,couple:2,family:4,friends:3}[v];
+     ans[key]=v;paintQuiz();stage.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+   });
+   el('matchNext').onclick=()=>{
+    if(!ans[key])return;
+    if(el('matchParty')){if(!el('matchParty').reportValidity())return;party=el('matchParty').valueAsNumber}
+    if(step===4)preview();else{step++;paintQuiz()}
+   };
+   focusTitle();
+ }
+ function preview(){
+   const {days,base,interest,budget,who}=ans,paid=budget==='flex',pace=who==='family'?'easy':'regular';
+   const total=allowances[paid?'balanced':'simple'].reduce((a,b)=>a+b,0)*party*Number(days);
+   const picks=choose(+days,base,interest,'');
+   const lines=picks.map((route,i)=>{
+     const [title,,,area,,list,extra]=route;
+     const {main}=stopsFor(list,extra,false,paid,'',pace);
+     return '<li><strong>'+tr('Day|Dia|Día')+' '+(i+1)+' · '+esc(lang?areas[area][0]:title)+'</strong><br>'+main.map(id=>esc(places[id].name)).join(' → ')+'</li>';
+   }).join('');
+   stage.innerHTML='<h2 tabindex="-1">'+tr('Your Istanbul match|Seu roteiro em Istambul|Tu plan para Estambul')+'</h2><p>'+esc(tr(tips[who]))+'</p><div class="matchTotal"><strong>'+money(total)+'</strong> · '+party+' '+tr(party===1?'traveller|viajante|viajero':'travellers|viajantes|viajeros')+' · '+days+' '+tr(days==='1'?'day|dia|día':'days|dias|días')+'</div><p>'+tr(notice)+'</p><ol>'+lines+'</ol><p>'+tr('Save replaces your latest itinerary and spending settings on this device. Saved places and recorded expenses stay unchanged.|Salvar substitui o roteiro e o orçamento anteriores neste dispositivo. Os lugares e gastos registrados são mantidos. O plano detalhado está em inglês.|Guardar sustituye el itinerario y el presupuesto anteriores en este dispositivo. Se mantienen los lugares y gastos registrados. El plan detallado está en inglés.')+'</p><div class="matchActions">'+action('matchBack','← Edit|← Editar|← Editar')+action('matchApply','Save and open plan →|Salvar e abrir · EN →|Guardar y abrir · EN →')+'</div>';
+   el('matchBack').onclick=paintQuiz;
+   el('matchApply').onclick=()=>{
+     for(const [name,value] of Object.entries({days,base,interest,budget,pace,must:''}))form.elements.namedItem(name).value=value;
+     el('party').value=party;el('styleCost').value='auto';overrides={};budgetPair=false;
+     box.close();build(true);updateCosts(true);
+     window.tcAction?.('match_complete','planner');
+     el('summary').scrollIntoView({block:'start'});el('summary').focus({preventScroll:true});
+   };
+   focusTitle();
+ }
+ function openQuiz(hash=location.hash){
+  const m=hash.match(/^#match(?:-(pt|es))?$/);
+  if(!m||box.open)return;
+  lang=m[1]==='pt'?1:m[1]==='es'?2:0;step=0;ans={};party=2;
+  box.showModal();paintQuiz();window.tcAction?.('match_start','planner');
+ }
+ el('matchLaunch').onclick=()=>openQuiz('#match');
+ el('matchClose').onclick=()=>box.close();
+ box.onclose=()=>{if(/^#match(?:-(pt|es))?$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)};
+ window.addEventListener('hashchange',()=>{if(box.open&&!location.hash.startsWith('#match'))box.close();else openQuiz()});
+ openQuiz();
+}
+
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/trip-worker.js',{scope:'/trip'}).then(()=>navigator.serviceWorker.ready).then(()=>{el('offline').textContent='Planner ready offline. Directions, guides and bookings need a connection.'}).catch(()=>{el('offline').textContent='Stay online to use this planner.'});
 })();

@@ -22,6 +22,10 @@
   "description": "Build an Istanbul itinerary, save it on your phone and estimate daily spending.",
   "shortcuts": [
     {
+      "name": "Trip Match",
+      "url": "/trip#match"
+    },
+    {
       "name": "Near me in Istanbul",
       "url": "/trip#near"
     },
