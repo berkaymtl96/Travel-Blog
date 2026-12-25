@@ -29,9 +29,10 @@ function menu(){
  const group=(title,ids)=>ids.length?'<optgroup label="'+title+'">'+ids.map(id=>'<option value="'+id+'">'+esc(places[id].name)+'</option>').join('')+'</optgroup>':'';
  el('must').innerHTML='<option value="">Choose for me</option>'+group('Your saved stops',all.filter(id=>set.has(id)))+Object.keys(areas).sort((a,b)=>areas[a][0].localeCompare(areas[b][0])).map(k=>group(esc(areas[k][0]),all.filter(id=>!set.has(id)&&places[id].area===k))).join('');el('must').value=selected||'';
 }
+const pin=id=>(pins[id]||places[id].name+', '+areas[places[id].area][0])+', Istanbul, Türkiye';
 function leg(from,to){
  if((places[to].ad&&!['galata-tower','dolmabahce-palace'].includes(to))||['anadolu-kavagi-akbaba','asiyan-museum','great-palace-mosaics','adile-sultan-palace'].includes(to))return '';
- const pin=id=>(pins[id]||places[id].name+', '+areas[places[id].area][0])+', Istanbul, Türkiye';
+ 
  if(from&&pin(from)===pin(to))return '<span class="leg">Same area · continue on foot</span>';
  const transit=!from||['sariyer','beykoz','goztepe','atasehir','camlica','sisli','besiktas','kanlica'].includes(places[to].area)||(to==='ortakoy-waterfront'&&from!=='ortakoy-mosque')||['muze-gazhane','ortakoy-mosque'].includes(to);
  const href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(pin(to))+(from?'&origin='+encodeURIComponent(pin(from)):'')+'&travelmode='+(transit?'transit':'walking');
@@ -183,6 +184,111 @@ el('wxToday').onclick=()=>{wxDate.value=cityDate(Date.now());wxMode.value='auto'
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshWeather()});
 setInterval(()=>{if(!document.hidden)refreshWeather()},300000);
 
+
+// Approximate landmarks from Wikipedia coordinates and OpenStreetMap via Mapcarta.
+// Area references are deliberately separate from individual landmark pins.
+const refPoints={"galata-tower":[41.0256556,28.9741556],"blue-mosque":[41.00528,28.97694],"hagia-sophia":[41.00833,28.98],"basilica-cistern":[41.00806,28.97778],"spice-bazaar":[41.01639,28.97056],"galata-bridge":[41.02,28.97306],"pera-museum":[41.03181,28.97519],"st-stephen-church":[41.0318,28.9497],"fener-red-school-walk":[41.029,28.949],"istanbul-modern":[41.0266,28.98436],"beylerbeyi-palace":[41.0425,29.04],"istanbul-toy-museum":[40.97593,29.07073],"serefiye-cistern":[41.00725,28.9726],"binbirdirek-cistern":[41.0075,28.97444],"emirgan-park":[41.10833,29.0525],"belgrad-forest":[41.19431,28.95138],"laleli-mosque":[41.01,28.95667],"zorlu-psm":[41.06667,29.01694],"dolmabahce-palace":[41.03944,29.00167],"topkapi-palace":[41.013,28.984],"suleymaniye-mosque":[41.01611,28.96389],"ortakoy-mosque":[41.04694,29.02694],"mihrimah-sultan-mosque":[41.02667,29.01611],"gulhane-park":[41.0127,28.9805],"eyup-sultan-mosque":[41.0479472,28.9337861],"yildiz-park":[41.0483,29.0156],"yildiz-palace":[41.04944,29.01111],"grand-camlica-mosque":[41.0347,29.0708],"kucuksu-pavilion":[41.07845,29.06485],"ataturk-arboretum":[41.17639,28.985],"camlica-tower":[41.01644,29.06547],"arasta-bazaar":[41.005,28.97776],"salt-galata":[41.02387,28.97347],"moda-seaside-walk":[40.9802,29.02808],"moda-pier-library":[40.97899,29.0251],"flower-passage":[41.0341,28.97792],"mandabatmaz":[41.03276,28.97617],"camondo-stairs":[41.02397,28.97378],"besiktas-books":[41.04105,29.00737],"bebek-park":[41.07591,29.04379],"bebek-mosque":[41.07681,29.04405],"istiklal-avenue":[41.0342,28.9789],"uskudar-sunset-shore":[41.01639,29.00986],"maidens-tower":[41.01639,29.00986],"yeldegirmeni-murals":[40.99371,29.02958],"balat-colourful-houses":[41.03131,28.94623],"fener-cafe-streets":[41.02982,28.95092],"muze-gazhane":[40.9975,29.043333333],"arnavutkoy-pier":[41.06683,29.043409],"baris-manco":[40.9818,29.0249],"kuzguncuk-bostan-walk":[41.03442,29.031502],"serdar-ekrem-street":[41.02651738,28.97510931],"uncular-gastronomi-sokagi":[41.024231,29.014439],"hafiz-sirkeci":[41.014725,28.975887]},districts={"kanlica":[41.1008,29.0647],"arnavutkoy":[41.0674,29.0435],"suleymaniye":[41.0162,28.9638],"bebek":[41.076,29.044],"karakoy":[41.024,28.976],"galata":[41.026,28.974],"besiktas":[41.043,29.006],"sariyer":[41.167,29.057],"eyupsultan":[41.048,28.934],"beyoglu":[41.033,28.977],"sirkeci":[41.015,28.976],"ortakoy":[41.048,29.027],"balat":[41.032,28.948],"sultanahmet":[41.006,28.977],"sisli":[41.06,28.987],"zeyrek":[41.02,28.957],"beyazit":[41.01,28.965],"laleli":[41.01,28.955],"moda":[40.981,29.025],"kadikoy":[40.99016,29.02337],"uskudar":[41.026,29.016],"kuzguncuk":[41.0344,29.0315],"beylerbeyi":[41.045,29.046],"kandilli":[41.075,29.058],"beykoz":[41.132,29.09],"camlica":[41.027,29.068],"atasehir":[40.99,29.123],"sultanbeyli":[40.96,29.269],"cukurcuma":[41.03,28.98],"eminonu":[41.017,28.971],"cengelkoy":[41.051,29.052],"goztepe":[40.973,29.067]};
+const sharedRefs={'bankalar-caddesi':'salt-galata','ortakoy-waterfront':'ortakoy-mosque','hurrem-sultan-tomb':'suleymaniye-mosque','pandeli':'spice-bazaar','recaizade-street':'yeldegirmeni-murals','bebek-pier':'bebek-park','arnavutkoy-houses':'arnavutkoy-pier','mustafa-iii-tomb':'laleli-mosque','kuzguncuk-antiques':'kuzguncuk-bostan-walk','kuzguncuk-tea-streets':'kuzguncuk-bostan-walk'};
+const mapPanel=document.createElement('details');
+mapPanel.id='journeyMap';
+mapPanel.innerHTML='<summary>Explore your trip map</summary><div class="mapDays" role="group" aria-label="Choose a day"></div><h3 id="mapHeading"></h3><div class="mapLayout"><div><div id="tripCanvas" aria-label="Map of main stops"></div><div id="mapNotice" role="status"></div><div id="mapInfo" aria-live="polite"></div></div><div><ol id="mapOrder"></ol><div id="wholeWalk"></div></div></div><p class="mapNote">Numbers show the visiting order. Shared numbers mark nearby stops. Pins are approximate and area markers show the neighbourhood only. Check entrances, meeting points and live routes before setting out. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. <a href="/transport-map">Transport map →</a></p>';
+el('days').before(mapPanel);
+let dayMap,markerLayer,libPromise,shownDay=0,highlight=0;
+function mapData(ids){
+ return ids.map((id,i)=>{
+  const area=places[id].area,point=refPoints[id],ref=sharedRefs[id];
+  const directions=leg(ids[i-1],id);
+  const note=!directions?'Confirm access or the meeting point in your guide or booking.':!point?'Area only · '+areas[area][0]:id==='maidens-tower'?'Shore view at Salacak':'Approximate location';
+  return {id,point:point||refPoints[ref]||districts[area],note,directions,areaOnly:!point,index:i};
+ });
+}
+function walkingLink(rows){
+ if(rows.length<2||rows.some((r,i)=>!r.directions||(i&&r.directions.includes('travelmode=transit'))))return '';
+ const names=rows.map(r=>pin(r.id)).filter((v,i,a)=>v!==a[i-1]);
+ if(names.length<2)return '';
+ const q=new URLSearchParams({api:'1',origin:names[0],destination:names.at(-1),travelmode:'walking'});
+ if(names.length>2)q.set('waypoints',names.slice(1,-1).join('|'));
+ return '<a class="leg" href="https://www.google.com/maps/dir/?'+esc(q.toString())+'" target="_blank" rel="noopener noreferrer">Open full walk in Google Maps ↗</a>';
+}
+function getMapping(){
+ if(libPromise)return libPromise;
+ libPromise=new Promise((resolve,reject)=>{
+  const base='https://unpkg.com/leaflet@1.9.4/dist/';
+  const css=document.createElement('link'),lib=document.createElement('script');
+  css.rel='stylesheet';css.href=base+'leaflet.css';lib.src=base+'leaflet.js';
+  const timer=setTimeout(()=>reject(Error()),12000);
+  Promise.all([css,lib].map(asset=>new Promise((ok,fail)=>{asset.onload=ok;asset.onerror=fail;document.head.append(asset)}))).then(()=>{clearTimeout(timer);resolve(window.L)},reject);
+ });
+ return libPromise;
+}
+function currentRows(){return mapData(outings[shownDay].id.split(','))}
+function markStops(){
+ if(!dayMap||!mapPanel.open)return;
+ const L=window.L,groups=[];
+ markerLayer.clearLayers();
+ for(const row of currentRows()){
+  const px=dayMap.latLngToLayerPoint(row.point);
+  const group=groups.find(g=>g.px.distanceTo(px)<42);
+  if(group)group.rows.push(row);else groups.push({px,rows:[row]});
+ }
+ for(const {rows} of groups){
+  const active=rows.some(r=>r.index===highlight);
+  const numbers=rows.map(r=>r.index+1).join('·');
+  const label=rows.map(r=>(r.index+1)+' '+places[r.id].name).join(', ');
+  const icon=L.divIcon({className:'tripPin'+(active?' selected':'')+(rows.every(r=>r.areaOnly)?' approx':''),html:numbers,iconSize:[Math.max(32,numbers.length*9+12),32]});
+  const marker=L.marker(rows[0].point,{icon,title:label,alt:label,zIndexOffset:active?500:0}).addTo(markerLayer);
+  marker.getElement().setAttribute('aria-label',label);
+  marker.on('click',()=>selectStop(rows[(rows.findIndex(r=>r.index===highlight)+1)%rows.length].index,false));
+ }
+}
+function selectStop(n,focus){
+ const row=currentRows()[n];if(!row)return;
+ highlight=n;
+ for(const b of el('mapOrder').querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.stop===n));
+ el('mapInfo').innerHTML='<b>'+(n+1)+' · <a href="/places/'+row.id+'">'+esc(places[row.id].name)+'</a></b><br>'+esc(row.note);
+ if(focus&&dayMap)dayMap.panTo(row.point);
+ markStops();
+}
+function fitDay(){
+ if(!dayMap||!mapPanel.open)return;
+ dayMap.invalidateSize({pan:false});
+ dayMap.fitBounds(currentRows().map(r=>r.point),{padding:[38,38],maxZoom:16,animate:false});
+ markStops();
+}
+async function openDay(index){
+ shownDay=index;
+ for(const b of mapPanel.querySelectorAll('[data-mapday]'))b.setAttribute('aria-pressed',String(+b.dataset.mapday===index));
+ el('mapHeading').textContent=outings[index].title;
+ const rows=currentRows();
+ el('mapOrder').innerHTML=rows.map(r=>'<li><button type="button" data-stop="'+r.index+'"><span>'+(r.index+1)+'</span>'+esc(places[r.id].name)+'</button><div>'+(r.directions||esc(r.note))+'</div></li>').join('');
+ el('wholeWalk').innerHTML=walkingLink(rows);
+ selectStop(0,false);
+ if(dayMap){fitDay();return}
+ el('mapNotice').textContent='Loading street map…';
+ try{
+  const L=await getMapping();
+  if(!mapPanel.open||dayMap)return;
+  dayMap=L.map('tripCanvas',{scrollWheelZoom:false,zoomControl:true});
+  markerLayer=L.layerGroup().addTo(dayMap);
+  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'});
+  el('mapNotice').textContent='';
+  tiles.on('tileerror',()=>{el('mapNotice').textContent='Some map tiles are unavailable. Use the numbered list and directions.'});
+  tiles.addTo(dayMap);dayMap.on('zoomend',markStops);fitDay();
+ }catch{libPromise=null;el('mapNotice').textContent='Street map unavailable. Use the stop list or reopen the map to retry.'}
+}
+function syncTripMap(){
+ shownDay=0;
+ mapPanel.querySelector('.mapDays').innerHTML=outings.map((d,i)=>'<button type="button" data-mapday="'+i+'">Day '+(i+1)+'</button>').join('');
+ if(mapPanel.open)openDay(0);
+}
+mapPanel.ontoggle=()=>{if(mapPanel.open)openDay(shownDay)};
+mapPanel.onclick=e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ if(b.dataset.mapday!==undefined)openDay(+b.dataset.mapday);
+ if(b.dataset.stop!==undefined)selectStop(+b.dataset.stop,true);
+};
+
 function render(){
  outings=[];
  const {days,base,interest,budget,pace,must}=Object.fromEntries(new FormData(form)),picked=choose(+days,base,interest,must),paid=budget==='flex';
@@ -201,15 +307,15 @@ function render(){
  const stops='<aside hidden class="wxDay" id="wxDay'+i+'"></aside>'+box+'<span class="day-amount" id="cost'+i+'"></span>'+rows(main,false)+(spare.length?'<details class="extra"><summary>Other options ('+spare.length+')</summary>'+rows(spare,true)+'</details>':'');
  let offer='';
  if(paid&&ad&&!(i>0&&must===ad)&&(!ids.includes(ad)||main.includes(ad))){const url=new URL(places[ad].ad);url.searchParams.set('cmp','tc_trip_'+ad.replaceAll('-','_'));offer='<p class="note"><strong>Optional · Ad</strong> · TwoConts may earn a commission at no extra cost to you.<br><a rel="sponsored noopener noreferrer" target="_blank" href="'+esc(url.href)+'">'+esc(label)+' on GetYourGuide ↗</a><br>Check dates, inclusions and cancellation terms before booking.</p>'}
- return '<article><small>Day '+(i+1)+' · '+(zone==='asia'?'Asia':'Europe')+'</small><h2>'+esc(title)+'</h2><p>'+esc(note)+'</p>'+stops+offer+'<div class="links"><a href="/area-'+area+'">Neighbourhood guide →</a></div></article>'
- }).join('');paint();showCosts(paid);refreshWeather();
+ return '<article><small>Day '+(i+1)+' · '+(zone==='asia'?'Asia':'Europe')+'</small><h2>'+esc(title)+'</h2><button class="mapJump" type="button" data-jump="'+i+'">Map day '+(i+1)+' →</button><p>'+esc(note)+'</p>'+stops+offer+'<div class="links"><a href="/area-'+area+'">Neighbourhood guide →</a></div></article>'
+ }).join('');paint();showCosts(paid);refreshWeather();syncTripMap();
 }
 function restore(){let str=location.hash.slice(1);if(!str)try{str=localStorage.getItem(key)||''}catch{}
  form.reset();const params=new URLSearchParams(str);for(const field of form.querySelectorAll('select')){const val=params.get(field.name)??[...field.options].find(o=>o.defaultSelected)?.value??field.options[0].value;if([...field.options].some(o=>o.value===val))field.value=val}render()}
 function build(track=false){const hash=new URLSearchParams(new FormData(form)).toString();history.replaceState(null,'','#'+hash);render();try{localStorage.setItem(key,hash);msg.textContent='Itinerary saved on this device. Review your spending plan below.'}catch{msg.textContent='Use Share to keep a copy. Browser storage is unavailable.'}if(track)window.tcAction?.('trip_build','planner')}
 form.onsubmit=e=>{e.preventDefault();build(true);el('summary').scrollIntoView({block:'start'})};
 form.onchange=()=>{msg.textContent='Build your itinerary to apply these changes.'};
-el('days').onclick=e=>{const b=e.target.closest('[data-save]');if(!b)return;const set=read(),id=b.dataset.save;if(set.has(id))set.delete(id);else set.add(id);try{localStorage.setItem(saved,JSON.stringify([...set]));paint();menu();if(set.has(id))window.tcAction?.('save_place','trip')}catch{b.textContent='Storage unavailable'}};
+el('days').onclick=e=>{const jump=e.target.closest('[data-jump]');if(jump){shownDay=+jump.dataset.jump;if(mapPanel.open)openDay(shownDay);else mapPanel.open=true;mapPanel.scrollIntoView({block:'start'});mapPanel.querySelector('summary').focus({preventScroll:true});return}const b=e.target.closest('[data-save]');if(!b)return;const set=read(),id=b.dataset.save;if(set.has(id))set.delete(id);else set.add(id);try{localStorage.setItem(saved,JSON.stringify([...set]));paint();menu();if(set.has(id))window.tcAction?.('save_place','trip')}catch{b.textContent='Storage unavailable'}};
 el('share').onclick=async()=>{build();const url=location.origin+'/trip'+location.hash;try{if(navigator.share)await navigator.share({title:'My Istanbul itinerary',url});else{await navigator.clipboard.writeText(url);msg.textContent='Itinerary link copied.'}window.tcAction?.('trip_share','planner')}catch(e){if(e.name!=='AbortError')msg.textContent=url}};
 el('print').onclick=()=>{build();window.print()};window.addEventListener('storage',()=>{paint();menu()});window.addEventListener('pageshow',()=>{paint();menu()});menu();window.addEventListener('hashchange',restore);restore();
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();el('install').hidden=false;el('install').onclick=async()=>{el('install').hidden=true;await e.prompt()}});
