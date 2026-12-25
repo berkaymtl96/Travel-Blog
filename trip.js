@@ -223,7 +223,7 @@ function getMapping(){
 }
 function currentRows(){return mapData(outings[shownDay].id.split(','))}
 function markStops(){
- if(!dayMap||!mapPanel.open)return;
+ if(!dayMap||!markerLayer||!mapPanel.open)return;
  const L=window.L,groups=[];
  markerLayer.clearLayers();
  for(const row of currentRows()){
@@ -237,7 +237,7 @@ function markStops(){
   const label=rows.map(r=>(r.index+1)+' '+places[r.id].name).join(', ');
   const icon=L.divIcon({className:'tripPin'+(active?' selected':'')+(rows.every(r=>r.areaOnly)?' approx':''),html:numbers,iconSize:[Math.max(32,numbers.length*9+12),32]});
   const marker=L.marker(rows[0].point,{icon,title:label,alt:label,zIndexOffset:active?500:0}).addTo(markerLayer);
-  marker.getElement().setAttribute('aria-label',label);
+  marker.getElement()?.setAttribute('aria-label',label);
   marker.on('click',()=>selectStop(rows[(rows.findIndex(r=>r.index===highlight)+1)%rows.length].index,false));
  }
 }
@@ -268,13 +268,13 @@ async function openDay(index){
  try{
   const L=await getMapping();
   if(!mapPanel.open||dayMap)return;
-  dayMap=L.map('tripCanvas',{scrollWheelZoom:false,zoomControl:true});
+  dayMap=L.map('tripCanvas',{scrollWheelZoom:false,zoomControl:true}).setView(currentRows()[0].point,15);
   markerLayer=L.layerGroup().addTo(dayMap);
   const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'});
   el('mapNotice').textContent='';
   tiles.on('tileerror',()=>{el('mapNotice').textContent='Some map tiles are unavailable. Use the numbered list and directions.'});
   tiles.addTo(dayMap);dayMap.on('zoomend',markStops);fitDay();
- }catch{libPromise=null;el('mapNotice').textContent='Street map unavailable. Use the stop list or reopen the map to retry.'}
+ }catch{if(dayMap){dayMap.remove();dayMap=null;markerLayer=null}libPromise=null;el('mapNotice').textContent='Street map unavailable. Use the stop list or reopen the map to retry.'}
 }
 function syncTripMap(){
  shownDay=0;
