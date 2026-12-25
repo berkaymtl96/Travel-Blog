@@ -281,7 +281,7 @@ function syncTripMap(){
  mapPanel.querySelector('.mapDays').innerHTML=outings.map((d,i)=>'<button type="button" data-mapday="'+i+'">Day '+(i+1)+'</button>').join('');
  if(mapPanel.open)openDay(0);
 }
-mapPanel.ontoggle=()=>{if(mapPanel.open)openDay(shownDay)};
+mapPanel.ontoggle=()=>{if(mapPanel.open){openDay(shownDay);window.tcAction?.('trip_map_open','planner')}};
 mapPanel.onclick=e=>{
  const b=e.target.closest('button');
  if(!b)return;
@@ -309,6 +309,8 @@ function render(){
  if(paid&&ad&&!(i>0&&must===ad)&&(!ids.includes(ad)||main.includes(ad))){const url=new URL(places[ad].ad);url.searchParams.set('cmp','tc_trip_'+ad.replaceAll('-','_'));offer='<p class="note"><strong>Optional · Ad</strong> · TwoConts may earn a commission at no extra cost to you.<br><a rel="sponsored noopener noreferrer" target="_blank" href="'+esc(url.href)+'">'+esc(label)+' on GetYourGuide ↗</a><br>Check dates, inclusions and cancellation terms before booking.</p>'}
  return '<article><small>Day '+(i+1)+' · '+(zone==='asia'?'Asia':'Europe')+'</small><h2>'+esc(title)+'</h2><button class="mapJump" type="button" data-jump="'+i+'">Map day '+(i+1)+' →</button><p>'+esc(note)+'</p>'+stops+offer+'<div class="links"><a href="/area-'+area+'">Neighbourhood guide →</a></div></article>'
  }).join('');paint();showCosts(paid);refreshWeather();syncTripMap();
+ Object.assign(el('days').dataset,{trip_days:days,trip_interest:interest,trip_pace:pace,trip_budget:budget,first:outings[0].id.split(',')[0]});
+ document.dispatchEvent(new Event('tc-plan-ready'));
 }
 function restore(){let str=location.hash.slice(1);if(!str)try{str=localStorage.getItem(key)||''}catch{}
  form.reset();const params=new URLSearchParams(str);for(const field of form.querySelectorAll('select')){const val=params.get(field.name)??[...field.options].find(o=>o.defaultSelected)?.value??field.options[0].value;if([...field.options].some(o=>o.value===val))field.value=val}render()}

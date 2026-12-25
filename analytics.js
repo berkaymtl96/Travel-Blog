@@ -29,6 +29,79 @@ function clear(){
   }
  }
 }
+
+// Use only published place identifiers and the currently rendered plan.
+const catalogue=new Set('karabatak karakoy-after-rain galata-tower galata-bridge camondo-stairs bankalar-caddesi loi-bosphorus istanbul-modern fransiz-gecidi yeralti-camii kilic-ali-pasa-hamami galataport yildiz-palace seker-ahmet-pasa belgrad-forest pardon-boulangerie duatepe-park pierre-loti-hill roastory-coffee sirkeci-lokantasi olden-1772 visorante the-roof moda-pier-library bomonti-moda beylerbeyi-palace kandilli-pastanesi sukunet-library anadolu-hisari zeyrek-cistern ataturk-arboretum fener-red-school-walk caferaga-medresesi serefiye-cistern ural-ataman-museum asiyan-museum binbirdirek-cistern great-palace-mosaics garipce-village beykoz-glass-museum hidiv-pavilion otagtepe-fatih-grove muze-gazhane nezahat-gokyigit-garden kucuksu-pavilion mihrabat-grove aydos-castle-museum kuzguncuk-bostan-walk anadolu-kavagi-akbaba dolmabahce-palace ihlamur-pavilions emirgan-park eyup-sultan-mosque istiklal-avenue pera-museum flower-passage gulhane-park ortakoy-mosque ortakoy-waterfront st-stephen-church balat-colourful-houses fener-cafe-streets hagia-sophia blue-mosque basilica-cistern arasta-bazaar serdar-ekrem-street zeyrek-tiled-hammam yeldegirmeni-murals recaizade-street yeldegirmeni-cafes moda-seaside-walk moda-cafe-streets uskudar-sunset-shore mihrimah-sultan-mosque uskudar-fish-market kuzguncuk-tea-streets kuzguncuk-antiques beylerbeyi-port camlica-hill-park camlica-tower grand-camlica-mosque watergarden babylon-bomontiada grand-bazaar-rooftops-tour sultanahmet-three-landmarks-tour uskudar-bosphorus-zipline sultanahmet-sand-coffee-workshop fener-balat-walking-tour laleli-private-turkish-bath two-continents-food karakoy-gulluoglu nardis-jazz agora-balat salt-galata museum-of-innocence spice-bazaar topkapi-palace crr-harbiye besiktas-books yildiz-park ciya-sofrasi karga-kadikoy baris-manco maidens-tower ismet-baba cengelkoy-cinaralti istanbul-toy-museum kandilli-pier adile-sultan-palace laleli-mosque mustafa-iii-tomb cengelkoy-pier goztepe-60-yil goztepe-ozgurluk sahaflar-carsisi beyazit-mosque cukurcuma-hamami bebek-park bebek-pier bebek-mosque suleymaniye-mosque hurrem-sultan-tomb arnavutkoy-houses arnavutkoy-pier arnavutkoy-balikcisi kanlica-pier kanlica-yoghurt kanlica-iskender uncular-gastronomi-sokagi pandeli karakoy-lokantasi sultanahmet-koftesi hafiz-sirkeci mikla-pera 360-istanbul bova-jazz kubbeli-pera mandabatmaz zorlu-psm moc-nisantasi baylan-kadikoy fazil-bey basta-kadikoy viktor-levi kanaat-uskudar old-java-galata'.split(' '));
+const tours={"438955":["uskudar-bosphorus-zipline","Zipline Adventure with Bosphorus Views"],"446343":["galata-tower","Galata Tower"],"454786":["fener-balat-walking-tour","Fener & Balat Guided Walking Tour"],"593344":["laleli-private-turkish-bath","Private Turkish Bath, Massage & Spa in the Old City"],"643510":["grand-bazaar-rooftops-tour","Grand Bazaar: From Rooftops to the Secret Passages"],"697865":["dolmabahce-palace","Dolmabahçe Palace"],"980464":["sultanahmet-sand-coffee-workshop","Sand-Brewed Turkish Coffee Workshop"],"1051517":["sultanahmet-three-landmarks-tour","Blue Mosque, Hagia Sophia & Basilica Cistern Tour"],"1361409":["two-continents-food","Street food across two continents"]};
+const planner=placementPath==='/trip';
+const guideId=placementPath.split('/')[2];
+const isGuide=placementPath.startsWith('/places/')&&catalogue.has(guideId);
+const fromPlanner=isGuide&&(()=>{try{const u=new URL(document.referrer);return u.origin===location.origin&&u.pathname==='/trip'}catch{return false}})();
+const permitted=()=>active&&choice==='yes'&&read()==='yes'&&!window['ga-disable-'+id];
+function record(name,params){
+ if(!permitted())return;
+ function emit(){window.dataLayer.push(arguments)}
+ emit('event',name,{...params,send_to:id,page_location:location.origin+location.pathname});
+}
+function planFields(){
+ if(!planner)return {};
+ const d=document.getElementById('days')?.dataset||{},fields={};
+ const allowed={trip_days:['1','2','3','4','5','6','7'],trip_interest:['mix','history','food','coast','streets'],trip_pace:['easy','regular'],trip_budget:['flex','light']};
+ for(const [k,values] of Object.entries(allowed))if(values.includes(d[k]))fields[k]=d[k];
+ if(catalogue.has(d.first))fields.first_stop=d.first;
+ return fields;
+}
+function itemFor(a){
+ const u=new URL(a.href),tour=u.pathname.match(/-t(\d+)/)?.[1];
+ if(u.origin!=='https://www.getyourguide.com'||u.searchParams.get('partner_id')!=='GTFXDFQ'||!Object.hasOwn(tours,tour))return;
+ const [slug,name]=tours[tour];
+ const list=planner?'trip_planner':fromPlanner?'trip_to_guide':'place_guide';
+ const campaign=u.searchParams.get('cmp');
+ return {tour_id:tour,campaign_label:/^tc_[a-z0-9_]{1,85}$/.test(campaign||'')?campaign:'unlabelled',item_list_id:list,item_list_name:list,items:[{item_id:tour,item_name:name,item_category:slug,item_list_id:list,item_list_name:list}]};
+}
+let observer,observedPlan='',seen=new Set();
+function watchOffers(){
+ if(!permitted()||(!planner&&!isGuide))return;
+ const identity=JSON.stringify(planFields())+Array.from(document.querySelectorAll('#days article h2'),e=>e.textContent).join('|');
+ if(identity!==observedPlan){seen.clear();observedPlan=identity}
+ observer?.disconnect();
+ if('IntersectionObserver' in window){
+  const current=new IntersectionObserver(entries=>{
+   if(current!==observer||!permitted()||document.hidden)return;
+   for(const e of entries){
+    if(!e.target.isConnected||!e.isIntersecting||e.intersectionRatio<0.5)continue;
+    const offer=itemFor(e.target);
+    if(!offer||seen.has(offer.tour_id))continue;
+    seen.add(offer.tour_id);
+    record('view_item_list',{...planFields(),...offer});
+   }
+  },{threshold:0.5});
+  observer=current;
+ }
+ for(const a of document.querySelectorAll('a[rel~="sponsored"]')){
+  const offer=itemFor(a);if(!offer)continue;
+  if(fromPlanner&&!post&&offer.campaign_label==='tc_place_'+offer.tour_id){
+   const u=new URL(a.href);u.searchParams.set('cmp','tc_tripguide_'+offer.tour_id);a.href=u.href;
+  }
+  observer?.observe(a);
+ }
+}
+document.addEventListener('tc-plan-ready',watchOffers);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)watchOffers()});
+document.addEventListener('click',e=>{
+ if(!permitted())return;
+ const a=e.target.closest?.('a[href]');if(!a)return;
+ if(isGuide&&a.origin===location.origin&&a.pathname==='/trip')record('guide_plan_click',{place_id:guideId});
+ if(!planner)return;
+ const place=a.pathname.match(/^\/places\/([a-z0-9-]+)$/)?.[1];
+ const where=a.closest('#journeyMap')?'map':a.closest('.wxDay')?'weather':a.closest('.extra')?'optional':'route';
+ if(a.origin===location.origin&&catalogue.has(place))record('trip_place_click',{...planFields(),place_id:place,placement:where});
+ if(a.origin==='https://www.google.com'&&a.pathname==='/maps/dir/'){
+  const mode=new URL(a.href).searchParams.get('travelmode');
+  if(['walking','transit'].includes(mode))record('trip_directions',{...planFields(),placement:where,travel_mode:mode});
+ }
+},true);
+
 function start(){
  if(active||enteredWithQuery)return;
  active=true;
@@ -61,13 +134,14 @@ function start(){
  script.referrerPolicy='no-referrer';
  script.src='https://www.googletagmanager.com/gtag/js?id='+id;
  document.head.append(script);
+ watchOffers();
 }
 window.tcAction=(name,value)=>{
  if(!active||choice!=='yes'||read()!=='yes'||window['ga-disable-'+id])return;
- const choices={side_select:['asia','europe'],save_place:['planner','directory','place','trip'],trip_build:['planner'],trip_share:['planner'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
+ const choices={side_select:['asia','europe'],save_place:['planner','directory','place','trip'],trip_map_open:['planner'],trip_build:['planner'],trip_share:['planner'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
  if(!Object.hasOwn(choices,name)||!choices[name].includes(value))return;
  function emit(){window.dataLayer.push(arguments)}
- emit('event',name,{send_to:id,action_category:value,page_location:location.origin+location.pathname});
+ emit('event',name,{send_to:id,action_category:value,...planFields(),page_location:location.origin+location.pathname});
 };
 document.addEventListener('click',event=>{
  const side=event.target.closest?.('button[data-shore],button[data-side]');
@@ -77,11 +151,13 @@ document.addEventListener('click',event=>{
  const a=event.target.closest?.('a[rel~="sponsored"]');
  if(!a)return;
  const url=new URL(a.href);
- if(url.hostname!=='www.getyourguide.com'||url.searchParams.get('partner_id')!=='GTFXDFQ')return;
+ if(url.origin!=='https://www.getyourguide.com'||url.searchParams.get('partner_id')!=='GTFXDFQ')return;
  const tour=url.pathname.match(/-t(\d+)/)?.[1];
  if(!tour)return;
+ const item=(planner||isGuide)?itemFor(a):null;
+ if(item)record('select_item',{...planFields(),...item});
  function send(){window.dataLayer.push(arguments)}
- send('event','affiliate_click',{send_to:id,provider:'getyourguide',tour_id:tour,placement:placementPath.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/trip':'trip_planner','/itineraries':'itinerary','/food':'food_guide','/explore':'directory','/':'planner'}[placementPath]||'guide'),source_post:post?'instagram_'+(post==='karakoy'?'lunch':post):'untagged',campaign_label:url.searchParams.get('cmp')||'unlabelled',page_location:location.origin+location.pathname});
+ send('event','affiliate_click',{send_to:id,provider:'getyourguide',...planFields(),tour_id:tour,placement:fromPlanner?'trip_to_guide':placementPath.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/trip':'trip_planner','/itineraries':'itinerary','/food':'food_guide','/explore':'directory','/':'planner'}[placementPath]||'guide'),source_post:post?'instagram_'+(post==='karakoy'?'lunch':post):'untagged',campaign_label:item?.campaign_label||(/^tc_[a-z0-9_]{1,85}$/.test(url.searchParams.get('cmp')||'')?url.searchParams.get('cmp'):'unlabelled'),page_location:location.origin+location.pathname});
 },true);
 function init(){
  const host=document.createElement('div');
