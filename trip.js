@@ -338,7 +338,7 @@ if(el('near')){
    result.innerHTML=list.map((id,i)=>{
     const p=places[id],km=geo&&refPoints[id]?distance(point,refPoints[id]):null;
     const label=km==null?'':km<0.1?' · under 100 m':' · '+km.toFixed(1)+' km';
-    return '<article><small>'+(i+1)+' · '+esc(areas[p.area][0])+label+'</small><h3><a href="/places/'+id+'">'+esc(p.name)+'</a></h3><p>'+esc(p.tip)+'</p><div class="controls"><button type="button" data-save="'+id+'">Save</button><a href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(pin(id))+'" target="_blank" rel="noopener noreferrer">Map ↗</a></div></article>';
+    return '<article><small>'+(i+1)+' · '+esc(areas[p.area][0])+label+'</small><h3><a href="/places/'+id+'">'+esc(p.name)+'</a></h3><p><strong>'+esc(el('nearBudget').value==='light'&&['galata-tower','hagia-sophia'].includes(id)?'Exterior only · 10–20 minutes':p.time)+'</strong></p><p>'+esc(p.tip)+'</p><div class="controls"><button type="button" data-save="'+id+'">Save</button><a href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(pin(id))+'" target="_blank" rel="noopener noreferrer">Map ↗</a></div></article>';
    }).join('');
    paint();
  }
@@ -366,13 +366,20 @@ if(el('near')){
    if(token!==run)return;
    const sheltered=alternatives[area]?.[0]||[],open=alternatives[area]?.[1]||[];
    const priority=k=>(mode==='inside'&&sheltered.includes(k)||mode==='outside'&&open.includes(k)?5:0)+(evening&&/cafe|street|shore|waterfront|lokantasi|gulluoglu|food|uncular/.test(k)?8:0)+(count===1&&minutes(k,!light)?.[1]<=60?2:0);
-   let pool=ids.filter(k=>places[k].area===area&&(!light||low(k))&&(!point||refPoints[k]&&k!=='maidens-tower'&&distance(point,refPoints[k])<=5));
+   const allowance=[0,60,120,240][count];
+   const timeFor=k=>minutes(k,!light)?.[1]||Infinity;
+   let pool=ids.filter(k=>places[k].area===area&&timeFor(k)<=allowance&&(!light||low(k))&&(!point||refPoints[k]&&k!=='maidens-tower'&&distance(point,refPoints[k])<=5));
    pool.sort((a,b)=>priority(b)-priority(a)||(point?distance(point,refPoints[a])-distance(point,refPoints[b]):0));
-   let list=pool.slice(offset).concat(pool.slice(0,offset)).slice(0,count);
-   offset=pool.length>count?(offset+count)%pool.length:0;
-   el('again').hidden=pool.length<=count;
+   const list=[];let left=allowance;
+   for(const k of pool.slice(offset).concat(pool.slice(0,offset))){
+     const used=timeFor(k)+(list.length?15:0);
+     if(used>left)continue;
+     list.push(k);left-=used;if(list.length===count)break;
+   }
+   offset=pool.length>list.length?(offset+Math.max(1,list.length))%pool.length:0;
+   el('again').hidden=pool.length<=list.length;
    el('localGuide').href='/area-'+area;el('localGuide').textContent='All of '+areas[area][0]+' →';
-   status.textContent=clock+' Istanbul time'+weather+'. '+(evening?'Outside daytime hours. Check what’s open or save for tomorrow. ':'')+(light?'Use street views only for ticketed sights. ':'')+(mode==='inside'&&!list.some(k=>sheltered.includes(k))?'No matching shelter confirmed. Postpone exposed walks in bad weather. ':'')+(list.length?'Suggested stops, with travel and queues extra.':'No matching stops here. Try another area or include paid stops.');
+   status.textContent=clock+' Istanbul time'+weather+'. '+(evening?'Outside daytime hours. Check what’s open or save for tomorrow. ':'')+(light?'Use street views only for ticketed sights. ':'')+(mode==='inside'&&!list.some(k=>sheltered.includes(k))?'No matching shelter confirmed. Postpone exposed walks in bad weather. ':'')+(list.length?'Check travel times and queues separately.':'No timed stop fits. Allow more time, change area or use the full guide below.');
    cards(list,!!point);
  }
  function clearFix(){
