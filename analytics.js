@@ -55,13 +55,13 @@ function itemFor(a){
  const u=new URL(a.href),tour=u.pathname.match(/-t(\d+)/)?.[1];
  if(u.origin!=='https://www.getyourguide.com'||u.searchParams.get('partner_id')!=='GTFXDFQ'||!Object.hasOwn(tours,tour))return;
  const [slug,name]=tours[tour];
- const list=planner?'trip_planner':fromPlanner?'trip_to_guide':'place_guide';
+ const list=planner?'trip_planner':fromPlanner?'trip_to_guide':isGuide?'place_guide':placementPath==='/itineraries'?'itinerary':'guide';
  const campaign=u.searchParams.get('cmp');
  return {tour_id:tour,campaign_label:/^tc_[a-z0-9_]{1,85}$/.test(campaign||'')?campaign:'unlabelled',item_list_id:list,item_list_name:list,items:[{item_id:tour,item_name:name,item_category:slug,item_list_id:list,item_list_name:list}]};
 }
 let observer,observedPlan='',seen=new Set();
 function watchOffers(){
- if(!permitted()||(!planner&&!isGuide))return;
+ if(!permitted())return;
  const identity=JSON.stringify(planFields())+Array.from(document.querySelectorAll('#days article h2'),e=>e.textContent).join('|');
  if(identity!==observedPlan){seen.clear();observedPlan=identity}
  observer?.disconnect();
@@ -80,7 +80,7 @@ function watchOffers(){
  }
  for(const a of document.querySelectorAll('a[rel~="sponsored"]')){
   const offer=itemFor(a);if(!offer)continue;
-  if(fromPlanner&&!post&&offer.campaign_label==='tc_place_'+offer.tour_id){
+  if(fromPlanner&&!post&&(offer.campaign_label==='tc_place_'+offer.tour_id||offer.campaign_label==='tc_place_'+offer.tour_id+'_checks')){
    const u=new URL(a.href);u.searchParams.set('cmp','tc_tripguide_'+offer.tour_id);a.href=u.href;
   }
   observer?.observe(a);
@@ -138,7 +138,7 @@ function start(){
 }
 window.tcAction=(name,value)=>{
  if(!active||choice!=='yes'||read()!=='yes'||window['ga-disable-'+id])return;
- const choices={side_select:['asia','europe'],save_place:['planner','directory','place','trip'],trip_map_open:['planner'],trip_install:['planner'],trip_build:['planner'],trip_share:['planner'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
+ const choices={today_plan:['planner'],side_select:['asia','europe'],save_place:['planner','directory','place','trip'],trip_map_open:['planner'],trip_install:['planner'],trip_build:['planner'],trip_share:['planner'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
  if(!Object.hasOwn(choices,name)||!choices[name].includes(value))return;
  function emit(){window.dataLayer.push(arguments)}
  emit('event',name,{send_to:id,action_category:value,...planFields(),page_location:location.origin+location.pathname});
@@ -154,10 +154,10 @@ document.addEventListener('click',event=>{
  if(url.origin!=='https://www.getyourguide.com'||url.searchParams.get('partner_id')!=='GTFXDFQ')return;
  const tour=url.pathname.match(/-t(\d+)/)?.[1];
  if(!tour)return;
- const item=(planner||isGuide)?itemFor(a):null;
+ const item=itemFor(a);
  if(item)record('select_item',{...planFields(),...item});
  function send(){window.dataLayer.push(arguments)}
- send('event','affiliate_click',{send_to:id,provider:'getyourguide',...planFields(),tour_id:tour,placement:fromPlanner?'trip_to_guide':placementPath.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/trip':'trip_planner','/itineraries':'itinerary','/food':'food_guide','/explore':'directory','/':'planner'}[placementPath]||'guide'),source_post:post?'instagram_'+(post==='karakoy'?'lunch':post):'untagged',campaign_label:item?.campaign_label||(/^tc_[a-z0-9_]{1,85}$/.test(url.searchParams.get('cmp')||'')?url.searchParams.get('cmp'):'unlabelled'),page_location:location.origin+location.pathname});
+ send('event','affiliate_click',{send_to:id,provider:'getyourguide',link_position:a.dataset.position||'standard',...planFields(),tour_id:tour,placement:fromPlanner?'trip_to_guide':placementPath.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/trip':'trip_planner','/itineraries':'itinerary','/food':'food_guide','/explore':'directory','/':'planner'}[placementPath]||'guide'),source_post:post?'instagram_'+(post==='karakoy'?'lunch':post):'untagged',campaign_label:item?.campaign_label||(/^tc_[a-z0-9_]{1,85}$/.test(url.searchParams.get('cmp')||'')?url.searchParams.get('cmp'):'unlabelled'),page_location:location.origin+location.pathname});
 },true);
 function init(){
  const host=document.createElement('div');

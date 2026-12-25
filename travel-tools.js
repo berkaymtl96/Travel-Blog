@@ -33,7 +33,7 @@ function budget(){
  if(rate)result($('allTotals'),['EUR','GBP','TRY'].map(c=>['Trip total · '+c,money(sum*rate[c]/rate.TRY,c)]));
  $('basis').textContent=rate?source:'Lira only until rates are available.'
 }
-function update(){convert();budget()}
+function update(){convert();budget();ledger()}
 function set(data,label){rate=data;source=label;$('rateStatus').textContent=label+(data?' · €1 = '+data.TRY+' TRY / '+data.GBP+' GBP':'');update()}
 const valid=x=>Number.isFinite(x)&&x>=0.000001&&x<=1000000;
 async function refresh(){
@@ -77,6 +77,45 @@ function applyLinkedBudget(){
  requestAnimationFrame(()=>$('budget').scrollIntoView({block:'start'}));
  return true
 }
+
+const logKey='tc-ledger-v1',codes=['TRY','EUR','GBP'];
+function compare(){
+ const n=$('heads').valueAsNumber;
+ const total=k=>$('price'+k).valueAsNumber*($('per'+k).value==='one'?n:1)+$('fees'+k).valueAsNumber;
+ const [a,b]=['A','B'].map(k=>Math.round(total(k)*100));
+ $('compareResult').textContent=!Number.isFinite(a+b)||$('check').querySelector('input:invalid')||n<1?'Enter both prices, number of people and any fees.':('A '+money(a/100,'TRY')+' · B '+money(b/100,'TRY')+'. '+(a===b?'Same total.':(a<b?'A':'B')+' saves '+money(Math.abs(a-b)/100,'TRY')+' for your group.')+' Lower total per person '+money(Math.min(a,b)/(100*n),'TRY')+'.');
+}
+function logs(){
+ const list=JSON.parse(localStorage.getItem(logKey)||'[]');
+ if(!Array.isArray(list)||!list.every(x=>x&&codes.includes(x.code)&&Number.isSafeInteger(x.cents)&&x.cents>0&&typeof x.kind==='string'&&typeof x.date==='string'))throw Error();
+ return list;
+}
+function ledger(){
+ if(!$('spending'))return;
+ try{
+ const list=logs(),totals=codes.map(c=>[c,list.reduce((s,x)=>x.code===c?s+x.cents:s,0)/100]);
+ $('logStatus').textContent=list.length?list.length+(list.length===1?' expense · ':' expenses · ')+(rate?source:'Original amounts only'):'No expenses yet.';
+ const eur=rate?totals.reduce((s,[c,v])=>s+v/rate[c],0):0;
+ $('spentTotals').textContent=list.length?(rate?'Trip total ≈ '+codes.map(c=>money(eur*rate[c],c)).join(' / '):totals.filter(([,v])=>v).map(([c,v])=>money(v,c)).join(' + ')):'';
+ $('logRows').replaceChildren(...list.map((x,i)=>{
+ const row=document.createElement('div'),b=document.createElement('button');row.className='controls';
+ row.append(x.date+' · '+x.kind+' · '+money(x.cents/100,x.code)+' ');
+ b.textContent='Remove';b.setAttribute('aria-label','Remove '+row.textContent);
+ b.onclick=()=>{try{const current=logs();if(JSON.stringify(current)===JSON.stringify(list)){current.splice(i,1);localStorage.setItem(logKey,JSON.stringify(current))}ledger()}catch{$('logStatus').textContent='Unable to update browser storage.'}};
+ row.append(b);return row;
+ }).reverse());
+ }catch{$('logStatus').textContent='Browser storage unavailable. Expenses cannot be saved here.'}
+}
+if($('logSpend')){
+ $('check').oninput=compare;compare();
+ $('whenSpent').value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+ $('logSpend').onsubmit=e=>{e.preventDefault();try{
+ const list=logs();list.push({date:$('whenSpent').value,kind:$('kindSpent').value,cents:Math.round($('sumSpent').valueAsNumber*100),code:$('codeSpent').value});
+ localStorage.setItem(logKey,JSON.stringify(list));$('sumSpent').value='';ledger()
+ }catch{$('logStatus').textContent='Expense not saved. Check browser storage.'}};
+ window.addEventListener('storage',e=>{if(e.key===logKey)ledger()});ledger();
+}
+
 if(!applyLinkedBudget())budget();
 window.addEventListener('hashchange',applyLinkedBudget);
 refresh();

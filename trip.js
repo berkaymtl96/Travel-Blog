@@ -314,7 +314,7 @@ function render(){
  Object.assign(el('days').dataset,{trip_days:days,trip_interest:interest,trip_pace:pace,trip_budget:budget,first:outings[0].id.split(',')[0]});
  document.dispatchEvent(new Event('tc-plan-ready'));
 }
-function restore(){let str=location.hash.slice(1);if(!str)try{str=localStorage.getItem(key)||''}catch{}
+function restore(){let str=location.hash.slice(1);if(/^near(?:-|$)/.test(str))str='';if(!str)try{str=localStorage.getItem(key)||''}catch{}
  form.reset();const params=new URLSearchParams(str);for(const field of form.querySelectorAll('select')){const val=params.get(field.name)??[...field.options].find(o=>o.defaultSelected)?.value??field.options[0].value;if([...field.options].some(o=>o.value===val))field.value=val}render()}
 function build(track=false){const hash=new URLSearchParams(new FormData(form)).toString();history.replaceState(null,'','#'+hash);render();try{localStorage.setItem(key,hash);msg.textContent='Itinerary saved on this device. Review your spending plan below.'}catch{msg.textContent='Use Share to keep a copy. Browser storage is unavailable.'}if(track)window.tcAction?.('trip_build','planner')}
 form.onsubmit=e=>{e.preventDefault();build(true);el('summary').scrollIntoView({block:'start'})};
@@ -322,6 +322,97 @@ form.onchange=()=>{msg.textContent='Build your itinerary to apply these changes.
 el('days').onclick=e=>{const jump=e.target.closest('[data-jump]');if(jump){shownDay=+jump.dataset.jump;if(mapPanel.open)openDay(shownDay);else mapPanel.open=true;mapPanel.scrollIntoView({block:'start'});mapPanel.querySelector('summary').focus({preventScroll:true});return}const b=e.target.closest('[data-save]');if(!b)return;const set=read(),id=b.dataset.save;if(set.has(id))set.delete(id);else set.add(id);try{localStorage.setItem(saved,JSON.stringify([...set]));paint();menu();if(set.has(id))window.tcAction?.('save_place','trip')}catch{b.textContent='Storage unavailable'}};
 el('share').onclick=async()=>{build();const url=location.origin+'/trip'+location.hash;try{if(navigator.share)await navigator.share({title:'My Istanbul itinerary',url});else{await navigator.clipboard.writeText(url);msg.textContent='Itinerary link copied.'}window.tcAction?.('trip_share','planner')}catch(e){if(e.name!=='AbortError')msg.textContent=url}};
 el('print').onclick=()=>{build();window.print()};window.addEventListener('storage',()=>{paint();menu()});window.addEventListener('pageshow',()=>{paint();menu()});menu();window.addEventListener('hashchange',restore);restore();
+
+// A one-shot location fix stays in memory. Only store explicitly saved place IDs.
+if(el('near')){
+ const panel=el('near'),district=el('district'),status=el('todayStatus'),result=el('nearResults');
+ const ids=Object.keys(places),nearKey='tc-near-v1';
+ const distance=([a,b],[c,d])=>Math.hypot((a-c)*111.2,(b-d)*84);
+ const ranked=point=>Object.keys(refPoints).filter(k=>places[k]&&k!=='maidens-tower').map(k=>[k,distance(point,refPoints[k])]).sort((a,b)=>a[1]-b[1]);
+ const areasByName=Object.keys(areas).sort((a,b)=>areas[a][0].localeCompare(areas[b][0],'tr'));
+ district.innerHTML=areasByName.map(a=>'<option value="'+a+'">'+esc(areas[a][0])+'</option>').join('');
+ let point=null,fix=0,run=0,offset=0,shown=[],lastWeather;
+ const low=id=>/park|walk|street|mosque|shore|bridge|pier|stairs|houses|mural|caddesi|avenue|galataport|arasta-bazaar|spice-bazaar|passage|lanes|waterfront|hill|village|yeldegirmeni|sahaflar|galata-tower|maidens-tower|hagia-sophia/.test(id)&&!places[id].ad;
+ function cards(list,geo){
+   shown=list;
+   result.innerHTML=list.map((id,i)=>{
+    const p=places[id],km=geo&&refPoints[id]?distance(point,refPoints[id]):null;
+    const label=km==null?'':km<0.1?' · under 100 m':' · '+km.toFixed(1)+' km';
+    return '<article><small>'+(i+1)+' · '+esc(areas[p.area][0])+label+'</small><h3><a href="/places/'+id+'">'+esc(p.name)+'</a></h3><p>'+esc(p.tip)+'</p><div class="controls"><button type="button" data-save="'+id+'">Save</button><a href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(pin(id))+'" target="_blank" rel="noopener noreferrer">Map ↗</a></div></article>';
+   }).join('');
+   paint();
+ }
+ async function today(){
+   const token=++run,area=district.value,light=el('nearBudget').value==='light',count=+el('windowSize').value;
+   let mode=el('sky').value,weather='';
+   const now=Date.now(),clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'}).format(now);
+   const evening=parseInt(clock)>=18||parseInt(clock)<8;
+   if(mode==='auto'){
+     status.textContent='Checking central Istanbul weather…';
+     try{
+       if(!lastWeather||now-lastWeather.at>900000){
+        const res=await fetch('/api/weather',{signal:AbortSignal.timeout(5500)});
+        if(!res.ok)throw Error();
+        const data=await res.json();
+        if(!(Math.abs(now-Date.parse(data.updated))<12*hourMs))throw Error();
+        lastWeather={at:now,data};
+       }
+       const h=lastWeather.data.hours.find(x=>Date.parse(x.time)<=now&&now-Date.parse(x.time)<hourMs);
+       if(!h||!Number.isFinite(h.temp)||!h.code)throw Error();
+       mode=/rain|snow|sleet|thunder|fog/.test(h.code)||h.wind>=30||h.temp>=31||h.temp<5?'inside':'outside';
+       weather=' · '+Math.round(h.temp)+'°C in central Istanbul · '+(mode==='inside'?'shelter preferred':'outdoor ideas first');
+     }catch{mode='mix';weather=' · Weather unavailable. Check conditions locally.'}
+   }
+   if(token!==run)return;
+   const sheltered=alternatives[area]?.[0]||[],open=alternatives[area]?.[1]||[];
+   const priority=k=>(mode==='inside'&&sheltered.includes(k)||mode==='outside'&&open.includes(k)?5:0)+(evening&&/cafe|street|shore|waterfront|lokantasi|gulluoglu|food|uncular/.test(k)?8:0)+(count===1&&minutes(k,!light)?.[1]<=60?2:0);
+   let pool=ids.filter(k=>places[k].area===area&&(!light||low(k))&&(!point||refPoints[k]&&k!=='maidens-tower'&&distance(point,refPoints[k])<=5));
+   pool.sort((a,b)=>priority(b)-priority(a)||(point?distance(point,refPoints[a])-distance(point,refPoints[b]):0));
+   let list=pool.slice(offset).concat(pool.slice(0,offset)).slice(0,count);
+   offset=pool.length>count?(offset+count)%pool.length:0;
+   el('again').hidden=pool.length<=count;
+   el('localGuide').href='/area-'+area;el('localGuide').textContent='All of '+areas[area][0]+' →';
+   status.textContent=clock+' Istanbul time'+weather+'. '+(evening?'Outside daytime hours. Check what’s open or save for tomorrow. ':'')+(light?'Use street views only for ticketed sights. ':'')+(mode==='inside'&&!list.some(k=>sheltered.includes(k))?'No matching shelter confirmed. Postpone exposed walks in bad weather. ':'')+(list.length?'Suggested stops, with travel and queues extra.':'No matching stops here. Try another area or include paid stops.');
+   cards(list,!!point);
+ }
+ function clearFix(){
+   fix++;point=null;el('forget').hidden=true;el('gps').textContent='Using the selected neighbourhood. No coordinates saved.';
+ }
+ function reset(){offset=0;today()}
+ el('forget').onclick=()=>{clearFix();reset()};
+ district.onchange=()=>{clearFix();reset()};
+ for(const id of ['nearBudget','windowSize','sky'])el(id).onchange=reset;
+ el('todayBtn').onclick=()=>{reset();window.tcAction?.('today_plan','planner')};
+ el('again').onclick=today;
+ el('locate').onclick=()=>{
+   clearFix();run++;result.replaceChildren();shown=[];status.textContent='';const token=fix;el('gps').textContent='Finding your nearest mapped stop…';el('forget').hidden=false;
+   const fail=msg=>{if(token!==fix)return;clearFix();el('gps').textContent=msg+' Choose an area below.';reset()};
+   if(!navigator.geolocation)return fail('Location unavailable.');
+   navigator.geolocation.getCurrentPosition(({coords:c})=>{
+     if(token!==fix)return;
+     if(c.accuracy>2000)return fail('Location too approximate.');
+     const pos=[c.latitude,c.longitude],nearest=ranked(pos)[0];
+     if(!nearest||nearest[1]>5)return fail('No mapped stop within 5 km.');
+     point=pos;district.value=places[nearest[0]].area;
+     el('gps').textContent='Showing mapped stops within 5 km in '+areas[district.value][0]+'. Approximate device accuracy '+Math.round(c.accuracy)+' m. Change area for more choices.';
+     reset();
+   },()=>fail('Location unavailable or declined.'),{maximumAge:60000,timeout:10000});
+ };
+ result.onclick=e=>{if(e.target.closest('[data-save]'))el('days').onclick(e)};
+ el('keepList').onclick=()=>{try{if(!shown.length){el('kept').textContent='Choose stops first.';return}localStorage.setItem(nearKey,JSON.stringify(shown));el('kept').textContent='List saved. Check the offline status below before disconnecting.'}catch{el('kept').textContent='Storage unavailable.'}};
+ el('readList').onclick=()=>{try{const list=JSON.parse(localStorage.getItem(nearKey)||'[]').filter(k=>ids.includes(k)).slice(0,3);if(!list.length){el('kept').textContent='No saved list yet.';return}clearFix();run++;cards(list,false);status.textContent='Saved list · Check today’s conditions before setting off.';el('kept').textContent='Saved list displayed above.';district.value=places[list[0]].area;el('localGuide').href='/area-'+district.value;el('localGuide').textContent='All of '+areas[district.value][0]+' →';el('again').hidden=true;offset=0}catch{el('kept').textContent='Saved list unavailable.'}};
+ el('dropList').onclick=()=>{try{localStorage.removeItem(nearKey);el('kept').textContent='Saved list removed.'}catch{el('kept').textContent='Storage unavailable.'}};
+ function enter(){
+   const match=location.hash.match(/^#near(?:-([a-z-]+))?$/);
+   if(!match)return;
+   clearFix();district.value=areasByName.includes(match[1])?match[1]:'sultanahmet';
+   if(panel.open)reset();else panel.open=true;
+   panel.scrollIntoView({block:'start'});
+ }
+ district.value='sultanahmet';
+ panel.ontoggle=()=>{if(panel.open)reset();else{clearFix();run++;result.replaceChildren();shown=[]}};
+ window.addEventListener('hashchange',enter);enter();
+}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();el('install').hidden=false;el('install').onclick=async()=>{el('install').hidden=true;await e.prompt();el('install').onclick=null}});
 window.addEventListener('appinstalled',()=>{el('install').hidden=true;window.tcAction?.('trip_install','planner')});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/trip-worker.js',{scope:'/trip'}).then(()=>navigator.serviceWorker.ready).then(()=>{el('offline').textContent='Planner ready offline. Directions, guides and bookings need a connection.'}).catch(()=>{el('offline').textContent='Stay online to use this planner.'});
