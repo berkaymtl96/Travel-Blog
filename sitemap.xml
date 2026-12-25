@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://twoconts.com/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://twoconts.com/airports</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://twoconts.com/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://twoconts.com/airports</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://twoconts.com/area-atasehir</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://twoconts.com/area-balat</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://twoconts.com/area-besiktas</loc><lastmod>2026-12-24</lastmod></url>
@@ -35,14 +35,14 @@
 
   <url><loc>https://twoconts.com/beyond</loc></url>
   <url><loc>https://twoconts.com/booking</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://twoconts.com/before-you-fly</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://twoconts.com/before-you-fly</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://twoconts.com/travel-tools</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://twoconts.com/travel-tips</loc></url>
 <url><loc>https://twoconts.com/food</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://twoconts.com/seasons</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://twoconts.com/pt/seasons</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://twoconts.com/es/seasons</loc><lastmod>2026-12-20</lastmod></url>
-<url><loc>https://twoconts.com/itineraries</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://twoconts.com/itineraries</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://twoconts.com/transport-map</loc></url>
   <url><loc>https://twoconts.com/contact</loc></url>
   <url><loc>https://twoconts.com/privacy</loc></url>
@@ -202,7 +202,7 @@
   <url><loc>https://twoconts.com/places/kanlica-pier</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://twoconts.com/places/kanlica-yoghurt</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://twoconts.com/places/kanlica-iskender</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://twoconts.com/istanbul-europe-or-asia</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://twoconts.com/istanbul-europe-or-asia</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://twoconts.com/karakoy-lunch</loc></url>
   <url><loc>https://twoconts.com/places/hagia-sophia</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://twoconts.com/explore</loc><lastmod>2026-12-19</lastmod></url>
@@ -256,16 +256,18 @@
   <url><loc>https://twoconts.com/mobile-internet</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twoconts.com/pt/mobile-internet</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://twoconts.com/es/mobile-internet</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://twoconts.com/instagram</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://twoconts.com/instagram</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://twoconts.com/where-to-stay</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://twoconts.com/pt/where-to-stay</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://twoconts.com/es/where-to-stay</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://twoconts.com/istanbul-trip-cost</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://twoconts.com/istanbul-trip-cost</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://twoconts.com/pt/istanbul-trip-cost</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://twoconts.com/es/istanbul-trip-cost</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://twoconts.com/pt/airports</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://twoconts.com/es/airports</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://twoconts.com/pt/transit</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://twoconts.com/es/transit</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://twoconts.com/trip</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://twoconts.com/trip</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://twoconts.com/dublin-to-istanbul</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://twoconts.com/free-things-to-do-in-istanbul</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>

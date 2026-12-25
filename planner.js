@@ -27,7 +27,7 @@ if($('days')){
    try{i.checked=localStorage.getItem(key)==='yes'}catch{warn()}
    i.onchange=()=>{update();try{if(i.checked)localStorage.setItem(key,'yes');else localStorage.removeItem(key)}catch{warn()}};
  }
- choose('length','days','days',1,update);
+ choose('length','days','days',location.hash==='#instagram'?1:3,update);
  $('print').onclick=()=>window.print();
 }
 if($('dish')){

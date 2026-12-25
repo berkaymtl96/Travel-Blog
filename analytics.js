@@ -4,7 +4,7 @@ if(location.hostname!=='twoconts.com'||window.tcMeasurement)return;
 window.tcMeasurement=true;
 const id='G-ZR118HGHLY',key='tc-analytics-v1',duration=180*86400000;
 const placementPath=location.pathname.replace(/^\/(pt|es)(?=\/|$)/,'')||'/';
-const socialGuide=location.hash==='#instagram'?({'/airports':'airports','/museum-pass':'pass','/transit':'transit','/travel-tools':'budget','/booking':'booking','/istanbul-europe-or-asia':'shores','/area-galata':'galata','/karakoy-lunch':'karakoy_lunch','/area-uskudar':'uskudar_walk','/area-balat':'balat_walk','/area-suleymaniye':'suleymaniye_walk','/area-kadikoy':'kadikoy_walk','/area-moda':'moda_walk','/area-kuzguncuk':'kuzguncuk_walk','/area-bebek':'bebek_walk','/itineraries':'firstday'}[location.pathname]||''):'';
+const socialGuide=location.pathname==='/itineraries'&&location.hash==='#ig-three'?'three':location.pathname==='/trip'&&location.hash==='#ig-budget'?'budget_pair':location.hash==='#instagram'?({'/airports':'airports','/museum-pass':'pass','/transit':'transit','/travel-tools':'budget','/booking':'booking','/istanbul-europe-or-asia':'shores','/area-galata':'galata','/karakoy-lunch':'karakoy_lunch','/area-uskudar':'uskudar_walk','/area-balat':'balat_walk','/area-suleymaniye':'suleymaniye_walk','/area-kadikoy':'kadikoy_walk','/area-moda':'moda_walk','/area-kuzguncuk':'kuzguncuk_walk','/area-bebek':'bebek_walk','/itineraries':'firstday'}[location.pathname]||''):'';
 const tripVia=['/airports','/itineraries'].includes(location.pathname)&&location.hash.match(/^#ig-(airports|firstday)$/);
 const via=tripVia||(location.pathname.startsWith('/places/')&&location.hash.match(/^#ig-(airports|pass|transit|budget|booking|shores|galata|balat|kadikoy|uskudar|moda|suleymaniye|kuzguncuk|karakoy|bebek|firstday)$/))||(['/food','/istanbul-europe-or-asia'].includes(location.pathname)&&location.hash.match(/^#ig-(bebek)$/));
 const post=via?via[1]:socialGuide.split('_')[0];
@@ -138,7 +138,7 @@ function start(){
 }
 window.tcAction=(name,value)=>{
  if(!active||choice!=='yes'||read()!=='yes'||window['ga-disable-'+id])return;
- const choices={side_select:['asia','europe'],save_place:['planner','directory','place','trip'],trip_map_open:['planner'],trip_build:['planner'],trip_share:['planner'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
+ const choices={side_select:['asia','europe'],save_place:['planner','directory','place','trip'],trip_map_open:['planner'],trip_install:['planner'],trip_build:['planner'],trip_share:['planner'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
  if(!Object.hasOwn(choices,name)||!choices[name].includes(value))return;
  function emit(){window.dataLayer.push(arguments)}
  emit('event',name,{send_to:id,action_category:value,...planFields(),page_location:location.origin+location.pathname});

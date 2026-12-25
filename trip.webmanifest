@@ -18,5 +18,16 @@
       "sizes": "512x512",
       "type": "image/png"
     }
+  ],
+  "description": "Build an Istanbul itinerary, save it on your phone and estimate daily spending.",
+  "shortcuts": [
+    {
+      "name": "Plan three days",
+      "url": "/trip#days=3"
+    },
+    {
+      "name": "Relaxed waterfront day",
+      "url": "/trip#days=1&interest=coast&pace=easy"
+    }
   ]
 }
