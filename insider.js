@@ -1,6 +1,6 @@
 (()=>{
  const el=id=>document.getElementById(id);
- el('tools').hidden=false;
+ el('save').hidden=false;
  el('save').onclick=()=>{
   const copy=el('walk').cloneNode(true);
   copy.querySelectorAll('.online').forEach(n=>n.remove());
@@ -9,10 +9,10 @@
   link.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
   link.download='TwoConts-Galata-Walk.html';document.body.append(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(link.href),60000);
-  el('saved').textContent='Open TwoConts-Galata-Walk.html from Downloads in your browser. If downloads are blocked, use Print or save PDF.';
+  el('saved').textContent='Open TwoConts-Galata-Walk.html from Downloads in your browser. If downloads are blocked, try the PDF link.';
   window.tcSample?.('offline');
  };
- el('print').onclick=()=>{window.tcSample?.('print');window.print()};
+ el('pdf').onclick=()=>{window.tcSample?.('pdf')};
  el('poll').hidden=false;
  el('poll').onclick=e=>{
   const b=e.target.closest('button');
