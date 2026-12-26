@@ -95,6 +95,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)watchOffer
 document.addEventListener('click',e=>{
  if(!permitted())return;
  const a=e.target.closest?.('a[href]');if(!a)return;
+ if(a.origin===location.origin&&a.pathname==='/trip'&&/^#match(?:-pt|-es)?$/.test(a.hash)){
+  record('match_link_click',{planner_language:a.hash.slice(7)||'en'});
+ }
+ if(!planner&&a.origin==='https://www.google.com'&&a.pathname==='/maps/dir/'&&new URL(a.href).searchParams.get('travelmode')==='walking')record('walk_map_click',{travel_mode:'walking'});
  if(isGuide&&a.origin===location.origin&&a.pathname==='/trip')record('guide_plan_click',{place_id:guideId});
  if(!planner)return;
  const place=a.pathname.match(/^\/(?:pt\/|es\/)?places\/([a-z0-9-]+)$/)?.[1];
