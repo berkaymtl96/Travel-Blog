@@ -46,6 +46,7 @@ function record(name,params){
 function planFields(){
  if(!planner)return {};
  const d=document.getElementById('days')?.dataset||{},fields={};
+ fields.planner_entry=d.entry==='match'?'trip_match':'planner';fields.planner_language=['pt','es'].includes(d.language)?d.language:'en';
  const allowed={trip_days:['1','2','3','4','5','6','7'],trip_interest:['mix','history','food','coast','streets'],trip_pace:['easy','regular'],trip_budget:['flex','light']};
  for(const [k,values] of Object.entries(allowed))if(values.includes(d[k]))fields[k]=d[k];
  if(catalogue.has(d.first))fields.first_stop=d.first;
@@ -55,7 +56,7 @@ function itemFor(a){
  const u=new URL(a.href),tour=u.pathname.match(/-t(\d+)/)?.[1];
  if(u.origin!=='https://www.getyourguide.com'||u.searchParams.get('partner_id')!=='GTFXDFQ'||!Object.hasOwn(tours,tour))return;
  const [slug,name]=tours[tour];
- const list=planner?'trip_planner':fromPlanner?'trip_to_guide':isGuide?'place_guide':placementPath==='/itineraries'?'itinerary':'guide';
+ const list=planner?(planFields().planner_entry==='trip_match'?'trip_match':'trip_planner'):fromPlanner?'trip_to_guide':isGuide?'place_guide':placementPath==='/itineraries'?'itinerary':'guide';
  const campaign=u.searchParams.get('cmp');
  return {tour_id:tour,campaign_label:/^tc_[a-z0-9_]{1,85}$/.test(campaign||'')?campaign:'unlabelled',item_list_id:list,item_list_name:list,items:[{item_id:tour,item_name:name,item_category:slug,item_list_id:list,item_list_name:list}]};
 }
@@ -93,7 +94,7 @@ document.addEventListener('click',e=>{
  const a=e.target.closest?.('a[href]');if(!a)return;
  if(isGuide&&a.origin===location.origin&&a.pathname==='/trip')record('guide_plan_click',{place_id:guideId});
  if(!planner)return;
- const place=a.pathname.match(/^\/places\/([a-z0-9-]+)$/)?.[1];
+ const place=a.pathname.match(/^\/(?:pt\/|es\/)?places\/([a-z0-9-]+)$/)?.[1];
  const where=a.closest('#journeyMap')?'map':a.closest('.wxDay')?'weather':a.closest('.extra')?'optional':'route';
  if(a.origin===location.origin&&catalogue.has(place))record('trip_place_click',{...planFields(),place_id:place,placement:where});
  if(a.origin==='https://www.google.com'&&a.pathname==='/maps/dir/'){
@@ -141,7 +142,7 @@ window.tcAction=(name,value)=>{
  const choices={match_start:['planner'],match_complete:['planner'],today_plan:['planner'],side_select:['asia','europe'],save_place:['planner','directory','place','trip'],trip_map_open:['planner'],trip_install:['planner'],trip_build:['planner'],trip_share:['planner'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
  if(!Object.hasOwn(choices,name)||!choices[name].includes(value))return;
  function emit(){window.dataLayer.push(arguments)}
- emit('event',name,{send_to:id,action_category:value,...planFields(),page_location:location.origin+location.pathname});
+ emit('event',name,{send_to:id,action_category:value,...(name==='match_start'?{}:planFields()),page_location:location.origin+location.pathname});
 };
 document.addEventListener('click',event=>{
  const side=event.target.closest?.('button[data-shore],button[data-side]');
