@@ -61,14 +61,17 @@ function itemFor(a){
  return {tour_id:tour,campaign_label:/^tc_[a-z0-9_]{1,85}$/.test(campaign||'')?campaign:'unlabelled',item_list_id:list,item_list_name:list,items:[{item_id:tour,item_name:name,item_category:slug,item_list_id:list,item_list_name:list}]};
 }
 let observer,observedPlan='',seen=new Set();
+const quizOpen=()=>planner&&document.getElementById('matchBox')?.open;
+const quizEvents=['match_start','match_step_2','match_step_3','match_step_4','match_step_5','match_preview'];
 function watchOffers(){
+ if(quizOpen()){observer?.disconnect();return}
  if(!permitted())return;
  const identity=JSON.stringify(planFields())+Array.from(document.querySelectorAll('#days article h2'),e=>e.textContent).join('|');
  if(identity!==observedPlan){seen.clear();observedPlan=identity}
  observer?.disconnect();
  if('IntersectionObserver' in window){
   const current=new IntersectionObserver(entries=>{
-   if(current!==observer||!permitted()||document.hidden)return;
+   if(current!==observer||!permitted()||document.hidden||quizOpen())return;
    for(const e of entries){
     if(!e.target.isConnected||!e.isIntersecting||e.intersectionRatio<0.5)continue;
     const offer=itemFor(e.target);
@@ -136,13 +139,20 @@ function start(){
  script.src='https://www.googletagmanager.com/gtag/js?id='+id;
  document.head.append(script);
  watchOffers();
+ if(quizOpen())document.dispatchEvent(new Event('tc-quiz-visible'));
 }
 window.tcAction=(name,value)=>{
  if(!active||choice!=='yes'||read()!=='yes'||window['ga-disable-'+id])return;
- const choices={match_start:['planner'],match_complete:['planner'],today_plan:['planner'],side_select:['asia','europe'],save_place:['planner','directory','place','trip'],trip_map_open:['planner'],trip_install:['planner'],trip_build:['planner'],trip_share:['planner'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
+ if(quizEvents.includes(name)){
+  const box=document.getElementById('matchBox');
+  if(value!=='planner'||!quizOpen()||!['en','pt','es'].includes(box.lang))return;
+  record(name,{action_category:'planner',planner_entry:'trip_match',planner_language:box.lang});
+  return true;
+ }
+ const choices={match_complete:['planner'],today_plan:['planner'],side_select:['asia','europe'],save_place:['planner','directory','place','trip'],trip_map_open:['planner'],trip_install:['planner'],trip_build:['planner'],trip_share:['planner'],pass_result:['uncertain','pass','separate','equal'],guide_open:['pass_itinerary']};
  if(!Object.hasOwn(choices,name)||!choices[name].includes(value))return;
  function emit(){window.dataLayer.push(arguments)}
- emit('event',name,{send_to:id,action_category:value,...(name==='match_start'?{}:planFields()),page_location:location.origin+location.pathname});
+ emit('event',name,{send_to:id,action_category:value,...planFields(),page_location:location.origin+location.pathname});
 };
 document.addEventListener('click',event=>{
  const side=event.target.closest?.('button[data-shore],button[data-side]');

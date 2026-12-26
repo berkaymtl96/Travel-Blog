@@ -498,6 +498,13 @@ window.addEventListener('appinstalled',()=>{el('install').hidden=true;window.tcA
 if(el('matchBox')){
  const box=el('matchBox'),stage=el('matchStage');
  let lang=0,step=0,ans={},party=2;
+ const reached=new Set();
+ let currentEvent='';
+ function measureQuiz(name){
+   currentEvent=name;
+   if(!reached.has(name)&&window.tcAction?.(name,'planner'))reached.add(name);
+ }
+ document.addEventListener('tc-quiz-visible',()=>{if(box.open&&currentEvent)measureQuiz(currentEvent)});
  const tr=s=>s.split('|')[lang]||s.split('|')[0];
  const questions=[
  ['days','How many full days do you have?|Quantos dias inteiros você tem?|¿Cuántos días completos tienes?',Object.fromEntries(Array.from({length:7},(_,i)=>[String(i+1),(i+1)+(i?' days|'+(i+1)+' dias|'+(i+1)+' días':' day|1 dia|1 día')]))],
@@ -518,6 +525,7 @@ if(el('matchBox')){
     (step===1&&['family','friends'].includes(pick)?'<label>'+tr('Total travellers|Total de viajantes|Total de viajeros')+'<input type="number" id="matchParty" min="2" max="99" required inputmode="numeric" value="'+party+'"></label>':'')+
     (step===2?'<p>'+tr(notice)+'</p>':'')+
     '<div class="matchActions">'+(step?action('matchBack','← Back|← Voltar|← Atrás'):'')+action('matchNext',step===4?'Preview trip →|Ver roteiro →|Ver itinerario →':'Next →|Avançar →|Siguiente →')+'</div>';
+   measureQuiz(step?'match_step_'+(step+1):'match_start');
    el('matchNext').disabled=!pick;
    if(el('matchParty'))el('matchParty').oninput=e=>{if(e.target.validity.valid)party=e.target.valueAsNumber};
    if(step)el('matchBack').onclick=()=>{step--;paintQuiz()};
@@ -544,6 +552,7 @@ if(el('matchBox')){
      return '<li><strong>'+tr('Day|Dia|Día')+' '+(i+1)+' · '+esc(lang?areas[area][0]:title)+'</strong><br>'+main.map(id=>esc(matchNames[id]?.[lang-1]||places[id].name)).join(' → ')+'</li>';
    }).join('');
    stage.innerHTML='<h2 tabindex="-1">'+tr('Your Istanbul match|Seu roteiro em Istambul|Tu plan para Estambul')+'</h2><p>'+esc(tr(tips[who]))+'</p><div class="matchTotal"><strong>'+('₺'+total.toLocaleString(['en-GB','pt-BR','es-ES'][lang]))+'</strong> · '+party+' '+tr(party===1?'traveller|viajante|viajero':'travellers|viajantes|viajeros')+' · '+days+' '+tr(days==='1'?'day|dia|día':'days|dias|días')+'</div><p>'+tr(notice)+'</p><ol>'+lines+'</ol><p>'+tr('Save replaces your latest itinerary and spending settings on this device. Saved places and recorded expenses stay unchanged.|Salvar substitui o roteiro e o orçamento anteriores neste dispositivo. Os lugares e gastos registrados são mantidos.|Guardar sustituye el itinerario y el presupuesto anteriores en este dispositivo. Se mantienen los lugares y gastos registrados.')+'</p><div class="matchActions">'+action('matchBack','← Edit|← Editar|← Editar')+action('matchApply','Save and open plan →|Salvar e abrir →|Guardar y abrir →')+'</div>';
+   measureQuiz('match_preview');
    el('matchBack').onclick=paintQuiz;
    el('matchApply').onclick=()=>{
      for(const [name,value] of Object.entries({days,base,interest,budget,pace,must:''}))form.elements.namedItem(name).value=value;
@@ -560,11 +569,11 @@ if(el('matchBox')){
   const m=hash.match(/^#match(?:-(pt|es))?$/);
   if(!m||box.open)return;
   lang=m[1]==='pt'?1:m[1]==='es'?2:0;step=0;ans={};party=2;
-  box.showModal();paintQuiz();window.tcAction?.('match_start','planner');
+  reached.clear();box.showModal();paintQuiz();
  }
  el('matchLaunch').onclick=()=>openQuiz(locale?'#match-'+locale:'#match');
  el('matchClose').onclick=()=>box.close();
- box.onclose=()=>{if(/^#match(?:-(pt|es))?$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)};
+ box.onclose=()=>{document.dispatchEvent(new Event('tc-plan-ready'));if(/^#match(?:-(pt|es))?$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)};
  window.addEventListener('hashchange',()=>{if(box.open&&!location.hash.startsWith('#match'))box.close();else openQuiz()});
  openQuiz();
 }
