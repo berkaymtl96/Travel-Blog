@@ -43,6 +43,16 @@ function record(name,params){
  function emit(){window.dataLayer.push(arguments)}
  emit('event',name,{...params,send_to:id,page_location:location.origin+location.pathname});
 }
+if(placementPath==='/insider'){
+ const sent=new Set();
+ window.tcSample=value=>{
+  if(!permitted()||!['offline','print','yes','lower','free'].includes(value))return false;
+  const event=({offline:'sample_download_click',print:'sample_print_click',yes:'pack_interest_yes',lower:'pack_interest_lower',free:'pack_interest_free'})[value];
+  const key=event.startsWith('pack_')?'poll':event;
+  if(sent.has(key))return false;
+  sent.add(key);record(event,{item_list_id:'insider_sample'});return true;
+ };
+}
 function planFields(){
  if(!planner)return {};
  const d=document.getElementById('days')?.dataset||{},fields={};
@@ -56,7 +66,7 @@ function itemFor(a){
  const u=new URL(a.href),tour=u.pathname.match(/-t(\d+)/)?.[1];
  if(u.origin!=='https://www.getyourguide.com'||u.searchParams.get('partner_id')!=='GTFXDFQ'||!Object.hasOwn(tours,tour))return;
  const [slug,name]=tours[tour];
- const list=a.closest('.quote')?'booking_compare':planner?(planFields().planner_entry==='trip_match'?'trip_match':'trip_planner'):fromPlanner?'trip_to_guide':isGuide?'place_guide':placementPath==='/itineraries'?'itinerary':'guide';
+ const list=placementPath==='/insider'?'insider_sample':a.closest('.quote')?'booking_compare':planner?(planFields().planner_entry==='trip_match'?'trip_match':'trip_planner'):fromPlanner?'trip_to_guide':isGuide?'place_guide':placementPath==='/itineraries'?'itinerary':'guide';
  const campaign=u.searchParams.get('cmp');
  return {tour_id:tour,campaign_label:/^tc_[a-z0-9_]{1,85}$/.test(campaign||'')?campaign:'unlabelled',item_list_id:list,item_list_name:list,items:[{item_id:tour,item_name:name,item_category:slug,item_list_id:list,item_list_name:list}]};
 }
@@ -172,7 +182,7 @@ document.addEventListener('click',event=>{
  const item=itemFor(a);
  if(item)record('select_item',{...planFields(),...item});
  function send(){window.dataLayer.push(arguments)}
- send('event','affiliate_click',{send_to:id,provider:'getyourguide',link_position:a.dataset.position||'standard',...planFields(),tour_id:tour,placement:a.closest('.quote')?'booking_compare':fromPlanner?'trip_to_guide':placementPath.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/trip':'trip_planner','/itineraries':'itinerary','/food':'food_guide','/explore':'directory','/':'planner'}[placementPath]||'guide'),source_post:post?'instagram_'+(post==='karakoy'?'lunch':post):'untagged',campaign_label:item?.campaign_label||(/^tc_[a-z0-9_]{1,85}$/.test(url.searchParams.get('cmp')||'')?url.searchParams.get('cmp'):'unlabelled'),page_location:location.origin+location.pathname});
+ send('event','affiliate_click',{send_to:id,provider:'getyourguide',link_position:a.dataset.position||'standard',...planFields(),tour_id:tour,placement:placementPath==='/insider'?'insider_sample':a.closest('.quote')?'booking_compare':fromPlanner?'trip_to_guide':placementPath.startsWith('/places/')?'place':({'/karakoy-lunch':'karakoy_lunch','/trip':'trip_planner','/itineraries':'itinerary','/food':'food_guide','/explore':'directory','/':'planner'}[placementPath]||'guide'),source_post:post?'instagram_'+(post==='karakoy'?'lunch':post):'untagged',campaign_label:item?.campaign_label||(/^tc_[a-z0-9_]{1,85}$/.test(url.searchParams.get('cmp')||'')?url.searchParams.get('cmp'):'unlabelled'),page_location:location.origin+location.pathname});
 },true);
 function init(){
  const host=document.createElement('div');
