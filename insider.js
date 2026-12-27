@@ -14,17 +14,22 @@
  };
  el('bundle').onclick=()=>{window.tcSample?.('bundle')};
  el('pdf').onclick=()=>{window.tcSample?.('pdf')};
- el('poll').hidden=false;
- el('poll').onclick=e=>{
-  const b=e.target.closest('button');
-  if(!b||b.disabled)return;
-  if(!window.tcSample?.(b.value)){
-   el('reply').textContent='Your response wasn’t sent. The free guide works without analytics.';
-   return;
+ const share=el('shareWalks'),status=el('shareStatus');
+ const url='https://twoconts.com/insider#shared-guide';
+ share.hidden=false;
+ if(!navigator.share)share.textContent='Copy guide link';
+ share.onclick=async()=>{
+  status.textContent='';
+  if(navigator.share){
+   try{
+    await navigator.share({title:'Three free Istanbul walks',text:'Save these walks, Turkish phrases and airport tips for Istanbul.',url});
+    window.tcSample?.('share');return;
+   }catch(error){if(error.name==='AbortError')return}
   }
-  for(const item of el('poll').querySelectorAll('button')){
-   item.disabled=true;item.setAttribute('aria-pressed',String(item===b));
-  }
-  el('reply').textContent='Thank you for the feedback. No order has been placed.';
+  try{
+   await navigator.clipboard.writeText(url);
+   status.textContent='Guide link copied.';
+   window.tcSample?.('copy');
+  }catch{status.textContent='Copy this link · '+url}
  };
 })();
