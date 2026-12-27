@@ -1,5 +1,6 @@
 (()=>{
  const el=id=>document.getElementById(id);
+ if(el('save')){
  el('save').hidden=false;
  el('save').onclick=()=>{
   const copy=el('walk').cloneNode(true);
@@ -12,24 +13,27 @@
   el('saved').textContent='Open TwoConts-Galata-Walk.html from Downloads in your browser. If downloads are blocked, try the PDF link.';
   window.tcSample?.('offline');
  };
+ }
  el('bundle').onclick=()=>{window.tcSample?.('bundle')};
- el('pdf').onclick=()=>{window.tcSample?.('pdf')};
+ if(el('pdf'))el('pdf').onclick=()=>{window.tcSample?.('pdf')};
  const share=el('shareWalks'),status=el('shareStatus');
- const url='https://twoconts.com/insider#shared-guide';
+ const lang=document.documentElement.lang;
+ const tr=(en,pt,es)=>lang==='pt'?pt:lang==='es'?es:en;
+ const url=document.querySelector('link[rel=canonical]').href+'#shared-guide';
  share.hidden=false;
- if(!navigator.share)share.textContent='Copy guide link';
+ if(!navigator.share)share.textContent=tr('Copy guide link','Copiar link','Copiar enlace');
  share.onclick=async()=>{
   status.textContent='';
   if(navigator.share){
    try{
-    await navigator.share({title:'Three free Istanbul walks',text:'Save these walks, Turkish phrases and airport tips for Istanbul.',url});
+    await navigator.share({title:document.title,text:document.querySelector('meta[name=description]').content,url});
     window.tcSample?.('share');return;
    }catch(error){if(error.name==='AbortError')return}
   }
   try{
    await navigator.clipboard.writeText(url);
-   status.textContent='Guide link copied.';
+   status.textContent=tr('Guide link copied.','Link copiado.','Enlace copiado.');
    window.tcSample?.('copy');
-  }catch{status.textContent='Copy this link · '+url}
+  }catch{status.textContent=tr('Copy this link · ','Copie o link · ','Copia el enlace · ')+url}
  };
 })();
