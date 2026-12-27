@@ -12,6 +12,7 @@
   el('saved').textContent='Open TwoConts-Galata-Walk.html from Downloads in your browser. If downloads are blocked, try the PDF link.';
   window.tcSample?.('offline');
  };
+ el('bundle').onclick=()=>{window.tcSample?.('bundle')};
  el('pdf').onclick=()=>{window.tcSample?.('pdf')};
  el('poll').hidden=false;
  el('poll').onclick=e=>{

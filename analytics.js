@@ -46,8 +46,8 @@ function record(name,params){
 if(placementPath==='/insider'){
  const sent=new Set();
  window.tcSample=value=>{
-  if(!permitted()||!['offline','pdf','yes','lower','free'].includes(value))return false;
-  const event=({offline:'sample_download_click',pdf:'sample_pdf_click',yes:'pack_interest_yes',lower:'pack_interest_lower',free:'pack_interest_free'})[value];
+  if(!permitted()||!['bundle','offline','pdf','yes','lower','free'].includes(value))return false;
+  const event=({bundle:'sample_bundle_click',offline:'sample_download_click',pdf:'sample_pdf_click',yes:'pack_interest_yes',lower:'pack_interest_lower',free:'pack_interest_free'})[value];
   const key=event.startsWith('pack_')?'poll':event;
   if(sent.has(key))return false;
   sent.add(key);record(event,{item_list_id:'insider_sample'});return true;
