@@ -20,6 +20,7 @@ for (const name of pages) {
   const html = read(name);
   const isHome = name === 'index.html';
   const url = origin + '/' + (isHome ? '' : name.slice(0,-5));
+  if (!/<\/head>/i.test(html) && /rel="canonical"/i.test(html)) continue;
   const split = html.search(/<\/head>/i);
   if (split < 0) throw Error('Missing head in '+name);
   let head = html.slice(0,split).replace(/<!-- tc-seo -->[\s\S]*?<!-- end-tc-seo -->\s*/g,'').trimEnd();
@@ -54,6 +55,6 @@ for (const name of pages) {
   urls.push(url);
 }
 require('./build-places.cjs').forEach(path=>urls.push(origin+'/'+path.slice(0,-5)));
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.sort().map(u=>'  <url><loc>'+esc(u)+'</loc>'+(['/','/area-sultanahmet','/places/hagia-sophia'].includes(u.slice(origin.length))?'<lastmod>2026-12-19</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
+const sitemapCount = require('./sitemap.cjs')(root);
 write('robots.txt','User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: '+origin+'/sitemap.xml\n');
-console.log('Prepared metadata and sitemap for',urls.length,'pages.');
+console.log('Prepared metadata and sitemap for',sitemapCount,'pages.');
