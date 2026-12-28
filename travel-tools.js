@@ -16,22 +16,25 @@ function convert(){
  result($('converted'),Object.keys(rate).filter(k=>k!==from).map(k=>[k,money(amount*rate[k]/rate[from],k)]))
 }
 const fields=['people','days','nights','hotel','meals','rides','visits','extras','flights'];
+if($('shared'))fields.push('shared');
 function budget(){
  const values=fields.map((id,i)=>i>=3&&$(id).value===''&&!$(id).validity.badInput?0:$(id).valueAsNumber);
- const [p,d,n,h,m,r,v,e,air]=values;
+ const [p,d,n,h,m,r,v,e,air,shared=0]=values;
  $('basis').textContent='';$('allTotals').replaceChildren();
  if(values.some((x,i)=>!Number.isFinite(x)||x>1e9||!$(fields[i]).validity.valid||x<0)){
  $('total').textContent='Use whole numbers for travellers, days and nights (up to 999). Enter at least one traveller and one day. Costs must be between 0 and 1 billion.';return}
  const home=$('roomCode').value,flight=$('flightCode').value;
- if(!rate&&((h*n&&home!=='TRY')||(air&&flight!=='TRY'))){
-  $('total').textContent='Enter exchange rates above or use TRY for flights and rooms.';return
+ const local=p*(d*(m+r+v)+e);
+ const onlyCode=rate?'TRY':(air||shared)?flight:h*n?home:'TRY';
+ if(!rate&&((h*n&&home!==onlyCode)||(local&&onlyCode!=='TRY'))){
+  $('total').textContent='Mixed currencies need exchange rates. Enter your rates in the currency converter above.';return
  }
  const lira=(value,c)=>rate?value*rate.TRY/rate[c]:value;
- const rooms=lira(h*n,home),fares=lira(p*air,flight),local=p*(d*(m+r+v)+e);
- const sum=rooms+fares+local,code=rate?$('display').value:'TRY',fx=rate?rate[code]/rate.TRY:1;
- result($('total'),[['Flights',money(fares*fx,code)],['Rooms',money(rooms*fx,code)],['Daily costs and extras',money(local*fx,code)],['Group total',money(sum*fx,code)],['Per person',money(sum*fx/p,code)],['Daily per person',money(sum*fx/p/d,code)]]);
+ const rooms=lira(h*n,home),fares=lira(p*air,flight),group=lira(shared,flight);
+ const sum=rooms+fares+local+group,code=rate?$('display').value:onlyCode,fx=rate?rate[code]/rate.TRY:1;
+ result($('total'),[['Flights',money(fares*fx,code)],['Shared costs',money(group*fx,code)],['Rooms',money(rooms*fx,code)],['Daily costs and extras',money(local*fx,code)],['Group total',money(sum*fx,code)],['Per person',money(sum*fx/p,code)],['Daily per person',money(sum*fx/p/d,code)]]);
  if(rate)result($('allTotals'),['EUR','GBP','TRY'].map(c=>['Trip total · '+c,money(sum*rate[c]/rate.TRY,c)]));
- $('basis').textContent=rate?source:'Lira only until rates are available.'
+ $('basis').textContent=rate?source:'Showing '+code+' until exchange rates are available.'
 }
 function update(){convert();budget();ledger()}
 function quickRates(data){
@@ -69,7 +72,7 @@ async function refresh(){
  if(version!==request)return;
  if(rate){set(rate,source);$('rateStatus').textContent+=' · Refresh failed, rates unchanged.'}
  else if(Math.abs(Date.now()-Date.parse('2026-12-11'))<7*86400000)set(fallback,'Offline estimate · ECB · 2026-12-11');
- else{set(null,'Rates unavailable. Enter your own rates. Budget shown in TRY.');$('manual').open=true}
+ else{set(null,'Rates unavailable. Enter your own rates to combine currencies.');$('manual').open=true}
  }finally{clearTimeout(timer);if(version===request)$('refresh').disabled=false}
 }
 $('apply').onclick=()=>{
@@ -84,6 +87,23 @@ $('sample').onclick=()=>{if($('linkedBudget'))$('linkedBudget').hidden=true;fill
 $('clear').onclick=()=>{if($('linkedBudget'))$('linkedBudget').hidden=true;fill([2,4,3])};
 const presets={simple:[1200,200,100],balanced:[1800,300,1000],experience:[3000,500,2000]};
 function applyLinkedBudget(){
+ const fare=location.hash.match(/^#fare-(IST|SAW)-(EUR|GBP)-([1-9]\d?)-(\d{1,9})-(\d{1,9})$/);
+ if(fare&&$('shared')){
+  const [,airport,unit,count,price,group]=fare;
+  if(+price>100000000||+group>300000000)return false;
+  $('people').value=count;
+  $('flightCode').value=unit;
+  $('display').value=unit;
+  $('flights').value=+price/100;
+  $('shared').value=+group/100;
+  const notice=$('linkedBudget');
+  notice.hidden=false;
+  notice.textContent=airport+' quote loaded. The fare applies to each traveller. Bags, airport journeys and other group extras are included once under shared costs. Check your days and nights, then add rooms and daily spending.';
+  try{history.replaceState(null,'','#budget')}catch{}
+  budget();
+  requestAnimationFrame(()=>$('budget').scrollIntoView({block:'start'}));
+  return true
+ }
  const match=location.hash.match(/^#budget-(simple|balanced|experience)$/);
  if(!match)return false;
  const [meals,rides,visits]=presets[match[1]];
