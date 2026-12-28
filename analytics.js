@@ -130,8 +130,11 @@ function start(){
  tag('js',new Date());
  let ref='';
  try{ref=new URL(document.referrer).origin+'/'}catch{}
- tag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:duration/1000,cookie_update:false,page_location:location.origin+location.pathname,page_referrer:ref,send_page_view:false});
+ const janPhoto=/^\/area-[a-z-]+$/.test(location.pathname)&&/^#jan27-(instagram|facebook)-photo(0[1-9]|[1-5][0-9]|60)$/.exec(location.hash);
+ const janSource=janPhoto?{campaign_source:janPhoto[1],campaign_medium:'organic_social',campaign_name:'istanbul_jan27',campaign_content:'photo'+janPhoto[2]}:{};
+ tag('config',id,{...janSource,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:duration/1000,cookie_update:false,page_location:location.origin+location.pathname,page_referrer:ref,send_page_view:false});
  tag('event','page_view',{page_location:location.origin+location.pathname,page_referrer:ref,send_to:id});
+ if(janPhoto)record('january_landing',{network:janPhoto[1],photo_id:'photo'+janPhoto[2],campaign:'istanbul_jan27'});
  if(placementPath==='/insider'){
   const source=({'#shared-guide':'shared','#from-home':'home','#from-instagram':'instagram_page'})[location.hash];
   if(source)record('guide_landing',{guide_source:source});
