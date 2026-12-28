@@ -34,7 +34,24 @@ function budget(){
  $('basis').textContent=rate?source:'Lira only until rates are available.'
 }
 function update(){convert();budget();ledger()}
-function set(data,label){rate=data;source=label;$('rateStatus').textContent=label+(data?' · €1 = '+data.TRY+' TRY / '+data.GBP+' GBP':'');update()}
+function quickRates(data){
+ const panel=$('quickRates');
+ if(!panel)return;
+ panel.hidden=!data;
+ $('quickRows').replaceChildren();
+ if(!data)return;
+ for(const n of [100,250,500,1000,2500,5000]){
+  const row=document.createElement('tr'),head=document.createElement('th');
+  head.scope='row';head.style.textAlign='left';head.textContent='₺'+n.toLocaleString('en-IE');row.append(head);
+  for(const key of ['EUR','GBP']){
+   const cell=document.createElement('td');
+   cell.textContent=money(n*data[key]/data.TRY,key);
+   row.append(cell)
+  }
+  $('quickRows').append(row)
+ }
+}
+function set(data,label){rate=data;quickRates(data);source=label;$('rateStatus').textContent=label+(data?' · €1 = '+data.TRY+' TRY / '+data.GBP+' GBP':'');update()}
 const valid=x=>Number.isFinite(x)&&x>=0.000001&&x<=1000000;
 async function refresh(){
  const version=++request,ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8000);
