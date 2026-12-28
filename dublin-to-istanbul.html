@@ -40,7 +40,7 @@ function calculate(){
  out.replaceChildren(title);
  airports.forEach((a,i)=>{const line=document.createElement('div');line.textContent=a+' · '+money(totals[i])+' total · '+money(totals[i]/p.valueAsNumber)+' each';const link=document.createElement('a');
  const cents=k=>Math.round(Number(el(a+k).value)*100);
- link.href='/travel-tools#fare-'+[a,el('unit').value,p.valueAsNumber,cents(0),cents(1)+cents(2)+cents(3)].join('-');
+ link.href='/travel-tools?version=4#fare-'+[a,el('unit').value,p.valueAsNumber,cents(0),cents(1)+cents(2)+cents(3)].join('-');
  link.textContent='Use '+a+' costs in my trip budget →';
  line.append(document.createElement('br'),link);out.append(line)})
 }
