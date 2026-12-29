@@ -41,7 +41,7 @@ function calculate(){
  airports.forEach((a,i)=>{const line=document.createElement('div');line.textContent=a+' · '+money(totals[i])+' total · '+money(totals[i]/p.valueAsNumber)+' each';const link=document.createElement('a');
  const cents=k=>Math.round(Number(el(a+k).value)*100);
  link.href='/travel-tools?version=4#fare-'+[a,el('unit').value,p.valueAsNumber,cents(0),cents(1)+cents(2)+cents(3)].join('-');
- link.textContent='Use '+a+' costs in my trip budget →';
+ link.textContent='Use '+a+' in my budget →';
  line.append(document.createElement('br'),link);out.append(line)})
 }
 el('sample').onclick=()=>{if(inputs.some(x=>x.value!=='')&&!confirm('Replace your quotes with the example for two travellers?'))return;el('pax').value=2;el('unit').value='EUR';inputs.forEach((x,i)=>x.value=[180,0,90,0,210,0,20,0][i]);calculate()};
