@@ -4,7 +4,20 @@
 <link rel="canonical" href="https://twoconts.com/travel-tools"><link rel="icon" href="/assets/img/twoconts-favicon.svg">
 <link rel="stylesheet" href="/visitor.css"><link rel="stylesheet" href="/travel-tools.css"><script defer src="/travel-tools-budget-v4.js"></script><meta property="og:type" content="website"><meta property="og:site_name" content="TwoConts"><meta property="og:title" content="Turkish lira to EUR and GBP | Istanbul budget calculator | TwoConts"><meta property="og:description" content="Convert Turkish lira to euros or pounds, enter your own exchange rate and compare two quotes. Work out daily spending for your group in Istanbul."><meta property="og:url" content="https://twoconts.com/travel-tools">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Turkish lira to EUR and GBP | Istanbul budget calculator | TwoConts","url":"https://twoconts.com/travel-tools","description":"Convert Turkish lira to euros or pounds, enter your own exchange rate and compare two quotes. Work out daily spending for your group in Istanbul.","inLanguage":"en-GB","isPartOf":{"@id":"https://twoconts.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TwoConts","item":"https://twoconts.com/"},{"@type":"ListItem","position":2,"name":"Türkiye currency converter, daily budget and Turkish phrases","item":"https://twoconts.com/travel-tools"}]}]}</script>
-<script defer src="/analytics.js?v=5"></script></head>
+<script defer src="/analytics.js?v=5"></script><style>
+#savePlan{background:#075466;color:white}
+#savedOptions{margin:0}
+#saveNotice:empty{display:none}
+#saveNotice{font-weight:600}
+@media(max-width:480px){
+ #budget .fields,#allTotals,#converted{grid-template-columns:1fr}
+ #budget .controls button{width:100%;justify-content:center}
+ #budget .controls{gap:10px}
+ #budget .box label{font-size:16px}
+ #budget input,#budget select{font-size:16px}
+ #budget .box{padding:16px}
+}
+</style></head>
 <body><nav><a class="brand" href="/">Two<span>Conts</span></a><a href="/booking">Booking checks →</a></nav>
 <header><div class="wrap"><small>Türkiye · Ireland &amp; UK</small><h1>Istanbul <i>budget calculator</i></h1><p>Convert Turkish lira to euros or pounds, compare quotes, track your spending and plan a group budget for Istanbul.</p><div class="links"><a href="/museum-pass">Museum pass →</a><a href="#currency">Currency</a><a href="#check">Compare prices</a><a href="#spending">Track spending</a><a href="#budget">Budget</a><a href="#phrases">Turkish phrases</a><a href="/travel-tips">Scams &amp; mistakes →</a></div></div></header>
 <main><noscript><p class="note">Enable JavaScript for the calculators and audio. The phrase cards work without it.</p></noscript>
@@ -25,14 +38,15 @@
 <p id="compareResult" role="status"></p><p><strong>Toplam ne kadar?</strong> How much altogether? <strong>Servis dahil mi?</strong> Is service included?</p></div></section>
 <section id="spending"><small>On your trip</small><h2>Track what you spend</h2><p>Enter what you actually paid. Entries stay in this browser until removed or browser data is cleared. Currency equivalents use the rates shown above and change when rates update.</p>
 <div class="box"><form id="logSpend"><div class="fields"><label>Day<input type="date" id="whenSpent" required></label><label>Category<select id="kindSpent"><option>Food</option><option>Transport</option><option>Activities</option><option>Stay</option><option>Shopping</option><option>Other</option></select></label><label>Amount<input type="number" required min=".01" max="10000000" step=".01" inputmode="decimal" id="sumSpent"></label><label>Currency<select id="codeSpent"><option>TRY</option><option>EUR</option><option>GBP</option></select></label></div><button type="submit">Add expense</button></form>
-<p id="logStatus" role="status"></p><div id="spentTotals"></div><div id="logRows"></div></div></section><section id="budget"><small>02 / Trip planner</small><h2>How much per day?</h2><p><a href="/istanbul-trip-cost">Compare three Istanbul daily spending examples →</a></p><p><a href="/dublin-to-istanbul#compare">Flying from Dublin? Compare IST and SAW fares with baggage and transfers →</a></p><p id="linkedBudget" class="note" role="status" hidden></p><details><summary>Four days in Istanbul for two · worked example</summary><p>Suppose two travellers spend 900 lira each per day on meals and 150 each on transport. Over four days that comes to 8,400 lira for the pair. A shared airport car costing 1,600 lira adds 800 per person once. The total is 10,000 lira, or 5,000 each, before flights, rooms and attractions.</p><p>These are example inputs, not current prices. Compare your own total in EUR and GBP above, then check <a href="/airports">airport routes</a> and <a href="/museum-pass">museum costs</a>.</p></details>
+<p id="logStatus" role="status"></p><div id="spentTotals"></div><div id="logRows"></div></div></section><section id="budget"><small>02 / Trip planner</small><h2>How much per day?</h2><p><a href="/istanbul-trip-cost">Compare three Istanbul daily spending examples →</a></p><p><a href="/dublin-to-istanbul#compare">Flying from Dublin? Compare IST and SAW fares with baggage and transfers →</a></p><div class="controls" id="savedOptions" hidden><button id="loadPlan" type="button">Restore budget</button><button id="deletePlan" type="button">Delete saved budget</button></div>
+<p id="restoreNotice" role="status"></p><p id="linkedBudget" class="note" role="status" hidden></p><details><summary>Four days in Istanbul for two · worked example</summary><p>Suppose two travellers spend 900 lira each per day on meals and 150 each on transport. Over four days that comes to 8,400 lira for the pair. A shared airport car costing 1,600 lira adds 800 per person once. The total is 10,000 lira, or 5,000 each, before flights, rooms and attractions.</p><p>These are example inputs, not current prices. Compare your own total in EUR and GBP above, then check <a href="/airports">airport routes</a> and <a href="/museum-pass">museum costs</a>.</p></details>
 <p>Choose the currency for each quote. Food, transport and activities use lira. Use one total for all rooms and split it equally. Shared costs count once in the flight currency. Daily costs and individual extras are per traveller. Blank cost fields count as zero.</p>
 <div class="box">
 <div class="fields"><label>Travellers<input type="number" id="people" min="1" step="1" max="999" inputmode="numeric" value="2"></label><label>Days<input type="number" id="days" min="1" step="1" max="999" inputmode="numeric" value="4"></label><label>Nights<input type="number" id="nights" min="0" step="1" max="999" inputmode="numeric" value="3"></label><label>Return flights per person<input id="flights" type="number" step="any" min="0" inputmode="decimal" placeholder="0"></label><label>Flight and group costs currency<select id="flightCode"><option>EUR</option><option>GBP</option><option>TRY</option></select></label><label>Shared costs for the whole trip (bags, transfers and other group extras)<input id="shared" type="number" step="any" min="0" inputmode="decimal" placeholder="0"></label><label>All rooms per night<input type="number" id="hotel" min="0" step="any" inputmode="decimal" placeholder="0" value=""></label><label>Room currency<select id="roomCode"><option>TRY</option><option>EUR</option><option>GBP</option></select></label><label>Food per person per day<input type="number" id="meals" min="0" step="any" inputmode="decimal" placeholder="₺0" value=""></label><label>Transport per person per day<input type="number" id="rides" min="0" step="any" inputmode="decimal" placeholder="₺0" value=""></label><label>Activities per person per day<input type="number" id="visits" min="0" step="any" inputmode="decimal" placeholder="₺0" value=""></label><label>One-off extras per person (TRY)<input type="number" id="extras" min="0" step="any" inputmode="decimal" placeholder="₺0" value=""></label></div>
 <label>Display breakdown in<select id="display"><option>EUR</option><option>GBP</option><option>TRY</option></select></label>
 <div class="results" id="total" aria-live="polite"></div><div id="allTotals" class="results"></div><p id="basis"></p>
-<div class="controls"><button id="sample">Try example costs</button><button id="clear">Reset budget</button></div>
-</div><p>Example costs are fictional. Count transfers once, even if they’re already in your flight comparison. The daily average spreads all costs over the trip. Figures stay on this page and clear when you reload.</p></section>
+<div class="controls"><button id="savePlan" type="button" aria-describedby="storageInfo">Save budget</button><button id="sample">Try example costs</button><button id="clear">Reset budget</button></div>
+</div><p>Example costs are fictional. Count transfers once, even if they’re already in your flight comparison. The daily average spreads all costs over the trip.</p><p id="saveNotice" role="status"></p><p id="storageInfo">Save one budget in this browser. Anyone using this browser profile can restore it. Reset clears the form and keeps your saved copy. Exchange rates are recalculated when you return. <a href="/privacy">Privacy details →</a></p></section>
 <section id="phrases"><small>03 / Speak Turkish</small><h2>At the counter</h2><p>Show the Turkish line or try the approximate pronunciation. For <b>ü</b>, say “ee” with rounded lips. For <b>ö</b>, round your lips while saying “eh”. The sound <b>ı</b> is close to a short, unrounded “uh”.</p>
 <p id="voice" role="status"></p><div class="grid"><article><small>Hello</small><h3 lang="tr">Merhaba</h3><p>mehr-hah-bah</p><button hidden aria-label="Listen to Merhaba">Listen in Turkish</button></article>
 <article><small>Thank you</small><h3 lang="tr">Teşekkür ederim</h3><p>teh-shehk-kür eh-deh-reem</p><button hidden aria-label="Listen to Teşekkür ederim">Listen in Turkish</button></article>
@@ -46,4 +60,57 @@
 <article><small>Please turn on the meter.</small><h3 lang="tr">Taksimetreyi açar mısınız?</h3><p>tahk-see-meh-treh-yee ah-chahr muh-suh-nuhz</p><button hidden aria-label="Listen to Taksimetreyi açar mısınız?">Listen in Turkish</button></article>
 <article><small>Could you help me?</small><h3 lang="tr">Bana yardım eder misiniz?</h3><p>bah-nah yahr-duhm eh-dehr mee-see-neez</p><button hidden aria-label="Listen to Bana yardım eder misiniz?">Listen in Turkish</button></article>
 <article><small>Please call an ambulance.</small><h3 lang="tr">Lütfen ambulans çağırın.</h3><p>lüt-fen ahm-boo-lahns chah-uh-ruhn</p><button hidden aria-label="Listen to Lütfen ambulans çağırın.">Listen in Turkish</button></article></div></section></main>
-<footer><a href="/explore#discover">Explore Istanbul</a><a href="/airports">Airport transfers</a><a href="/transit">Istanbulkart</a><a href="/beyond">Beyond Istanbul</a></footer></body></html>
+<footer><a href="/explore#discover">Explore Istanbul</a><a href="/airports">Airport transfers</a><a href="/transit">Istanbulkart</a><a href="/beyond">Beyond Istanbul</a></footer><script>(()=>{
+ const el=id=>document.getElementById(id);
+ const ids=['people','days','nights','flights','shared','hotel','meals','rides','visits','extras','flightCode','roomCode','display'];
+ const key='tc-trip-budget-v1',status=el('saveNotice'),panel=el('savedOptions');
+ const current=()=>ids.map(id=>el(id).value);
+ function valid(a){
+  return Array.isArray(a)&&a.length===ids.length&&a.every((v,i)=>{
+   if(typeof v!=='string')return false;
+   if(i>=10)return ['EUR','GBP','TRY'].includes(v);
+   if(v==='')return i>=3;
+   const n=Number(v);
+   return /^\d*\.?\d+(?:e[+-]?\d+)?$/i.test(v)&&Number.isFinite(n)&&
+    (i<3?Number.isInteger(n)&&n>=(i===2?0:1)&&n<=999:n>=0&&n<=1e9)
+  })
+ }
+ function show(message=''){
+  try{
+   const stored=localStorage.getItem(key);
+   el('restoreNotice').textContent=message.startsWith('Budget restored')||message.startsWith('Saved budget deleted')?message:'';
+   panel.hidden=stored===null;
+   let a;
+   try{a=JSON.parse(stored)}catch{}
+   el('loadPlan').disabled=!valid(a);
+   status.textContent=message||(stored===null?'':valid(a)?'Saved on this browser · '+a[0]+' traveller'+(a[0]==='1'?'':'s')+' · '+a[1]+' day'+(a[1]==='1'?'':'s'):'This saved budget cannot be read. Delete it or save a new one.');
+   return a
+  }catch{status.textContent='Browser storage is unavailable. You can still calculate your trip.'}
+ }
+ el('savePlan').onclick=()=>{
+  const values=current();el('restoreNotice').textContent='';
+  if(!valid(values)||ids.some(id=>!el(id).validity.valid)){
+   status.textContent='Check your inputs before saving. Enter travellers, days and nights as whole numbers and use positive costs or zero.';return
+  }
+  try{
+   if(localStorage.getItem(key)!==null&&!confirm('Replace the budget saved in this browser?'))return;
+   localStorage.setItem(key,JSON.stringify(values));show('Budget saved. Return to this page in the same browser and choose Restore budget.')
+  }catch{status.textContent='Could not save this budget. Check your browser storage.'}
+ };
+ el('loadPlan').onclick=()=>{
+  const a=show();
+  if(!valid(a)||!confirm('Replace the figures on this page with your saved budget?'))return;
+  ids.forEach((id,i)=>el(id).value=a[i]);
+  el('linkedBudget').hidden=true;
+  el('people').dispatchEvent(new Event('input',{bubbles:true}));
+  show('Budget restored using the rates currently available. Check the totals below.');
+ };
+ el('deletePlan').onclick=()=>{
+  if(!confirm('Delete the saved budget from this browser? The figures on screen will stay.'))return;
+  try{localStorage.removeItem(key);show('Saved budget deleted.')}catch{el('restoreNotice').textContent='Could not delete the saved budget.'}
+ };
+ window.addEventListener('storage',e=>{if(e.key===key||e.key===null)show()});
+ el('budget').addEventListener('input',()=>show());
+ for(const id of ['sample','clear'])el(id).addEventListener('click',()=>show());
+ show()
+})();</script></body></html>
